@@ -236,7 +236,7 @@ packages/story    Story content, characters, factions, glossary
 packages/game     Game data: Agents, traits, W-Engines, Drive Disc sets, stats and builds
 packages/ui       Design system components + tokens
 deploy/storybook  Vercel project for Storybook (builds from the repo root)
-docs/             ADRs, feature specs, README assets
+docs/             ADRs, feature specs, research notes (docs/research), README assets
 ```
 
 ## ✦ Quality gates
