@@ -50,6 +50,8 @@ deploy/storybook    Vercel project for Storybook (its vercel.json builds from th
 .claude/agents      Reviewer agents (ux-reviewer), usable as the prompt of any AI tool's agent.
 docs/adr            Architecture Decision Records — read before changing architecture.
 docs/features       Feature specs.
+docs/research       Research notes (teams, rotations, pulls) for the owner's account, in pt-BR and en.
+                    Not app data. Read docs/research/AGENTS.md before writing or updating one.
 ```
 
 Dependency direction is one-way: `web → ui, story, game, core` · `api → core` ·
