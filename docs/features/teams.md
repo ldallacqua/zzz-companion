@@ -4,6 +4,9 @@ The best teams for each main DPS, ranked, and which lineup the reader can field 
 **shipped** (v1: Sunbringer and Jane, checked for 3.4). Data rules: [ADR 0016](../adr/0016-teams-data.md);
 what the page shows: [ADR 0018](../adr/0018-team-pages-show-the-team.md).
 
+Design guidance for what comes next (rotation, how to improve, banners), built from the 3.4
+research notes: [research-in-app.md](research-in-app.md).
+
 ## Principles
 
 - **A guide to glance at.** Every comparison is a standing (Best, Alternative, Free, Not worth it)
