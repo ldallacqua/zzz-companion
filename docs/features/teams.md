@@ -3,6 +3,9 @@
 The best teams for every Agent: the ones you can field today, and the ones you're one Agent away
 from. Status: **planned**. It's next on the roadmap, after [Builds](builds.md) and before rotations.
 
+Design guidance for teams, rotations, upgrades and banners, built from the 3.4 research notes:
+[research-in-app.md](research-in-app.md).
+
 ## Why a feature of its own
 
 - A team is a cross-Agent object: three Agents (plus a Bangboo) with synergies that no single
