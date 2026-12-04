@@ -89,6 +89,31 @@ describe('game data', () => {
     }
   })
 
+  it('flags the 13 Agents with Potential (v3.4)', () => {
+    expect(
+      agents
+        .filter((a) => a.potential)
+        .map((a) => a.id)
+        .sort(),
+    ).toEqual(
+      [
+        'burnice',
+        'ellen',
+        'grace',
+        'harumasa',
+        'jane',
+        'ju-fufu',
+        'koleda',
+        'lycaon',
+        'nekomata',
+        'rina',
+        'soldier-0-anby',
+        'soldier-11',
+        'vivian',
+      ].sort(),
+    )
+  })
+
   it('lists agents newest first', () => {
     const dates = agents.map((a) => a.released)
     expect(dates).toEqual([...dates].sort().reverse())

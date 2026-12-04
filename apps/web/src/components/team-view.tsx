@@ -28,6 +28,7 @@ import {
   bestOverallLineup,
   compareVersions,
   fieldable,
+  fieldGaps,
   type Agent,
   type Lineup,
   type Locale,
@@ -46,9 +47,11 @@ import { GameIcon } from './game-icon'
 import { StandingBadge } from './standing-badge'
 import {
   FieldBadge,
+  FieldGaps,
   isClassifiedAgent,
   LineupIcon,
   useAgentName,
+  useRosterView,
   type RosterView,
 } from './team-card'
 import { TeamBangboo } from './team-bangboo'
@@ -131,10 +134,7 @@ function OpenTeam({
   const short = agentShortName(agent)[locale]
   const titleRef = useRef<HTMLHeadingElement>(null)
 
-  const rosterReady = useRoster((s) => s.hydrated)
-  const owned = useRoster((s) => s.owned)
-  const revealed = useRoster((s) => s.revealed)
-  const roster: RosterView | null = rosterReady ? { owned, revealed } : null
+  const roster = useRosterView()
 
   useEffect(() => {
     if (focusTitle) titleRef.current?.focus()
@@ -288,16 +288,11 @@ function AnswerCards({
   const t = useTranslations('teams')
   const best = bestOverallLineup(guide)
   const hasRoster = roster !== null && Object.keys(roster.owned).length > 0
-  const yours = hasRoster ? bestFieldableLineup(guide, roster.owned) : null
-  // Nobody fieldable: the lineup that needs the fewest Agents (ties keep the guide's order).
+  const yours = hasRoster ? bestFieldableLineup(guide, roster.owned, roster.potential) : null
+  // Nobody fieldable: the lineup with the fewest gaps (Agents or Potential; ties keep the order).
+  const gaps = (l: Lineup) => fieldGaps(fieldable(l, roster!.owned, roster!.potential))
   const nearest =
-    hasRoster && !yours
-      ? guide.lineups.reduce((a, b) =>
-          fieldable(b, roster.owned).missing.length < fieldable(a, roster.owned).missing.length
-            ? b
-            : a,
-        )
-      : null
+    hasRoster && !yours ? guide.lineups.reduce((a, b) => (gaps(b) < gaps(a) ? b : a)) : null
 
   return (
     <div className="mt-6 gap-3 md:grid-cols-2 grid" data-testid="answer">
@@ -377,7 +372,7 @@ function AnswerCard({
   const locale = useLocale() as Locale
   const nameOf = useAgentName(roster)
   const hasRoster = roster !== null && Object.keys(roster.owned).length > 0
-  const field = hasRoster ? fieldable(lineup, roster.owned) : null
+  const field = hasRoster ? fieldable(lineup, roster.owned, roster.potential) : null
   return (
     <div
       className={cn('p-px chamfer-sm', current ? 'bg-(--agent)' : 'bg-border')}
@@ -406,16 +401,7 @@ function AnswerCard({
             />
           ))}
         </div>
-        {field && field.missing.length > 0 && (
-          <p className="font-mono text-[0.64rem] tracking-[0.12em] text-muted uppercase">
-            {t('missing', {
-              count: field.missing.length,
-              names: new Intl.ListFormat(locale, { type: 'conjunction' }).format(
-                field.missing.map(nameOf),
-              ),
-            })}
-          </p>
-        )}
+        {field && <FieldGaps field={field} roster={roster} />}
         {note && <p className="text-sm text-muted">{note}</p>}
         {current ? (
           <p className="min-h-10 gap-1.5 text-xs font-semibold mt-auto flex items-center font-mono tracking-[0.14em] text-muted uppercase">

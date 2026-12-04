@@ -1,7 +1,7 @@
 import { z } from 'zod'
 import type { Agent, Attribute } from './game'
 import { ObtainSchema } from './game'
-import type { RosterMap } from './roster'
+import { POTENTIAL_MAX, type PotentialMap, type RosterMap } from './roster'
 import { IdSchema, LocalizedTextSchema, sameOrLocalized, SourceSchema } from './schema'
 
 /**
@@ -80,6 +80,11 @@ export const SlotSchema = z.object({
       z.object({ agent: IdSchema, standing: StandingSchema, why: LocalizedTextSchema, ...backed }),
     )
     .default([]),
+  /**
+   * The Potential the slot Agent needs for this lineup (ADR 0020), when the play assumes their
+   * reworked kit. Below it, the slot counts as open, like an Agent the reader doesn't have.
+   */
+  potential: z.number().int().min(1).max(POTENTIAL_MAX).optional(),
   ...backed,
 })
 export type Slot = z.infer<typeof SlotSchema>
@@ -282,21 +287,41 @@ export interface Fieldability {
   status: FieldStatus
   /** Slot Agents the reader has no one for (neither the Agent nor an alternative). */
   missing: string[]
+  /**
+   * Slot Agents the reader has, but below the Potential this lineup needs, with no alternative to
+   * play instead (ADR 0020).
+   */
+  potential: { agent: string; level: number }[]
   /** Who the reader would play in each slot: the slot Agent, else their best owned alternative. */
   picks: (string | null)[]
 }
 
-/** Can the reader field this lineup? A slot counts if they own its Agent or an alternative. */
-export function fieldable(lineup: Pick<Lineup, 'slots'>, owned: RosterMap): Fieldability {
+/** How many slots the reader can't fill yet: Agents they lack plus Potential they lack. */
+export const fieldGaps = (field: Fieldability) => field.missing.length + field.potential.length
+
+/**
+ * Can the reader field this lineup? A slot counts if they own its Agent (at the Potential the
+ * lineup needs, if any) or an alternative.
+ */
+export function fieldable(
+  lineup: Pick<Lineup, 'slots'>,
+  owned: RosterMap,
+  potential: PotentialMap = {},
+): Fieldability {
+  const ready = (slot: Slot) =>
+    slot.agent in owned && (potential[slot.agent] ?? 0) >= (slot.potential ?? 0)
   const picks = lineup.slots.map((slot) => {
-    if (slot.agent in owned) return slot.agent
+    if (ready(slot)) return slot.agent
     const alt = slot.alternatives.find((a) => a.standing !== 'skip' && a.agent in owned)
     return alt?.agent ?? null
   })
-  const missing = lineup.slots.filter((_, i) => picks[i] === null).map((s) => s.agent)
-  const status: FieldStatus =
-    missing.length === 0 ? 'ready' : missing.length === 1 ? 'one-away' : 'far'
-  return { status, missing, picks }
+  const open = lineup.slots.filter((_, i) => picks[i] === null)
+  const missing = open.filter((s) => !(s.agent in owned)).map((s) => s.agent)
+  const short = open
+    .filter((s) => s.agent in owned)
+    .map((s) => ({ agent: s.agent, level: s.potential ?? 0 }))
+  const status: FieldStatus = open.length === 0 ? 'ready' : open.length === 1 ? 'one-away' : 'far'
+  return { status, missing, potential: short, picks }
 }
 
 /** The guide's best lineup, whatever the reader owns. */
@@ -307,7 +332,81 @@ export const bestOverallLineup = (guide: Pick<TeamGuide, 'lineups'>): Lineup =>
 export const bestFieldableLineup = (
   guide: Pick<TeamGuide, 'lineups'>,
   owned: RosterMap,
-): Lineup | null => guide.lineups.find((l) => fieldable(l, owned).status === 'ready') ?? null
+  potential: PotentialMap = {},
+): Lineup | null =>
+  guide.lineups.find((l) => fieldable(l, owned, potential).status === 'ready') ?? null
+
+// --- Potential plan (ADR 0020) --------------------------------------------------
+
+/**
+ * Why a Potential step ranks where it does: it lets the reader field a lineup they can't yet, it
+ * reaches level 1 (the reworked kit), or it only adds stats (levels 2–6).
+ */
+export type PotentialReason = 'team' | 'kit' | 'stats'
+
+export interface PotentialStep {
+  agent: string
+  /** The Agent's Potential now, and the level this step reaches. */
+  from: number
+  to: number
+  reason: PotentialReason
+  /** For `team`: the lineups (better than any they field now) the reader can field after it. */
+  unlocks: { guide: TeamGuide; lineup: Lineup }[]
+  /** The reader already plays this Agent in a lineup they can field. */
+  plays: boolean
+}
+
+const REASON_RANK: Record<PotentialReason, number> = { team: 0, kit: 1, stats: 2 }
+
+/**
+ * Where to spend Potential next, best first: one step for each Agent the reader has whose
+ * Potential can still go up. A level that lets them field a lineup better than any they can field
+ * now comes first, then level 1 (the
+ * reworked kit), then stats-only levels; within each, Agents they already play in a lineup they
+ * can field come first, then the given order. Ranks, never quantifies (ADR 0016).
+ */
+export function potentialPlan(
+  agents: readonly Pick<Agent, 'id' | 'potential'>[],
+  guides: readonly TeamGuide[],
+  owned: RosterMap,
+  potential: PotentialMap,
+): PotentialStep[] {
+  // A lineup counts as unlocked only if it ranks above the best one the reader fields today.
+  const lineups = guides.flatMap((guide) => {
+    const best = guide.lineups.findIndex((l) => fieldable(l, owned, potential).status === 'ready')
+    const above = best === -1 ? guide.lineups : guide.lineups.slice(0, best)
+    return above.map((lineup) => ({ guide, lineup }))
+  })
+  const now = guides.flatMap((guide) =>
+    guide.lineups.map((lineup) => fieldable(lineup, owned, potential)),
+  )
+  const steps = agents.flatMap((agent): PotentialStep[] => {
+    if (!agent.potential || !(agent.id in owned)) return []
+    const from = potential[agent.id] ?? 0
+    if (from >= POTENTIAL_MAX) return []
+    const plays = now.some((f) => f.status === 'ready' && f.picks.includes(agent.id))
+    // Better lineups that need more of this Agent's Potential and would be ready with it.
+    const wanted = lineups.flatMap((entry) => {
+      const need = entry.lineup.slots.find((s) => s.agent === agent.id)?.potential ?? 0
+      if (need <= from) return []
+      const after = fieldable(entry.lineup, owned, { ...potential, [agent.id]: need })
+      return after.status === 'ready' ? [{ ...entry, need }] : []
+    })
+    if (wanted.length > 0) {
+      const to = Math.min(...wanted.map((w) => w.need))
+      const unlocks = wanted
+        .filter((w) => w.need === to)
+        .map(({ guide, lineup }) => ({ guide, lineup }))
+      return [{ agent: agent.id, from, to, reason: 'team' as const, unlocks, plays }]
+    }
+    const reason: PotentialReason = from === 0 ? 'kit' : 'stats'
+    return [{ agent: agent.id, from, to: from + 1, reason, unlocks: [], plays }]
+  })
+  // A stable sort: ties keep the given order.
+  return steps.sort(
+    (a, b) => REASON_RANK[a.reason] - REASON_RANK[b.reason] || Number(b.plays) - Number(a.plays),
+  )
+}
 
 export interface AgentTeam {
   guide: TeamGuide

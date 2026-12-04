@@ -74,6 +74,35 @@ export const MindscapePicker: Story = {
   },
 }
 
+/**
+ * An Agent with Potential (ADR 0020): the strip splits into Mindscape and a P button. Its popover
+ * picks P0–P6, closes, and focus returns to the button.
+ */
+export const PotentialPicker: Story = {
+  args: { level: 0, potential: 0, onPotential: fn() },
+  parameters: { a11y: { context: 'body' } },
+  play: async ({ args, canvas, userEvent }) => {
+    await expect(canvas.getByRole('button', { name: 'Ellen: Mindscape M0. Change' })).toBeVisible()
+    const button = canvas.getByRole('button', { name: 'Ellen: Potential P0. Change' })
+    await userEvent.click(button)
+    const dialog = await screen.findByRole('dialog', { name: 'Potential · Ellen' })
+    await expect(dialog).toHaveTextContent('Level 1 reworks the Agent’s kit')
+    await waitFor(() => expect(screen.getByRole('radio', { name: 'P0' })).toHaveFocus())
+    await userEvent.keyboard('{ArrowRight}{Enter}')
+    await expect(args.onPotential).toHaveBeenCalledWith('ellen', 1)
+    await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull())
+    await waitFor(() => expect(button).toHaveFocus())
+  },
+}
+
+/** An Agent without Potential keeps the whole strip for Mindscape. */
+export const NoPotential: Story = {
+  args: { agent: miyabi, level: 1, onPotential: fn() },
+  play: async ({ canvas }) => {
+    await expect(canvas.queryByRole('button', { name: /Potential/ })).toBeNull()
+  },
+}
+
 /** Broken art: the agent's initials in the attribute colour, never a broken image. */
 export const ImageFailed: Story = {
   args: { agent: { ...ellen, icon: 'https://example.invalid/missing.png' }, level: 1 },

@@ -65,7 +65,7 @@ import { TraitIcon } from '@/lib/trait-icons'
 import { DiscSetCard } from './disc-set-card'
 import { LoadoutBoard } from './loadout-board'
 import { PriorityChain } from './priority-chain'
-import { TeamCard } from './team-card'
+import { TeamCard, useRosterView, type RosterView } from './team-card'
 import { WEngineLadder, type LadderPick } from './w-engine-ladder'
 
 const GRID =
@@ -215,7 +215,6 @@ function OpenBuild({
 
   const rosterReady = useRoster((s) => s.hydrated)
   const rosterOwned = useRoster((s) => s.owned)
-  const revealed = useRoster((s) => s.revealed)
   const toggleAgent = useRoster((s) => s.toggle)
   const arsenalReady = useArsenal((s) => s.hydrated)
   const ownedEngines = useArsenal((s) => s.wEngines)
@@ -244,7 +243,7 @@ function OpenBuild({
     window.dispatchEvent(new HashChangeEvent('hashchange'))
   }
 
-  const roster = rosterReady ? { owned: rosterOwned, revealed } : null
+  const roster = useRosterView()
   const isClassified = (w: WEngine) => isClassifiedWEngine(w, roster)
   const best = arsenalReady ? bestOwnedWEngine(variant, ownedEngines) : null
   // Every pick gets a standing: the first is the best; below it, one to get without pulls is Free,
@@ -494,7 +493,7 @@ function BestTeams({
 }: {
   agentId: string
   name: string
-  roster: { owned: Record<string, number>; revealed: readonly string[] } | null
+  roster: RosterView | null
 }) {
   const t = useTranslations('builds')
   const teams = teamsForAgent(teamGuides, agentId).slice(0, 4)

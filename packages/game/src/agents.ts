@@ -6,6 +6,9 @@ import type { AgentInput } from '@zzz/core'
  * Icons are © HoYoverse and are NOT stored in this repository: they point to the community
  * wiki's CDN (see README → "Assets & licensing").
  *
+ * `potential: true` marks the Agents the Logistics Shop's Potential Archive sells levels for (wiki
+ * "Potential", 13 Agents as of v3.4; ADR 0020).
+ *
  * Adding a new agent after a patch: copy a line, fill it from the agent's wiki page, and run
  * `pnpm --filter @zzz/game test`.
  */
@@ -23,6 +26,7 @@ export const agents: AgentInput[] = [
     version: '1.0',
     released: '2024-07-04',
     icon: icon('a/a8/Agent_Alexandrina_Sebastiane_Icon.png/revision/latest?cb=20251124022537'),
+    potential: true,
   },
   {
     id: 'alice',
@@ -82,6 +86,7 @@ export const agents: AgentInput[] = [
     version: '1.4',
     released: '2024-12-18',
     icon: icon('f/fe/Agent_Asaba_Harumasa_Icon.png/revision/latest?cb=20251125011458'),
+    potential: true,
   },
   {
     id: 'astra',
@@ -141,6 +146,7 @@ export const agents: AgentInput[] = [
     version: '1.2',
     released: '2024-10-16',
     icon: icon('f/f9/Agent_Burnice_White_Icon.png/revision/latest?cb=20241019195418'),
+    potential: true,
   },
   {
     id: 'caesar',
@@ -212,6 +218,7 @@ export const agents: AgentInput[] = [
     version: '1.0',
     released: '2024-07-04',
     icon: icon('e/ed/Agent_Ellen_Joe_Icon.png/revision/latest?cb=20251215071723'),
+    potential: true,
   },
   {
     id: 'evelyn',
@@ -236,6 +243,7 @@ export const agents: AgentInput[] = [
     version: '1.0',
     released: '2024-07-04',
     icon: icon('e/e6/Agent_Grace_Howard_Icon.png/revision/latest?cb=20251125002307'),
+    potential: true,
   },
   {
     id: 'miyabi',
@@ -272,6 +280,7 @@ export const agents: AgentInput[] = [
     version: '1.1',
     released: '2024-09-04',
     icon: icon('e/e7/Agent_Jane_Doe_Icon.png/revision/latest?cb=20241226185547'),
+    potential: true,
   },
   {
     id: 'ju-fufu',
@@ -283,6 +292,7 @@ export const agents: AgentInput[] = [
     version: '2.0',
     released: '2025-06-25',
     icon: icon('4/4a/Agent_Ju_Fufu_Icon.png/revision/latest?cb=20260626022036'),
+    potential: true,
   },
   {
     id: 'koleda',
@@ -295,6 +305,7 @@ export const agents: AgentInput[] = [
     version: '1.0',
     released: '2024-07-04',
     icon: icon('a/a8/Agent_Koleda_Belobog_Icon.png/revision/latest?cb=20251124025444'),
+    potential: true,
   },
   {
     id: 'manato',
@@ -365,6 +376,7 @@ export const agents: AgentInput[] = [
     version: '1.0',
     released: '2024-07-04',
     icon: icon('d/d0/Agent_Nekomiya_Mana_Icon.png/revision/latest?cb=20251125010959'),
+    potential: true,
   },
   {
     id: 'nicole',
@@ -576,6 +588,7 @@ export const agents: AgentInput[] = [
     version: '1.6',
     released: '2025-03-12',
     icon: icon('9/95/Agent_Soldier_0_-_Anby_Icon.png/revision/latest?cb=20251124023214'),
+    potential: true,
   },
   {
     id: 'soldier-11',
@@ -588,6 +601,7 @@ export const agents: AgentInput[] = [
     version: '1.0',
     released: '2024-07-04',
     icon: icon('6/62/Agent_Soldier_11_Icon.png/revision/latest?cb=20251124144310'),
+    potential: true,
   },
   {
     id: 'soukaku',
@@ -693,6 +707,7 @@ export const agents: AgentInput[] = [
     version: '1.7',
     released: '2025-04-23',
     icon: icon('d/d5/Agent_Vivian_Banshee_Icon.png/revision/latest?cb=20251124030057'),
+    potential: true,
   },
   {
     id: 'lycaon',
@@ -705,6 +720,7 @@ export const agents: AgentInput[] = [
     version: '1.0',
     released: '2024-07-04',
     icon: icon('2/2f/Agent_Von_Lycaon_Icon.png/revision/latest?cb=20251124022718'),
+    potential: true,
   },
   {
     id: 'ye-shunguang',

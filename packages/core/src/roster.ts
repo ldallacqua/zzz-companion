@@ -51,3 +51,19 @@ export function mergeRosters(a: RosterMap, b: RosterMap): RosterMap {
 
 export const sameRoster = (a: RosterMap, b: RosterMap) =>
   JSON.stringify(rosterFromMap(a)) === JSON.stringify(rosterFromMap(b))
+
+// --- Potential (ADR 0020) ------------------------------------------------------
+
+/**
+ * Some older Agents can be raised with Potential (Logistics Shop › Potential Archive): level 1
+ * reworks their kit, levels 2–6 only add stats. Kept apart from the roster: an Agent's Potential
+ * doesn't depend on owning them, and a level is permanent in the game.
+ */
+export const POTENTIAL_MAX = 6
+/** What one level costs in the Potential Archive. */
+export const POTENTIAL_COST = 1000
+
+export const PotentialSchema = z.number().int().min(0).max(POTENTIAL_MAX)
+
+/** Agent id → Potential level. Absent = 0 (never raised). */
+export type PotentialMap = Record<string, number>

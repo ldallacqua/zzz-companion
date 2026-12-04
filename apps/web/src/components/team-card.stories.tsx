@@ -17,7 +17,7 @@ const meta = {
       </div>
     ),
   ],
-  args: { guide: sunbringer, lineup: stun, roster: { owned: {}, revealed: [] } },
+  args: { guide: sunbringer, lineup: stun, roster: { owned: {}, revealed: [], potential: {} } },
 } satisfies Meta<typeof TeamCard>
 
 export default meta
@@ -35,7 +35,7 @@ export const Guest: Story = {
 
 /** The reader owns everyone (an alternative counts: Norma takes Roxy's slot). */
 export const Ready: Story = {
-  args: { roster: { owned: { robin: 0, sunbringer: 0, norma: 2 }, revealed: [] } },
+  args: { roster: { owned: { robin: 0, sunbringer: 0, norma: 2 }, revealed: [], potential: {} } },
   play: async ({ canvas }) => {
     await expect(canvas.getByTestId('field-badge')).toHaveTextContent('Ready')
     await expect(canvas.getByRole('group', { name: 'Robin · Sunbringer · Norma' })).toBeVisible()
@@ -44,10 +44,37 @@ export const Ready: Story = {
 
 /** One Agent away: who's missing, greyed out. */
 export const OneAway: Story = {
-  args: { roster: { owned: { robin: 0, sunbringer: 1 }, revealed: [] } },
+  args: { roster: { owned: { robin: 0, sunbringer: 1 }, revealed: [], potential: {} } },
   play: async ({ canvas }) => {
     await expect(canvas.getByTestId('field-badge')).toHaveTextContent('1 Agent away')
     await expect(canvas.getByText('Missing: Roxy')).toBeVisible()
+  },
+}
+
+const juFufu = sunbringer.lineups.find((l) => l.id === 'ju-fufu')!
+const fufuTeam = { robin: 0, sunbringer: 0, 'ju-fufu': 0 }
+
+/** Everyone owned, but Ju Fufu below the Potential this lineup needs (ADR 0020). */
+export const NeedsPotential: Story = {
+  args: { lineup: juFufu, roster: { owned: fufuTeam, revealed: [], potential: {} } },
+  play: async ({ canvas }) => {
+    await expect(canvas.getByTestId('field-badge')).toHaveTextContent('Needs Potential')
+    await expect(canvas.getByTestId('needs-potential')).toHaveTextContent(
+      'Ju Fufu needs Potential 1',
+    )
+    await expect(canvas.queryByText(/^Missing/)).toBeNull()
+  },
+}
+
+/** With Potential 1, the same lineup is ready. */
+export const PotentialMet: Story = {
+  args: {
+    lineup: juFufu,
+    roster: { owned: fufuTeam, revealed: [], potential: { 'ju-fufu': 1 } },
+  },
+  play: async ({ canvas }) => {
+    await expect(canvas.getByTestId('field-badge')).toHaveTextContent('Ready')
+    await expect(canvas.queryByTestId('needs-potential')).toBeNull()
   },
 }
 

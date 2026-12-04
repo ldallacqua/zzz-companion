@@ -7,6 +7,7 @@ import { useCompanion, type MotionPreference } from '@/lib/store'
 import { LOCALE_STORAGE_KEY } from '@/lib/locale-preference'
 import { useAccount } from '@/lib/account-store'
 import { useArsenal } from '@/lib/arsenal-store'
+import { usePotential } from '@/lib/potential-store'
 import { useRoster } from '@/lib/roster-store'
 
 export type MotionLevel = 'full' | 'reduced' | 'off'
@@ -48,6 +49,7 @@ export function Providers({ children }: { children: ReactNode }) {
     void useAccount.persist.rehydrate()
     void useRoster.persist.rehydrate()
     void useArsenal.persist.rehydrate()
+    void usePotential.persist.rehydrate()
   }, [])
 
   const locale = useLocale()

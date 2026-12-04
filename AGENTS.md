@@ -239,6 +239,12 @@ a suspect is cleared, a company is exposed. Glossary and character texts are the
    in `InputLegend`), never committed. Generic moves use the pt-BR client's
    words (Básico, Ataque em Cadeia, Assistência Rápida); kit names (Wishfire, Passion State) stay as
    the guides write them until their pt-BR names are checked on the wiki.
+7. **Potential** ([ADR 0020](docs/adr/0020-potential.md)): `Agent.potential` marks the 13 Agents
+   the Potential Archive sells levels for (`content.test.ts` pins the list; update it when the
+   Archive adds one). A slot gets `potential: 1` only when the guide's play assumes the reworked
+   kit (Ju Fufu with Sunbringer); `fieldable` then needs that level. Levels are stored per device
+   (`zzz-potential`), not synced yet: syncing needs a production migration, which waits for the
+   owner's go-ahead.
 
 ## Conventions
 

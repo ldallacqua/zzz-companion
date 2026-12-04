@@ -15,7 +15,7 @@ import {
   spring,
   stampIn,
 } from '@zzz/ui'
-import { agentShortName, MINDSCAPE_MAX, type Agent, type Locale } from '@zzz/core'
+import { agentShortName, MINDSCAPE_MAX, POTENTIAL_MAX, type Agent, type Locale } from '@zzz/core'
 import { attributesById, specialtiesById } from '@zzz/game'
 import { TraitIcon } from '@/lib/trait-icons'
 import { resized } from '@/lib/wiki-image'
@@ -24,6 +24,7 @@ import { useMotionLevel } from './providers'
 const ICON_WIDTHS = [96, 160, 283]
 export const TILE_SIZES = '(min-width: 1280px) 150px, (min-width: 768px) 18vw, 31vw'
 const LEVELS = Array.from({ length: MINDSCAPE_MAX + 1 }, (_, i) => i)
+const POTENTIAL_LEVELS = Array.from({ length: POTENTIAL_MAX + 1 }, (_, i) => i)
 
 /** Attribute accent for an agent (variants keep their own colour). */
 export const agentColor = (agent: Agent) => attributesById.get(agent.attribute)?.color ?? '#9a9aa3'
@@ -143,6 +144,9 @@ export interface AgentTileProps {
   level: number | null
   onToggle: (id: string) => void
   onLevel: (id: string, level: number) => void
+  /** Potential level, for an Agent that has Potential (ADR 0020); undefined otherwise. */
+  potential?: number
+  onPotential?: (id: string, level: number) => void
   /** Just ticked by the reader: play the stamp (never on hydration). */
   stamp?: boolean
   priority?: boolean
@@ -153,7 +157,16 @@ export interface AgentTileProps {
  * as its label. Owned tiles add a Mindscape strip (a separate button). Both states have the same
  * height and differ by stamp, strip, colour vs greyscale and frame — never by colour alone.
  */
-export function AgentTile({ agent, level, onToggle, onLevel, stamp, priority }: AgentTileProps) {
+export function AgentTile({
+  agent,
+  level,
+  onToggle,
+  onLevel,
+  potential,
+  onPotential,
+  stamp,
+  priority,
+}: AgentTileProps) {
   const t = useTranslations('agents')
   const locale = useLocale() as Locale
   const motionLevel = useMotionLevel()
@@ -242,13 +255,24 @@ export function AgentTile({ agent, level, onToggle, onLevel, stamp, priority }: 
             )}
           </label>
           {owned && (
-            <MindscapePicker
-              agentName={short}
-              color={color}
-              value={level}
-              onChange={(m) => onLevel(agent.id, m)}
-              onRemove={() => onToggle(agent.id)}
-            />
+            <div className="flex">
+              <MindscapePicker
+                agentName={short}
+                color={color}
+                value={level}
+                onChange={(m) => onLevel(agent.id, m)}
+                onRemove={() => onToggle(agent.id)}
+                compact={potential !== undefined}
+              />
+              {potential !== undefined && onPotential && (
+                <PotentialPicker
+                  agentName={short}
+                  color={color}
+                  value={potential}
+                  onChange={(p) => onPotential(agent.id, p)}
+                />
+              )}
+            </div>
           )}
         </div>
       </div>
@@ -270,12 +294,15 @@ export function MindscapePicker({
   value,
   onChange,
   onRemove,
+  compact = false,
 }: {
   agentName: string
   color: string
   value: number
   onChange: (level: number) => void
   onRemove: () => void
+  /** Shares the strip with the Potential button: no pips, the level alone says it. */
+  compact?: boolean
 }) {
   const t = useTranslations('agents')
   const [open, setOpen] = useState(false)
@@ -286,7 +313,7 @@ export function MindscapePicker({
     <Popover open={open} onOpenChange={setOpen}>
       <PopoverTrigger
         aria-label={t('mindscapeButton', { name: agentName, level: value })}
-        className="h-10 gap-2 px-2.5 relative z-10 flex w-full cursor-pointer items-center border-t border-border bg-surface-2 focus-inset transition-colors hover:bg-surface-3"
+        className="h-10 gap-2 px-2.5 min-w-0 relative z-10 flex flex-1 cursor-pointer items-center border-t border-border bg-surface-2 focus-inset transition-colors hover:bg-surface-3"
       >
         <span className="h-5 relative overflow-hidden" aria-hidden>
           <AnimatePresence initial={false} mode="popLayout">
@@ -301,7 +328,7 @@ export function MindscapePicker({
             </motion.span>
           </AnimatePresence>
         </span>
-        <span className="sm:flex hidden gap-[3px]" aria-hidden>
+        <span className={cn('gap-[3px]', compact ? 'hidden' : 'sm:flex hidden')} aria-hidden>
           {LEVELS.slice(1).map((i) => (
             <span
               key={i}
@@ -360,6 +387,79 @@ export function MindscapePicker({
               {t('notOwnedAction')}
             </Button>
           </div>
+        </div>
+      </PopoverContent>
+    </Popover>
+  )
+}
+
+/**
+ * The Potential button of an owned tile (ADR 0020), beside the Mindscape strip, and its P0–P6
+ * popover. Only on Agents that have Potential.
+ */
+export function PotentialPicker({
+  agentName,
+  color,
+  value,
+  onChange,
+}: {
+  agentName: string
+  color: string
+  value: number
+  onChange: (level: number) => void
+}) {
+  const t = useTranslations('agents')
+  const [open, setOpen] = useState(false)
+  const content = useRef<HTMLDivElement>(null)
+  const titleId = useId()
+
+  return (
+    <Popover open={open} onOpenChange={setOpen}>
+      <PopoverTrigger
+        aria-label={t('potentialButton', { name: agentName, level: value })}
+        className="h-10 px-2.5 relative z-10 flex shrink-0 cursor-pointer items-center border-t border-l border-border bg-surface-2 focus-inset transition-colors hover:bg-surface-3"
+        data-testid="potential-button"
+      >
+        <span
+          aria-hidden
+          className={cn('text-lg leading-5 display', value > 0 ? 'text-accent' : 'text-subtle')}
+        >
+          P{value}
+        </span>
+      </PopoverTrigger>
+      <PopoverContent
+        ref={content}
+        frame={color}
+        aria-labelledby={titleId}
+        className="w-[min(20rem,calc(100vw-1.5rem))]"
+        onOpenAutoFocus={(event) => {
+          event.preventDefault()
+          content.current?.querySelector<HTMLElement>('[data-state=on]')?.focus()
+        }}
+      >
+        <div className="p-3">
+          <p
+            id={titleId}
+            className="mb-2 font-mono text-[0.7rem] tracking-[0.2em] text-subtle uppercase"
+          >
+            {t('potentialTitle', { name: agentName })}
+          </p>
+          <Segmented<string>
+            label={t('potentialLevel')}
+            layoutId={`potential-${titleId}`}
+            className="grid grid-cols-7"
+            value={String(value)}
+            onValueChange={(v) => {
+              onChange(Number(v))
+              setOpen(false)
+            }}
+            options={POTENTIAL_LEVELS.map((p) => ({
+              value: String(p),
+              label: <span className="text-base font-extrabold font-display italic">P{p}</span>,
+            }))}
+          />
+          <p className="mt-2 text-xs text-muted">{t('potentialHint')}</p>
+          <p className="mt-1 text-xs text-subtle">{t('potentialDevice')}</p>
         </div>
       </PopoverContent>
     </Popover>

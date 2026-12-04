@@ -5,6 +5,7 @@ import {
   bestOverallLineup,
   fieldable,
   LineupSchema,
+  potentialPlan,
   TeamGuideSchema,
   teamsForAgent,
   type TeamGuideInput,
@@ -14,11 +15,13 @@ const t = (en: string) => ({ en, 'pt-BR': en })
 const slot = (
   agent: string,
   alternatives: { agent: string; standing: 'alternative' | 'skip' }[] = [],
+  potential?: number,
 ) => ({
   agent,
   role: 'support',
   why: t('why'),
   alternatives: alternatives.map((a) => ({ ...a, why: t('why') })),
+  ...(potential === undefined ? {} : { potential }),
 })
 const lineup = (
   id: string,
@@ -71,6 +74,7 @@ describe('team guides', () => {
     expect(fieldable(stun!, { robin: 0, sun: 0, roxy: 0 })).toEqual({
       status: 'ready',
       missing: [],
+      potential: [],
       picks: ['robin', 'sun', 'roxy'],
     })
     expect(fieldable(stun!, { robin: 0, sun: 0, koleda: 2 }).picks).toEqual([
@@ -83,6 +87,37 @@ describe('team guides', () => {
       missing: ['roxy'],
     })
     expect(fieldable(stun!, { sun: 0 }).status).toBe('far')
+  })
+
+  it('fieldable treats a slot Agent below the Potential the lineup needs as an open slot', () => {
+    const needs = LineupSchema.parse({
+      ...lineup('fufu', 'best', ['robin', 'sun', 'fufu']),
+      slots: [slot('robin'), slot('sun'), slot('fufu', [], 1)],
+    })
+    const owned = { robin: 0, sun: 0, fufu: 0 }
+    expect(fieldable(needs, owned)).toEqual({
+      status: 'one-away',
+      missing: [],
+      potential: [{ agent: 'fufu', level: 1 }],
+      picks: ['robin', 'sun', null],
+    })
+    expect(fieldable(needs, owned, { fufu: 1 }).status).toBe('ready')
+    expect(fieldable(needs, owned, { fufu: 6 }).status).toBe('ready')
+    // Not owned at all: missing, whatever the Potential says.
+    expect(fieldable(needs, { robin: 0, sun: 0 }, { fufu: 1 })).toMatchObject({
+      missing: ['fufu'],
+      potential: [],
+    })
+    // An alternative still fills the slot.
+    const withAlt = LineupSchema.parse({
+      ...lineup('fufu', 'best', ['robin', 'sun', 'fufu']),
+      slots: [
+        slot('robin'),
+        slot('sun'),
+        slot('fufu', [{ agent: 'nicole', standing: 'alternative' }], 1),
+      ],
+    })
+    expect(fieldable(withAlt, { ...owned, nicole: 0 }).picks[2]).toBe('nicole')
   })
 
   it('best overall is the first best lineup; best fieldable is the first one the reader can field', () => {
@@ -127,5 +162,58 @@ describe('team guides', () => {
     expect(met('faction', 'cisrt', 2, ['jane', 'seth'])).toBe(true)
     expect(met('specialty', 'anomaly', 1, ['seth'])).toBe(false)
     expect(met('agent', 'seth', 1, ['jane', 'seth'])).toBe(true)
+  })
+
+  it('potentialPlan: a level that unlocks a lineup, then level 1 (new kit), then stats only', () => {
+    const plan = TeamGuideSchema.parse(
+      guideInput('sun', [
+        {
+          ...lineup('fufu', 'best', ['robin', 'sun', 'fufu']),
+          slots: [slot('robin'), slot('sun'), slot('fufu', [], 1)],
+        },
+        lineup('jane', 'alternative', ['jane', 'seth', 'sun']),
+      ]),
+    )
+    const agents = [
+      { id: 'koleda', potential: true },
+      { id: 'jane', potential: true },
+      { id: 'fufu', potential: true },
+      { id: 'seth', potential: false },
+    ]
+    const owned = { robin: 0, sun: 0, fufu: 0, jane: 0, seth: 0, koleda: 0 }
+    const steps = potentialPlan(agents, [plan], owned, {})
+    expect(steps.map((s) => [s.agent, s.from, s.to, s.reason])).toEqual([
+      ['fufu', 0, 1, 'team'],
+      // Jane plays in a lineup the reader can field, so her kit comes before Koleda's.
+      ['jane', 0, 1, 'kit'],
+      ['koleda', 0, 1, 'kit'],
+    ])
+    expect(steps[0]!.unlocks.map((u) => u.lineup.id)).toEqual(['fufu'])
+
+    const later = potentialPlan(agents, [plan], owned, { fufu: 1, jane: 1, koleda: 6 })
+    expect(later.map((s) => [s.agent, s.to, s.reason])).toEqual([
+      ['jane', 2, 'stats'],
+      ['fufu', 2, 'stats'],
+    ])
+    // Agents the reader doesn't have get no step.
+    expect(potentialPlan(agents, [plan], { robin: 0 }, {})).toEqual([])
+
+    // A lineup below one the reader already fields isn't an unlock: Ju Fufu's level is a kit step.
+    const worse = TeamGuideSchema.parse(
+      guideInput('sun', [
+        lineup('jane', 'best', ['jane', 'seth', 'sun']),
+        {
+          ...lineup('fufu', 'alternative', ['robin', 'sun', 'fufu']),
+          slots: [slot('robin'), slot('sun'), slot('fufu', [], 1)],
+        },
+      ]),
+    )
+    expect(potentialPlan(agents, [worse], owned, {})[0]).toMatchObject({
+      agent: 'jane',
+      reason: 'kit',
+    })
+    expect(potentialPlan(agents, [worse], owned, {}).find((s) => s.agent === 'fufu')?.reason).toBe(
+      'kit',
+    )
   })
 })

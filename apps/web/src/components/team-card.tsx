@@ -1,21 +1,25 @@
 'use client'
 
-import type { CSSProperties } from 'react'
+import { useMemo, type CSSProperties } from 'react'
 import { useLocale, useTranslations } from 'next-intl'
 import { ArrowRight } from 'lucide-react'
 import { Badge, cn } from '@zzz/ui'
 import {
   agentShortName,
   fieldable,
+  fieldGaps,
   type Fieldability,
   type Lineup,
   type Locale,
+  type PotentialMap,
   type RosterMap,
   type TeamGuide,
 } from '@zzz/core'
 import { agentsById } from '@zzz/game'
 import { Link } from '@/i18n/navigation'
 import { isHidden } from '@/lib/agent-filters'
+import { usePotential } from '@/lib/potential-store'
+import { useRoster } from '@/lib/roster-store'
 import { agentColor, AgentIcon } from './agent-tile'
 import { StandingBadge } from './standing-badge'
 
@@ -23,21 +27,63 @@ import { StandingBadge } from './standing-badge'
 export interface RosterView {
   owned: RosterMap
   revealed: readonly string[]
+  /** Potential levels (ADR 0020); an Agent left out has none. */
+  potential: PotentialMap
 }
 
-/** Ready / 1 Agent away / Needs 2, for a lineup and the reader's Agents. */
+/** The reader's roster and Potential, once both have loaded on this device. */
+export function useRosterView(): RosterView | null {
+  const rosterReady = useRoster((s) => s.hydrated)
+  const potentialReady = usePotential((s) => s.hydrated)
+  const owned = useRoster((s) => s.owned)
+  const revealed = useRoster((s) => s.revealed)
+  const potential = usePotential((s) => s.levels)
+  return useMemo(
+    () => (rosterReady && potentialReady ? { owned, revealed, potential } : null),
+    [rosterReady, potentialReady, owned, revealed, potential],
+  )
+}
+
+/** Ready / 1 Agent away / Needs Potential / Needs 2, for a lineup and the reader's Agents. */
 export function FieldBadge({ field, className }: { field: Fieldability; className?: string }) {
   const t = useTranslations('teams')
   const variant =
     field.status === 'ready' ? 'primary' : field.status === 'one-away' ? 'warning' : 'default'
+  const onlyPotential = field.missing.length === 0 && field.potential.length > 0
   return (
     <Badge
       variant={variant}
       className={cn('px-1.5 text-[0.62rem]', className)}
       data-testid="field-badge"
     >
-      {t(`status.${field.status}`, { count: field.missing.length })}
+      {onlyPotential
+        ? t('status.potential')
+        : t(`status.${field.status}`, { count: fieldGaps(field) })}
     </Badge>
+  )
+}
+
+/** What stands between the reader and a lineup: Agents they lack, then Potential they lack. */
+export function FieldGaps({ field, roster }: { field: Fieldability; roster: RosterView | null }) {
+  const t = useTranslations('teams')
+  const locale = useLocale() as Locale
+  const nameOf = useAgentName(roster)
+  if (fieldGaps(field) === 0) return null
+  const list = (names: string[]) =>
+    new Intl.ListFormat(locale, { type: 'conjunction' }).format(names)
+  return (
+    <div className="space-y-1 font-mono text-[0.64rem] tracking-[0.12em] text-muted uppercase">
+      {field.missing.length > 0 && (
+        <p>
+          {t('missing', { count: field.missing.length, names: list(field.missing.map(nameOf)) })}
+        </p>
+      )}
+      {field.potential.map((p) => (
+        <p key={p.agent} className="text-warning" data-testid="needs-potential">
+          {t('needsPotential', { name: nameOf(p.agent), level: p.level })}
+        </p>
+      ))}
+    </div>
   )
 }
 
@@ -149,7 +195,7 @@ export function TeamCard({
   const locale = useLocale() as Locale
   const anchor = agentsById.get(guide.anchor)
   const hasRoster = roster !== null && Object.keys(roster.owned).length > 0
-  const field = hasRoster ? fieldable(lineup, roster.owned) : null
+  const field = hasRoster ? fieldable(lineup, roster.owned, roster.potential) : null
   const nameOf = useAgentName(roster)
   const names = lineup.slots.map((s, i) => nameOf(field?.picks[i] ?? s.agent)).join(' · ')
   const title = isClassifiedAgent(guide.anchor, roster)
@@ -194,16 +240,7 @@ export function TeamCard({
             />
           ))}
         </div>
-        {field && field.missing.length > 0 && (
-          <p className="font-mono text-[0.64rem] tracking-[0.12em] text-muted uppercase">
-            {t('missing', {
-              count: field.missing.length,
-              names: new Intl.ListFormat(locale, { type: 'conjunction' }).format(
-                field.missing.map(nameOf),
-              ),
-            })}
-          </p>
-        )}
+        {field && <FieldGaps field={field} roster={roster} />}
         <span className="gap-1.5 text-xs font-semibold mt-auto inline-flex items-center font-mono tracking-[0.14em] text-primary uppercase">
           {t(toRotation ? 'openRotation' : 'openTeam')}
           <ArrowRight

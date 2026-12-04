@@ -18,11 +18,13 @@ import {
   type OwnedView,
 } from '@/lib/agent-filters'
 import { useAccount } from '@/lib/account-store'
+import { usePotential } from '@/lib/potential-store'
 import { useRoster } from '@/lib/roster-store'
 import { rememberAuthIntent } from '@/lib/return-to'
 import { ActiveFilters, AgentFilters, AgentFilterSheet, SortControl } from './agent-filter-controls'
 import { AgentTile, HiddenAgentTile } from './agent-tile'
 import { PageHeading } from './page-heading'
+import { PotentialPlan } from './potential-plan'
 import {
   AccountNudge,
   MergeNotice,
@@ -51,7 +53,10 @@ export function AgentsView() {
 
   const rosterReady = useRoster((s) => s.hydrated)
   const accountReady = useAccount((s) => s.hydrated)
-  const hydrated = rosterReady && accountReady
+  const potentialReady = usePotential((s) => s.hydrated)
+  const potential = usePotential((s) => s.levels)
+  const setPotential = usePotential((s) => s.setPotential)
+  const hydrated = rosterReady && accountReady && potentialReady
   const storedOwned = useRoster((s) => s.owned)
   const storedRevealed = useRoster((s) => s.revealed)
   const nudgeDismissed = useRoster((s) => s.nudgeDismissed)
@@ -243,6 +248,8 @@ export function AgentsView() {
         }
       />
 
+      {hydrated && <PotentialPlan owned={owned} potential={potential} className="mt-4" />}
+
       <div className="mt-4 space-y-3">
         <div className="gap-2 lg:gap-3 lg:items-center flex">
           <div className="min-w-0 lg:max-w-sm flex-1">
@@ -409,6 +416,8 @@ export function AgentsView() {
                         setMindscape(id, level)
                         setUndo(null)
                       }}
+                      potential={agent.potential ? (potential[agent.id] ?? 0) : undefined}
+                      onPotential={setPotential}
                       stamp={stamped.has(agent.id)}
                       priority={i < EAGER_TILES}
                     />
