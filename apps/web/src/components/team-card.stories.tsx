@@ -53,11 +53,37 @@ export const OneAway: Story = {
 
 /** On build pages several cards share an anchor: the lineup is the title. */
 export const TitledByLineup: Story = {
-  args: { titleBy: 'lineup', lineup: sunbringer.lineups[1]! },
+  args: { titleBy: 'lineup', lineup: sunbringer.lineups.find((l) => l.id === 'nicole')! },
   play: async ({ canvas }) => {
     await expect(canvas.getByRole('heading', { name: 'With Nicole' })).toBeVisible()
     await expect(canvas.getByText('Sunbringer')).toBeVisible()
     await expect(canvas.getByText('See the team')).toBeVisible()
+  },
+}
+
+const nicole = sunbringer.lineups.find((l) => l.id === 'nicole')!
+
+/** A build page's card opens the lineup at its rotation: how to play the Agent in this team. */
+export const OpensRotation: Story = {
+  args: { titleBy: 'lineup', lineup: nicole, opens: 'rotation' },
+  play: async ({ canvas }) => {
+    await expect(canvas.getByText('See the rotation')).toBeVisible()
+    await expect(canvas.getByRole('link')).toHaveAttribute(
+      'href',
+      expect.stringMatching(/\/teams\/sunbringer\/?#nicole\/rotation$/),
+    )
+  },
+}
+
+/** A lineup with no rotation yet opens its team instead, with the usual label. */
+export const NoRotationYet: Story = {
+  args: { titleBy: 'lineup', lineup: { ...nicole, rotation: undefined }, opens: 'rotation' },
+  play: async ({ canvas }) => {
+    await expect(canvas.getByText('See the team')).toBeVisible()
+    await expect(canvas.getByRole('link')).toHaveAttribute(
+      'href',
+      expect.stringMatching(/\/teams\/sunbringer\/?#nicole$/),
+    )
   },
 }
 

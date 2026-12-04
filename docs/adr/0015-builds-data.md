@@ -1,7 +1,9 @@
 # ADR 0015 — Builds as researched game data, with variants ready for rotations
 
 - Status: accepted · the per-build source section is superseded by
-  [ADR 0017](0017-sources-backstage.md) (sources stay in the data, credited once in the footer)
+  [ADR 0017](0017-sources-backstage.md) (sources stay in the data, credited once in the footer) ·
+  "each variant will get its own rotation" is superseded by [ADR 0019](0019-rotations.md):
+  rotations belong to lineups, and build pages link to them
 - Date: 2026-11-18
 - Builds on [ADR 0011](0011-accounts-and-roster-sync.md) (game data and the roster) and
   [ADR 0010](0010-character-file-pages.md) (generic shells for spoiler entities).
