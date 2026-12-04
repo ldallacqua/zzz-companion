@@ -111,7 +111,7 @@ test.describe('Teams', () => {
     const rotation = page.getByTestId('team-rotation')
     await expect(rotation.getByTestId('rotation-before')).toContainText('Chain Attack to manual')
     await expect(rotation.getByTestId('rotation-phase-stun')).toContainText('Nicole')
-    await expect(rotation.locator('kbd', { hasText: 'Ultimate' }).first()).toBeVisible()
+    await expect(rotation.locator('kbd[title="Ultimate"]').first()).toBeVisible()
     await page.getByRole('radio', { name: 'With Anby (free)' }).click()
     await expect(rotation.getByTestId('rotation-phase-neutral')).toContainText('Anby')
     await expect(rotation.getByTestId('rotation-phase-stun')).not.toContainText('Nicole')
@@ -123,7 +123,12 @@ test.describe('Teams', () => {
     await open(page, '/pt-BR/teams/jane/#seth')
     const rotation = page.getByTestId('team-rotation')
     await expect(rotation.getByRole('heading', { name: 'O ciclo em resumo' })).toBeVisible()
+    // Icons, named in the legend (and as each keycap's text for screen readers).
     await expect(rotation.locator('kbd', { hasText: 'Segurar Básico' }).first()).toBeVisible()
+    await rotation.getByText('O que significam os ícones').click()
+    await expect(
+      rotation.getByTestId('input-legend').getByText('Segurar Básico', { exact: true }),
+    ).toBeVisible()
     await rotation.getByText('O que significam os termos').click()
     await expect(rotation.getByText('Salchow Jump', { exact: true })).toBeVisible()
   })

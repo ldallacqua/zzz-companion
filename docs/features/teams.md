@@ -52,7 +52,7 @@ research notes: [research-in-app.md](research-in-app.md).
       Assist") and up to three notes.
    3. **Rotation** ([ADR 0019](../adr/0019-rotations.md)): a setting to change first (Sunbringer
       needs manual Chain Attack), the loop at a glance (3–5 numbered lines, each with the Agent on
-      the field and the inputs), then one card per phase (start of the fight, outside the Stun, the
+      the field and the inputs as icon keycaps, named in a folded legend above it), then one card per phase (start of the fight, outside the Stun, the
       burst on Stun) with its steps, its other paths ("Already at 120 Wishfire?") and tips, the
       usual mistakes, and the kit's terms behind a disclosure. A lineup not researched yet says so.
    4. **Builds for this team**: each Agent plays their own build, so the page doesn't repeat it.

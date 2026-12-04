@@ -1,15 +1,55 @@
 'use client'
 
 import { useTranslations } from 'next-intl'
-import { ChevronRight } from 'lucide-react'
+import {
+  ArrowLeftRight,
+  ChevronDown,
+  ChevronRight,
+  Flame,
+  Hourglass,
+  Link,
+  Link2Off,
+  Shield,
+  Sparkle,
+  Sparkles,
+  Sword,
+  Wind,
+  type LucideIcon,
+} from 'lucide-react'
+import { COMBO_KEYS, type ComboKey } from '@zzz/core'
 import { cn } from '@zzz/ui'
-import type { ComboKey } from '@zzz/core'
+
+type Key = ComboKey['key']
+
+/**
+ * Our own symbol for each action (ADR 0019): generic icons, never the game's button art. A hold
+ * or a mash keeps the move's icon and adds a mark (see `Mark`), so the family reads at a glance.
+ */
+const ICONS: Record<Key, LucideIcon[]> = {
+  basic: [Sword],
+  'basic-hold': [Sword],
+  'basic-mash': [Sword],
+  special: [Sparkle],
+  ex: [Sparkles],
+  'ex-hold': [Sparkles],
+  ultimate: [Flame],
+  dodge: [Wind],
+  'dodge-counter': [Wind, Sword],
+  assist: [Shield],
+  switch: [ArrowLeftRight],
+  chain: [Link],
+  'chain-skip': [Link2Off],
+  wait: [Hourglass],
+}
+
+const HOLD = new Set<Key>(['basic-hold', 'ex-hold'])
+const MASH = new Set<Key>(['basic-mash'])
 
 /**
  * The keys that spend a resource stand out, so a combo's payoff is easy to spot: EX (energy) in
  * lime, the Ultimate (Decibels) in orange. Both pass AA on the keycap.
  */
-const tone = (key: ComboKey['key']) =>
+const tone = (key: Key) =>
   key === 'ultimate'
     ? 'border-accent/60 text-accent'
     : key === 'ex' || key === 'ex-hold'
@@ -17,27 +57,67 @@ const tone = (key: ComboKey['key']) =>
       : 'border-border-strong text-foreground'
 
 /** Not a button press (wait a beat, let a Chain prompt pass): dashed, so it never reads as a key. */
-const NOT_A_PRESS = new Set<ComboKey['key']>(['wait', 'chain-skip'])
+const NOT_A_PRESS = new Set<Key>(['wait', 'chain-skip'])
+
+/** Hold: a charge bar after the icon. Mash: three quick taps. */
+function Mark({ input }: { input: Key }) {
+  if (HOLD.has(input))
+    return <span aria-hidden className="h-1 w-3 shrink-0 rounded-full bg-current" />
+  if (MASH.has(input))
+    return (
+      <span aria-hidden className="gap-0.5 flex items-center">
+        {[0, 1, 2].map((i) => (
+          <span key={i} className="h-2.5 w-0.5 rounded-full bg-current" />
+        ))}
+      </span>
+    )
+  return null
+}
+
+/** The drawing alone (icon + hold/mash mark), for the keycap and the legend. */
+function InputSymbol({ input }: { input: Key }) {
+  const icons = ICONS[input]
+  return (
+    <span aria-hidden className="gap-0.5 inline-flex items-center">
+      {icons.map((Icon, i) => (
+        <Icon key={i} className={cn('shrink-0', i === 0 ? 'size-4' : 'size-3.5')} />
+      ))}
+      <Mark input={input} />
+    </span>
+  )
+}
 
 /**
- * One input of a rotation step as a keycap of our own drawing (ADR 0019): the action's name, never
- * the game's button art, so it reads the same on any device and in any key layout.
+ * One input of a rotation step as a keycap with our own icon (ADR 0019). The action's name is the
+ * accessible text (and the tooltip on hover); `InputLegend` names every icon for a first read.
  */
-export function InputGlyph({ input, className }: { input: ComboKey; className?: string }) {
+export function InputGlyph({
+  input,
+  className,
+  decorative = false,
+}: {
+  input: ComboKey
+  className?: string
+  /** Only the picture (hidden from assistive tech), when the name is written next to it. */
+  decorative?: boolean
+}) {
   const t = useTranslations('teams.key')
   const press = !NOT_A_PRESS.has(input.key)
-  // Sized as the step's main content (the reader looks for it first), not as metadata.
   const Tag = press ? 'kbd' : 'span'
+  const name = t(input.key)
   return (
     <Tag
+      title={decorative ? undefined : name}
+      aria-hidden={decorative || undefined}
       className={cn(
-        'min-h-7 gap-1 px-2 text-xs font-semibold sm:min-h-8 inline-flex items-center border bg-surface-2 font-mono tracking-[0.06em] whitespace-nowrap uppercase',
+        'min-h-8 min-w-8 gap-1 px-1.5 text-xs font-semibold inline-flex items-center justify-center border bg-surface-2 font-mono whitespace-nowrap',
         press ? cn('border-b-2', tone(input.key)) : 'border-dashed border-border-strong text-muted',
         className,
       )}
       data-key={input.key}
     >
-      {t(input.key)}
+      <InputSymbol input={input.key} />
+      {!decorative && <span className="sr-only">{name}</span>}
       {input.times && (
         <>
           <span aria-hidden className="text-muted">
@@ -67,5 +147,42 @@ export function ComboLine({ combo, className }: { combo: ComboKey[]; className?:
         </li>
       ))}
     </ol>
+  )
+}
+
+/**
+ * What each icon means, for the inputs this rotation uses (in a fixed order). Folded, so it costs
+ * one line once the icons are known.
+ */
+export function InputLegend({ keys, className }: { keys: Iterable<Key>; className?: string }) {
+  const t = useTranslations('teams')
+  const used = new Set(keys)
+  const shown = COMBO_KEYS.filter((key) => used.has(key))
+  if (shown.length === 0) return null
+  return (
+    <details className={cn('group bg-surface-2 chamfer-sm', className)} data-testid="input-legend">
+      <summary className="min-h-11 gap-2 px-4 text-sm font-semibold flex cursor-pointer list-none items-center focus-inset chamfer-sm [&::-webkit-details-marker]:hidden">
+        <span aria-hidden className="gap-1 flex items-center text-(--agent)">
+          <Sword className="size-4" />
+          <Sparkles className="size-4" />
+        </span>
+        {t('rotationLegend')}
+        <ChevronDown
+          className="size-4 ml-auto text-muted transition-transform group-open:rotate-180"
+          aria-hidden
+        />
+      </summary>
+      <ul className="gap-x-6 gap-y-2 px-4 pt-1 pb-4 text-sm sm:grid-cols-2 lg:grid-cols-3 grid">
+        {shown.map((key) => (
+          <li key={key} className="gap-3 flex items-center">
+            {/* A fixed column, so the names line up whatever the keycap's width. */}
+            <span className="w-11 flex shrink-0">
+              <InputGlyph input={{ key }} decorative />
+            </span>
+            <span>{t(`key.${key}`)}</span>
+          </li>
+        ))}
+      </ul>
+    </details>
   )
 }

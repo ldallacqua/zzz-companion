@@ -27,9 +27,13 @@ Agent's build: the same Sunbringer burst follows a different setup with Roxy, Ni
    `mistakes` and the kit's `terms`. A step names the Agent on the field, its inputs and one line of
    text; it can carry `inferred` / `confirmInGame` like any researched item.
 3. **Inputs are data, drawn by us.** `COMBO_KEYS` (Basic, Hold Basic, EX, Ultimate, Parry, Chain,
-   Skip Chain…) with an optional count render as keycaps (`InputGlyph`) labelled with the action's
-   name in each locale, never the game's button art (hard rule 6). EX and the Ultimate are tinted,
-   since they spend energy and Decibels.
+   Skip Chain…) with an optional count render as keycaps (`InputGlyph`) showing an icon of our own
+   (generic Lucide icons: a sword for Basic, sparkles for EX, a flame for the Ultimate…), never the
+   game's button art (hard rule 6). A hold keeps the move's icon and adds a charge bar, a mash adds
+   three taps. EX and the Ultimate are tinted, since they spend energy and Decibels. The action's
+   name in each locale is the keycap's text for screen readers and its tooltip, and a folded legend
+   above the loop names every icon the rotation uses. (First shipped as written names; icons read
+   faster mid-fight and fit a phone's width.)
 4. **Same rules as the rest of the guide**: our words, no "%" (kit thresholds such as 120 Wishfire
    or 40 s are fine), each line ≤ `ROTATION_LINE_MAX` (140) and each term ≤ `TERM_MAX` (180),
    steps played only by the lineup's Agents, phases in fight order, no site named on the page.

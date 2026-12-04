@@ -234,8 +234,8 @@ a suspect is cleared, a company is exposed. Glossary and character texts are the
    or alternative in another guide (`teams.test.ts`).
 6. **Rotations** ([ADR 0019](docs/adr/0019-rotations.md)) belong to a lineup and are researched
    and cited like the rest of the guide, in our words: no "%", each line ≤ `ROTATION_LINE_MAX`,
-   steps played by the lineup's own Agents (`teams.test.ts`). Inputs are `COMBO_KEYS`, drawn as our
-   own keycaps (`InputGlyph`), never the game's button art. Generic moves use the pt-BR client's
+   steps played by the lineup's own Agents (`teams.test.ts`). Inputs are `COMBO_KEYS`, drawn as
+   keycaps with our own icons (`InputGlyph`, named in `InputLegend`), never the game's button art. Generic moves use the pt-BR client's
    words (Básico, Ataque em Cadeia, Assistência Rápida); kit names (Wishfire, Passion State) stay as
    the guides write them until their pt-BR names are checked on the wiki.
 
