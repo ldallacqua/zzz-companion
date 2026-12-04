@@ -480,6 +480,89 @@ const roxyRotation = {
   sources: [...rotationSources, 'prydwen-roxy'],
 }
 
+const juFufuEx = {
+  agent: 'ju-fufu',
+  combo: [k('switch'), k('ex'), k('switch')],
+  text: t(
+    'Early in the fight, switch to Ju Fufu for her EX and back: it gets her Tiger’s Roar up sooner.',
+    'Logo no começo da luta, troque para a Ju Fufu, use o EX e volte: o Tiger’s Roar dela sai mais cedo.',
+  ),
+}
+const juFufuRotation = {
+  before: [
+    manualChain,
+    t(
+      'Unlock Ju Fufu’s Potential (level 1, Potential Archive in the Logistics Shop): her play here assumes it.',
+      'Desbloqueie o Potential da Ju Fufu (nível 1, Potential Archive na Logistics Shop): este ciclo conta com ele.',
+    ),
+  ],
+  summary: [
+    openWithRobin,
+    {
+      agent: 'ju-fufu',
+      combo: [k('switch'), k('ex'), k('switch')],
+      text: t(
+        'Swap to Ju Fufu for her EX, then back; otherwise she stays off the field and Hu Wei fights for her.',
+        'Troque para a Ju Fufu, use o EX e volte; no resto do tempo ela fica fora de campo e o Hu Wei luta por ela.',
+      ),
+    },
+    buildWishfire,
+    burstAtAGlance,
+    robinAgain,
+  ],
+  phases: [
+    { ...opener, steps: [...opener.steps, juFufuEx] },
+    neutral(
+      [
+        {
+          agent: 'ju-fufu',
+          combo: [k('switch'), k('ex'), k('ultimate'), k('switch')],
+          text: t(
+            'Daze bar slow to fill? Switch to Ju Fufu for EX and her Ultimate, a burst of Daze, then back.',
+            'Atordoamento enchendo devagar? Troque para a Ju Fufu, use o EX e a Ultimate dela, e volte.',
+          ),
+        },
+      ],
+      [
+        t(
+          'Keep Ju Fufu off the field: Hu Wei attacks by himself, and at 100 Might she launches a Chain Attack.',
+          'Deixe a Ju Fufu fora de campo: o Hu Wei ataca sozinho e, com 100 de Might, ela solta um Ataque em Cadeia.',
+        ),
+      ],
+    ),
+    burst(
+      [],
+      [
+        t(
+          'Hitting a Stunned boss fills Ju Fufu’s Might: off the field, her Chain Attack renews Tiger’s Roar for the burst.',
+          'Acertar um chefe atordoado enche o Might da Ju Fufu: fora de campo, o Ataque em Cadeia dela renova o Tiger’s Roar.',
+        ),
+      ],
+    ),
+  ],
+  mistakes: [
+    mistakes.wishfireCap,
+    mistakes.eex2,
+    mistakes.lateUlt,
+    t(
+      'Keeping Ju Fufu on the field: Hu Wei only builds Might, and her Chain Attack only fires, while she is off it.',
+      'Deixar a Ju Fufu em campo: o Hu Wei só junta Might, e o Ataque em Cadeia dela só sai, com ela fora de campo.',
+    ),
+    mistakes.autoChain,
+  ],
+  terms: [
+    ...terms,
+    {
+      term: 'Hu Wei, Might, Tiger’s Roar',
+      means: t(
+        'Hu Wei is Ju Fufu’s tiger. Off the field he builds Might; at 100 her Chain Attack gives the squad Tiger’s Roar: more CRIT DMG and Ultimate damage.',
+        'O Hu Wei é o tigre da Ju Fufu. Fora de campo ele junta Might; com 100, o Ataque em Cadeia dela dá Tiger’s Roar à equipe: mais Dano CRIT e dano de Ultimate.',
+      ),
+    },
+  ],
+  sources: [...rotationSources, 'prydwen-ju-fufu'],
+}
+
 const nicoleRotation = {
   before: [manualChain],
   summary: [
@@ -540,7 +623,7 @@ const anbyRotation = {
 export const sunbringerTeams: TeamGuideInput = {
   anchor: 'sunbringer',
   gameVersion: '3.4',
-  checkedOn: ON,
+  checkedOn: '2026-12-04',
   lineups: [
     {
       id: 'stun',
@@ -586,6 +669,42 @@ export const sunbringerTeams: TeamGuideInput = {
       bangboo: [sleepwalkerboo, sumoboo, pomPom],
       whyNot,
       rotation: roxyRotation,
+    },
+    {
+      id: 'ju-fufu',
+      name: t('With Ju Fufu', 'Com a Ju Fufu'),
+      standing: 'alternative',
+      sources: ['prydwen-sunbringer', 'prydwen-ju-fufu', 'mobalytics-sunbringer'],
+      slots: [
+        robin,
+        sunbringer,
+        {
+          agent: 'ju-fufu',
+          role: 'stun',
+          why: t(
+            'Lots of Daze from off the field; her Tiger’s Roar boosts both of Sunbringer’s Ultimates.',
+            'Muito Atordoamento fora de campo; o Tiger’s Roar dela fortalece as duas Ultimates da Alvorada.',
+          ),
+          sources: ['prydwen-sunbringer', 'prydwen-ju-fufu', 'mobalytics-sunbringer'],
+        },
+      ],
+      order: {
+        edges: [{ from: 'robin', to: 'sunbringer', kind: 'quick-assist' }],
+        notes: [
+          robinFirst,
+          quickAssist,
+          t(
+            'Ju Fufu goes last: she works from off the field, and you switch to her only for EX.',
+            'A Ju Fufu vai por último: ela trabalha fora de campo, e você só troca para ela para o EX.',
+          ),
+        ],
+        inferred: true,
+        confirmInGame: checkOrder,
+        sources: ['prydwen-sunbringer'],
+      },
+      bangboo: [sleepwalkerboo, sumoboo, pomPom],
+      whyNot,
+      rotation: juFufuRotation,
     },
     {
       id: 'nicole',
@@ -759,7 +878,7 @@ export const sunbringerTeams: TeamGuideInput = {
       kind: 'primary',
       label: 'Prydwen: Sunbringer',
       url: 'https://www.prydwen.gg/zenless/characters/sunbringer',
-      checkedOn: ON,
+      checkedOn: '2026-12-04',
       guideVersion: '3.4',
       took: t('teams, order, W-Engines', 'equipes, ordem, Motores-W'),
     },
@@ -780,6 +899,15 @@ export const sunbringerTeams: TeamGuideInput = {
       checkedOn: '2026-12-04',
       guideVersion: '3.2',
       took: t('how to play her in a rotation', 'como jogar com ela na rotação'),
+    },
+    {
+      id: 'prydwen-ju-fufu',
+      kind: 'primary',
+      label: 'Prydwen: Ju Fufu',
+      url: 'https://www.prydwen.gg/zenless/characters/ju-fufu',
+      checkedOn: '2026-12-04',
+      guideVersion: '3.4',
+      took: t('how she plays with Sunbringer, Drive Discs', 'como joga com a Alvorada, Discos'),
     },
     {
       id: 'prydwen-nicole',
@@ -804,7 +932,7 @@ export const sunbringerTeams: TeamGuideInput = {
       kind: 'cross-check',
       label: 'Game8: Sunbringer',
       url: 'https://game8.co/games/Zenless-Zone-Zero/archives/597616',
-      checkedOn: ON,
+      checkedOn: '2026-12-04',
       took: t('teams, Bangboo', 'equipes, Bangboo'),
     },
     {
@@ -826,7 +954,7 @@ export const sunbringerTeams: TeamGuideInput = {
       kind: 'cross-check',
       label: 'Mobalytics: Sunbringer',
       url: 'https://mobalytics.gg/zzz/builds/sunbringer-build',
-      checkedOn: ON,
+      checkedOn: '2026-12-04',
       took: t('teams', 'equipes'),
     },
     {
