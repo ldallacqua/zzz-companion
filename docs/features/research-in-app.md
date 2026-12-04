@@ -435,19 +435,22 @@ Ultimate, the Quick Assist prompt should show Sunbringer.").
 **§3 Rotation.** See §3.
 
 **§4 Builds for this team.** Each Agent plays their own build, so the team page doesn't repeat it
-(ADR 0018). One card per Agent of the lineup on show (the reader's stand-in when they're missing
-the slot's Agent), in team order, with only what this team changes:
+(ADR 0018). A card for each Agent of the lineup on show (the reader's stand-in when they're
+missing the slot's Agent) that this team changes, in team order, with only what changes:
 
 - A W-Engine note reuses the ladder row's anatomy (icon, `StandingBadge`, name) with the team's
   one-line why: one that does more here ("Best: Iridescent Starsong. Also gives the squad
   Laceration DMG, Sunbringer's damage type") or isn't worth it here ("Not worth it: Kaboom the
-  Cannon. Raises ATK, which Sunbringer doesn't use").
+  Cannon. Raises ATK, which Sunbringer doesn't use"), greyed so it doesn't read as a pick.
 - Role targets: what to build differently in this role ("Energy Regen first: her own damage
   barely matters here").
-- When nothing changes, one line says so: "Nothing changes in this team: use the full build."
 - Each card ends with "Full build: {name} →".
+- The Agents the team doesn't change get no card: they share one line, "Nothing changes for
+  Sunbringer and Roxy in this team: use their full builds.", followed by their "Full build" links.
+  A team that changes nothing (Jane's, in 3.4) is just that line.
 
-The build page owns the rest: the W-Engine ladder with Best / Alternative / Free and where to get
+The build page owns the rest: the W-Engine ladder with Best / Alternative / Free (Free means no
+pulls, worked out from where to get the W-Engine, so it's the same on every build) and where to get
 each (`ObtainLine`: "3.4 W-Engine banner · ends Jan 12, 2027", "Box Galaxy shop"), the "I have
 it" toggles, the Drive Disc sets and slots, stat targets and skill priority with "Core Skill"
 first.
