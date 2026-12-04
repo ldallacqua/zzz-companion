@@ -20,7 +20,7 @@ function Label({ children }: { children: ReactNode }) {
 /**
  * How a lineup plays (ADR 0019): a setting to change first, the loop at a glance, then each phase
  * step by step (with the other ways it can go), the usual mistakes and the kit's terms. Steps name
- * the Agent on the field and the inputs, as keycaps with the game's skill icons (named in legends).
+ * the Agent on the field and the inputs, as the game's skill icons (named in legends).
  * Texts are ours, without percentages.
  */
 export function TeamRotation({ lineup, roster }: { lineup: Lineup; roster: RosterView | null }) {

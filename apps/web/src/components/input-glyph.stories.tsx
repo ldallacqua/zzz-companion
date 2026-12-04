@@ -13,7 +13,7 @@ const meta = {
 export default meta
 type Story = StoryObj<typeof meta>
 
-/** One input as a keycap with the game's own skill icon (hotlinked); the name is its text. */
+/** One input as the game's own skill icon (hotlinked), no box; the name is its text. */
 export const Default: Story = {
   play: async ({ canvasElement }) => {
     const key = canvasElement.querySelector('kbd')!

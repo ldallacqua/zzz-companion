@@ -25,7 +25,7 @@ type Key = ComboKey['key']
 
 /**
  * Drawn by us where the game has no icon (switch, wait), and in place of the game's icon if it
- * can't load, so a keycap never ends up empty.
+ * can't load, so an input is never left blank.
  */
 const OWN: Record<Key, LucideIcon[]> = {
   basic: [Sword],
@@ -55,8 +55,8 @@ function SkillIcon({
   small?: boolean
 }) {
   const [failed, setFailed] = useState(false)
-  const size = small ? 18 : 22
-  if (failed) return <Own className={cn('shrink-0', small ? 'size-4' : 'size-5')} />
+  const size = small ? 20 : 28
+  if (failed) return <Own className={cn('shrink-0', small ? 'size-5' : 'size-7')} />
   return (
     // Plain <img>: the CDN serves pre-sized copies and rejects image proxies (see GameIcon).
     // eslint-disable-next-line @next/next/no-img-element
@@ -83,17 +83,17 @@ const HOLD = new Set<Key>(['basic-hold', 'ex-hold'])
 const MASH = new Set<Key>(['basic-mash'])
 
 /**
- * The keys that spend a resource stand out, so a combo's payoff is easy to spot: EX (energy) in
- * lime, the Ultimate (Decibels) in orange. Both pass AA on the keycap.
+ * The icon stands alone, as in the game (no box around it). Our marks and the count take the
+ * colour of what they spend: EX (energy) lime, the Ultimate (Decibels) orange.
  */
 const tone = (key: Key) =>
   key === 'ultimate'
-    ? 'border-accent/60 bg-accent/15 text-accent'
+    ? 'text-accent'
     : key === 'ex' || key === 'ex-hold'
-      ? 'border-primary/60 bg-primary/10 text-primary'
-      : 'border-border-strong text-foreground'
+      ? 'text-primary'
+      : 'text-foreground'
 
-/** Not a button press (wait a beat, let a Chain prompt pass): dashed, so it never reads as a key. */
+/** Not a button press (wait a beat, let a Chain prompt pass): dimmed, so it never reads as a key. */
 const NOT_A_PRESS = new Set<Key>(['wait', 'chain-skip'])
 
 /** Hold: a half-charged meter (not a minus sign). Mash: three quick taps. */
@@ -118,7 +118,7 @@ function Mark({ input }: { input: Key }) {
   return null
 }
 
-/** The drawing alone (icon + hold/mash mark), for the keycap and the legend. */
+/** The drawing alone (icon + hold/mash mark), for the step and the legend. */
 function InputSymbol({ input }: { input: Key }) {
   const official = INPUT_ICONS[input]
   const own = OWN[input]
@@ -129,12 +129,12 @@ function InputSymbol({ input }: { input: Key }) {
             <SkillIcon key={i} src={src} fallback={own[i] ?? own[0]!} small={i > 0} />
           ))
         : own.map((Icon, i) => (
-            <Icon key={i} className={cn('shrink-0', i === 0 ? 'size-5' : 'size-4')} />
+            <Icon key={i} className={cn('shrink-0', i === 0 ? 'size-7' : 'size-5')} />
           ))}
       {/* Skipping a Chain: the Chain icon, struck through. */}
       {input === 'chain-skip' && (
         <span className="inset-0 absolute grid place-items-center">
-          <span className="h-0.5 w-[130%] -rotate-45 bg-current" />
+          <span className="h-0.5 w-[120%] -rotate-45 rounded-full bg-current" />
         </span>
       )}
       <Mark input={input} />
@@ -143,8 +143,9 @@ function InputSymbol({ input }: { input: Key }) {
 }
 
 /**
- * One input of a rotation step as a keycap with the game's own skill icon (ADR 0019). The action's
- * name is the accessible text (and the tooltip on hover); `InputLegend` names every icon.
+ * One input of a rotation step: the game's own skill icon (ADR 0019), with our hold/mash mark and
+ * the count. The action's name is the accessible text (and the tooltip on hover); `InputLegend`
+ * names every icon.
  */
 export function InputGlyph({
   input,
@@ -165,8 +166,8 @@ export function InputGlyph({
       title={decorative ? undefined : name}
       aria-hidden={decorative || undefined}
       className={cn(
-        'min-h-8 min-w-8 gap-1 px-1.5 text-xs font-semibold inline-flex items-center justify-center border bg-surface-2 font-mono whitespace-nowrap',
-        press ? cn('border-b-2', tone(input.key)) : 'border-dashed border-border-strong text-muted',
+        'min-h-8 gap-1 text-xs font-semibold inline-flex items-center font-mono whitespace-nowrap',
+        press ? tone(input.key) : 'text-muted opacity-70',
         className,
       )}
       data-key={input.key}
@@ -185,7 +186,7 @@ export function InputGlyph({
   )
 }
 
-/** A step's inputs in order, as a list of keycaps (a screen reader hears each one). */
+/** A step's inputs in order, as a list of icons (a screen reader hears each name). */
 export function ComboLine({ combo, className }: { combo: ComboKey[]; className?: string }) {
   const t = useTranslations('teams')
   if (combo.length === 0) return null
@@ -231,7 +232,7 @@ export function InputLegend({ keys, className }: { keys: Iterable<Key>; classNam
       <ul className="gap-x-6 gap-y-2 px-4 pt-1 pb-4 text-sm sm:grid-cols-2 lg:grid-cols-3 grid">
         {shown.map((key) => (
           <li key={key} className="gap-3 flex items-center">
-            {/* A fixed column, so the names line up whatever the keycap's width. */}
+            {/* A fixed column, so the names line up whatever the icon's width. */}
             <span className="w-11 flex shrink-0">
               <InputGlyph input={{ key }} decorative />
             </span>
