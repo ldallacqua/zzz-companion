@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/nextjs-vite'
 import { expect, screen, waitFor } from 'storybook/test'
+import { agents } from '@zzz/game'
 import { useRoster } from '@/lib/roster-store'
 import { AgentsView } from './agents-view'
 
@@ -36,7 +37,7 @@ export const GuestEmpty: Story = {
 export const GuestWithAgents: Story = {
   parameters: { roster: { owned: { ellen: 2, anby: 6, miyabi: 0, lycaon: 1 } } },
   play: async ({ canvas }) => {
-    await expect(canvas.getByText('You own 4 of 62 Agents')).toBeInTheDocument()
+    await expect(canvas.getByText(`You own 4 of ${agents.length} Agents`)).toBeInTheDocument()
     await expect(canvas.getByRole('heading', { name: 'Keep your Agents' })).toBeInTheDocument()
   },
 }
