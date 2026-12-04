@@ -24,6 +24,12 @@ export const attributes: AttributeInput[] = [
     color: '#e6dcc6',
     base: 'physical',
   },
+  {
+    id: 'genesis-flare',
+    name: { en: 'Genesis Flare', 'pt-BR': 'Chama Primordial' },
+    color: '#ffa94d',
+    base: 'fire',
+  },
 ]
 
 export const specialties: Specialty[] = [
@@ -94,4 +100,6 @@ export const gameFactions: GameFaction[] = [
     name: { en: 'Airspace Patrol Department', 'pt-BR': 'Departamento de Patrulha Aérea' },
   },
   { id: 'flint-workshop', name: { en: 'Flint Workshop', 'pt-BR': 'Oficina Flint' } },
+  { id: 'roscaelifer', name: { en: 'Roscaelifer', 'pt-BR': 'Roscaelifer' } },
+  { id: 'unknown-realm', name: { en: 'Unknown Realm', 'pt-BR': 'Reino Desconhecido' } },
 ]

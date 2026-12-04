@@ -12,7 +12,7 @@ import type { BuildInput } from '@zzz/core'
  * Updating a build: edit its entry, set `updated` to the current version, and run
  * `pnpm --filter @zzz/game test`.
  */
-export const BUILDS_REVIEWED_FOR = '3.3'
+export const BUILDS_REVIEWED_FOR = '3.4'
 
 const guide = (slug: string) => ({
   label: 'Prydwen.gg',
@@ -454,7 +454,7 @@ export const builds: BuildInput[] = [
   },
   {
     agent: 'claret',
-    updated: '3.2',
+    updated: '3.4',
     sources: [guide('claret')],
     variants: [
       {
@@ -463,6 +463,7 @@ export const builds: BuildInput[] = [
           { id: 'crimson-thirst', phase: 1 },
           { id: 'bloodmarrow-coffer', phase: 5 },
           { id: 'catty-luck', phase: 1 },
+          { id: 'candlelit-scheme', phase: 5 },
         ],
         discs: [
           {
@@ -737,34 +738,44 @@ export const builds: BuildInput[] = [
   },
   {
     agent: 'ju-fufu',
-    updated: '2.0',
+    updated: '3.4',
     sources: [guide('ju-fufu')],
     variants: [
       {
         id: 'standard',
         wEngines: [
           { id: 'roaring-fur-nace', phase: 1 },
+          { id: 'chief-sidekick', phase: 1 },
           { id: 'blazing-laurel', phase: 1 },
           { id: 'hellfire-gears', phase: 1 },
-          { id: 'precious-fossilized-core', phase: 5 },
+          { id: 'steam-oven', phase: 5 },
         ],
         discs: [
           {
             four: 'king-of-the-summit',
-            two: [['shockstar-disco'], ['woodpecker-electro'], ['astral-voice', 'hormone-punk']],
+            two: [
+              ['shockstar-disco'],
+              ['woodpecker-electro'],
+              ['astral-voice', 'hormone-punk'],
+              ['swing-jazz'],
+            ],
           },
           {
             four: 'swing-jazz',
             two: [['king-of-the-summit'], ['shockstar-disco'], ['astral-voice', 'hormone-punk']],
           },
           {
-            four: 'proto-punk',
-            two: [['king-of-the-summit'], ['astral-voice', 'hormone-punk'], ['swing-jazz']],
+            four: 'bloodwing-nocturne',
+            two: [['shockstar-disco'], ['astral-voice', 'hormone-punk'], ['swing-jazz']],
           },
         ],
-        main: { '4': [['crit-rate', 'atk-pct']], '5': [['atk-pct']], '6': [['impact', 'atk-pct']] },
+        main: {
+          '4': [['crit-rate', 'atk-pct']],
+          '5': [['atk-pct']],
+          '6': [['impact', 'energy-regen']],
+        },
         substats: [['crit-rate'], ['atk-pct', 'atk'], ['crit-dmg'], ['pen']],
-        skills: ['chain', 'special', 'basic', 'assist', 'dodge'],
+        skills: ['chain', 'special', 'assist', 'basic', 'dodge'],
       },
     ],
   },
@@ -1505,6 +1516,30 @@ export const builds: BuildInput[] = [
     ],
   },
   {
+    agent: 'robin',
+    updated: '3.4',
+    sources: [guide('robin')],
+    variants: [
+      {
+        id: 'standard',
+        wEngines: [
+          { id: 'iridescent-starsong', phase: 1 },
+          { id: 'tusks-of-fury', phase: 1 },
+          { id: 'half-sugar-bunny', phase: 1 },
+          { id: 'original-transmorpher', phase: 5 },
+        ],
+        discs: [{ four: 'bunny-in-wonderland', two: [['yunkui-tales']] }],
+        main: {
+          '4': [['hp-pct']],
+          '5': [['hp-pct']],
+          '6': [['impact'], ['hp-pct']],
+        },
+        substats: [['hp-pct'], ['hp'], ['crit-rate', 'crit-dmg']],
+        skills: ['special', 'assist', 'chain', 'basic', 'dodge'],
+      },
+    ],
+  },
+  {
     agent: 'roxy',
     updated: '3.2',
     sources: [guide('roxy')],
@@ -1820,6 +1855,36 @@ export const builds: BuildInput[] = [
     ],
   },
   {
+    agent: 'sunbringer',
+    updated: '3.4',
+    sources: [guide('sunbringer')],
+    variants: [
+      {
+        id: 'standard',
+        wEngines: [
+          { id: 'dragonfire-mirage', phase: 1 },
+          { id: 'crimson-thirst', phase: 1 },
+          { id: 'bloodmarrow-coffer', phase: 5 },
+          { id: 'catty-luck', phase: 5 },
+        ],
+        discs: [
+          {
+            four: 'monument-of-the-star',
+            two: [['woodpecker-electro'], ['inferno-metal'], ['thorned-rose'], ['puffer-electro']],
+          },
+          { four: 'thorned-rose', two: [['inferno-metal']] },
+        ],
+        main: {
+          '4': [['crit-rate']],
+          '5': [['fire-dmg']],
+          '6': [['def-pct']],
+        },
+        substats: [['crit-rate'], ['def-pct'], ['crit-dmg'], ['pen'], ['def']],
+        skills: ['chain', 'special', 'basic', 'assist', 'dodge'],
+      },
+    ],
+  },
+  {
     agent: 'sunna',
     updated: '2.6',
     sources: [guide('sunna')],
@@ -1918,32 +1983,34 @@ export const builds: BuildInput[] = [
   },
   {
     agent: 'vivian',
-    updated: '2.3',
+    updated: '3.4',
     sources: [guide('vivian')],
     variants: [
       {
         id: 'standard',
         wEngines: [
           { id: 'flight-of-fancy', phase: 1 },
+          { id: 'angel-in-the-shell', phase: 1 },
           { id: 'weeping-gemini', phase: 5 },
         ],
         discs: [
           {
             four: 'phaethons-melody',
             two: [
-              ['chaos-jazz', 'freedom-blues'],
-              ['chaotic-metal'],
+              ['chaos-jazz', 'freedom-blues', 'feathered-fate'],
+              ['chaotic-metal', 'shining-aria'],
               ['astral-voice', 'hormone-punk'],
+              ['puffer-electro'],
             ],
           },
         ],
         main: {
           '4': [['anomaly-proficiency']],
-          '5': [['ether-dmg'], ['pen-ratio', 'atk-pct']],
+          '5': [['pen-ratio'], ['ether-dmg'], ['atk-pct']],
           '6': [['anomaly-mastery']],
         },
         substats: [['anomaly-proficiency'], ['atk-pct'], ['atk', 'pen']],
-        skills: ['basic', 'chain', 'special', 'assist', 'dodge'],
+        skills: ['assist', 'basic', 'special', 'chain', 'dodge'],
       },
     ],
   },

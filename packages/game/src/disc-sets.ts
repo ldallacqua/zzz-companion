@@ -1,7 +1,7 @@
 import type { DiscSetInput } from '@zzz/core'
 
 /**
- * Every Drive Disc set (wiki "Category:Drive Discs", 30 as of v3.3, Nov 2026; sets the game
+ * Every Drive Disc set (wiki "Category:Drive Discs", 32 as of v3.4, Dec 2026; sets the game
  * removed are left out). Names: each page's "Other Languages" table. Icons are hotlinked from the
  * wiki CDN, never committed. The 2- and 4-piece bonuses, in our words, live in `gear-notes.ts`.
  */
@@ -10,6 +10,11 @@ export const discSets: DiscSetInput[] = [
     id: 'astral-voice',
     name: { en: 'Astral Voice', 'pt-BR': 'Voz Astral' },
     icon: 'https://static.wikia.nocookie.net/zenless-zone-zero/images/c/cf/Drive_Disc_Astral_Voice_Icon.png/revision/latest?cb=20241220071227',
+  },
+  {
+    id: 'bloodwing-nocturne',
+    name: { en: 'Bloodwing Nocturne', 'pt-BR': 'Canção das Asas de Sangue' },
+    icon: 'https://static.wikia.nocookie.net/zenless-zone-zero/images/d/d6/Drive_Disc_Bloodwing_Nocturne_Icon.png/revision/latest?cb=20261202041513',
   },
   {
     id: 'branch-and-blade-song',
@@ -65,6 +70,11 @@ export const discSets: DiscSetInput[] = [
     id: 'king-of-the-summit',
     name: { en: 'King of the Summit', 'pt-BR': 'Rei do Monte' },
     icon: 'https://static.wikia.nocookie.net/zenless-zone-zero/images/b/be/Drive_Disc_King_of_the_Summit_Icon.png/revision/latest?cb=20250607050621',
+  },
+  {
+    id: 'monument-of-the-star',
+    name: { en: 'Monument of the Star', 'pt-BR': 'Monumento da Estrela' },
+    icon: 'https://static.wikia.nocookie.net/zenless-zone-zero/images/0/05/Drive_Disc_Monument_of_the_Star_Icon.png/revision/latest?cb=20261202041509',
   },
   {
     id: 'moonlight-lullaby',

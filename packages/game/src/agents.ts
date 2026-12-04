@@ -1,7 +1,7 @@
 import type { AgentInput } from '@zzz/core'
 
 /**
- * Every released playable Agent (wiki "Agent/List", 62 agents as of v3.3, Nov 2026).
+ * Every released playable Agent (wiki "Agent/List", 64 agents as of v3.4, Dec 2026).
  * Names: each agent page's "Other Languages" table (pt-BR = the Portuguese client).
  * Icons are © HoYoverse and are NOT stored in this repository: they point to the community
  * wiki's CDN (see README → "Assets & licensing").
@@ -496,6 +496,17 @@ export const agents: AgentInput[] = [
     icon: icon('c/ce/Agent_Remielle_Dan_Icon.png/revision/latest?cb=20260730003256'),
   },
   {
+    id: 'robin',
+    name: 'Robin',
+    rank: 'S',
+    attribute: 'ether',
+    specialty: 'defense',
+    faction: 'unknown-realm',
+    version: '3.4',
+    released: '2026-12-02',
+    icon: icon('6/6f/Agent_Robin_Icon.png/revision/latest?cb=20261202101314'),
+  },
+  {
     id: 'roxy',
     name: 'Roxy Ifrita Pryce',
     short: 'Roxy',
@@ -600,6 +611,17 @@ export const agents: AgentInput[] = [
     version: '2.8',
     released: '2026-05-27',
     icon: icon('5/59/Agent_Starlight_-_Billy_Kid_Icon.png/revision/latest?cb=20260506071044'),
+  },
+  {
+    id: 'sunbringer',
+    name: { en: 'Sunbringer', 'pt-BR': 'Alvorada' },
+    rank: 'S',
+    attribute: 'genesis-flare',
+    specialty: 'armorer',
+    faction: 'roscaelifer',
+    version: '3.4',
+    released: '2026-12-02',
+    icon: icon('5/5a/Agent_Sunbringer_Icon.png/revision/latest?cb=20261202100840'),
   },
   {
     id: 'sunna',
