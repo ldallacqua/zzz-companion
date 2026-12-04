@@ -532,8 +532,9 @@ function TeamOrder({ lineup, roster }: { lineup: Lineup; roster: RosterView | nu
 }
 
 /**
- * Each Agent plays their own build (ADR 0018). Per Agent: only what this team changes (a W-Engine
- * that ranks differently here, what to build differently) and a link to the full build.
+ * Each Agent plays their own build (ADR 0018). A card for each Agent this team changes (a W-Engine
+ * that does more here or isn't worth it here, role targets); one line for the rest. Every Agent
+ * gets a link to the full build.
  */
 function TeamBuilds({
   guide,
@@ -548,65 +549,104 @@ function TeamBuilds({
   const tb = useTranslations('builds')
   const locale = useLocale() as Locale
   const nameOf = useAgentName(roster)
+  const agents = openSlots(lineup, roster).map(({ agent: id }) => ({
+    id,
+    engines: (guide.wEngines.find((w) => w.agent === id)?.picks ?? []).flatMap((p) => {
+      const engine = wEnginesById.get(p.id)
+      return engine && !isClassifiedWEngine(engine, roster) ? [{ ...p, engine }] : []
+    }),
+    targets: guide.discs.find((d) => d.agent === id)?.targets ?? [],
+  }))
+  const changed = agents.filter((a) => a.engines.length > 0 || a.targets.length > 0)
+  const unchanged = agents.filter((a) => a.engines.length === 0 && a.targets.length === 0)
+  const fullBuild = (id: string) => (
+    <Link
+      key={id}
+      href={`/builds/${id}`}
+      className="min-h-10 gap-1.5 px-1 -mx-1 text-xs font-semibold inline-flex items-center self-start font-mono tracking-[0.14em] text-primary uppercase focus-inset hover:text-foreground"
+    >
+      {t('fullBuild', { name: nameOf(id) })}
+      <ArrowRight className="size-3.5" aria-hidden />
+    </Link>
+  )
   return (
-    <ul className="gap-3 lg:grid-cols-3 md:grid-cols-2 grid">
-      {openSlots(lineup, roster).map(({ agent: id }) => {
-        const engines = (guide.wEngines.find((w) => w.agent === id)?.picks ?? []).flatMap((p) => {
-          const engine = wEnginesById.get(p.id)
-          return engine && !isClassifiedWEngine(engine, roster) ? [{ ...p, engine }] : []
-        })
-        const targets = guide.discs.find((d) => d.agent === id)?.targets ?? []
-        return (
-          <li key={id} className="bg-border p-px chamfer-sm" data-testid={`team-build-${id}`}>
-            <div className="gap-3 p-4 flex h-full flex-col bg-surface chamfer-sm">
-              <AgentHeading agentId={id} roster={roster} />
-              {engines.length === 0 && targets.length === 0 ? (
-                <p className="text-sm text-muted">{t('buildsUnchanged')}</p>
-              ) : (
-                <ul className="space-y-3">
-                  {engines.map((p) => (
-                    <li key={p.id} className="gap-3 flex items-start">
-                      <GameIcon src={p.engine.icon} kind="w-engine" size={40} />
-                      <div className="min-w-0">
-                        <p className="gap-1.5 flex flex-wrap items-center">
-                          <StandingBadge standing={p.standing} />
-                          <span className="text-sm font-semibold">{p.engine.name[locale]}</span>
-                        </p>
-                        <p className="mt-0.5 text-sm text-muted">{p.why[locale]}</p>
-                        <InferenceNote
-                          inferred={p.inferred}
-                          confirmInGame={p.confirmInGame}
-                          className="mt-1"
-                        />
-                      </div>
-                    </li>
-                  ))}
-                  {targets.length > 0 && (
-                    <li>
-                      <p className="font-mono text-[0.64rem] tracking-[0.14em] text-muted uppercase">
-                        {tb('targets')}
-                      </p>
-                      <ul className="mt-1 space-y-1 text-sm pl-5 list-disc">
-                        {targets.map((target) => (
-                          <li key={target.en}>{target[locale]}</li>
-                        ))}
-                      </ul>
-                    </li>
-                  )}
-                </ul>
-              )}
-              <Link
-                href={`/builds/${id}`}
-                className="min-h-10 gap-1.5 text-xs font-semibold mt-auto inline-flex items-center self-start font-mono tracking-[0.14em] text-primary uppercase focus-inset hover:text-foreground"
-              >
-                {t('fullBuild', { name: nameOf(id) })}
-                <ArrowRight className="size-3.5" aria-hidden />
-              </Link>
-            </div>
-          </li>
-        )
-      })}
-    </ul>
+    <div className="space-y-3">
+      {changed.length > 0 && (
+        <ul className="gap-3 lg:grid-cols-3 md:grid-cols-2 grid">
+          {changed.map(({ id, engines, targets }) => (
+            <li key={id} className="bg-border p-px chamfer-sm" data-testid={`team-build-${id}`}>
+              <div className="gap-3 p-4 flex h-full flex-col bg-surface chamfer-sm">
+                <AgentHeading agentId={id} roster={roster} />
+                {engines.length > 0 && (
+                  <ul className="space-y-3">
+                    {engines.map((p) => {
+                      const skip = p.standing === 'skip'
+                      return (
+                        <li key={p.id} className="gap-3 flex items-start">
+                          <GameIcon
+                            src={p.engine.icon}
+                            kind="w-engine"
+                            size={40}
+                            className={cn(skip && 'opacity-60 grayscale')}
+                          />
+                          <div className="min-w-0">
+                            <p className="gap-1.5 flex flex-wrap items-center">
+                              <StandingBadge standing={p.standing} />
+                              <span
+                                className={cn(
+                                  'text-base display leading-none',
+                                  skip && 'text-muted',
+                                )}
+                              >
+                                {p.engine.name[locale]}
+                              </span>
+                            </p>
+                            <p className="mt-1 text-sm text-muted">{p.why[locale]}</p>
+                            <InferenceNote
+                              inferred={p.inferred}
+                              confirmInGame={p.confirmInGame}
+                              className="mt-1"
+                            />
+                          </div>
+                        </li>
+                      )
+                    })}
+                  </ul>
+                )}
+                {targets.length > 0 && (
+                  <div>
+                    <p className="font-mono text-[0.64rem] tracking-[0.14em] text-muted uppercase">
+                      {tb('targets')}
+                    </p>
+                    <ul className="mt-1 space-y-1 text-sm pl-5 list-disc">
+                      {targets.map((target) => (
+                        <li key={target.en}>{target[locale]}</li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+                <div className="mt-auto">{fullBuild(id)}</div>
+              </div>
+            </li>
+          ))}
+        </ul>
+      )}
+      {unchanged.length > 0 && (
+        <div data-testid="team-builds-unchanged">
+          <p className="text-sm text-muted">
+            {t('buildsUnchanged', {
+              count: unchanged.length,
+              names: new Intl.ListFormat(locale, { type: 'conjunction' }).format(
+                unchanged.map((a) => nameOf(a.id)),
+              ),
+            })}
+          </p>
+          <div className="gap-x-5 flex flex-wrap items-center">
+            {unchanged.map((a) => fullBuild(a.id))}
+          </div>
+        </div>
+      )}
+    </div>
   )
 }
 

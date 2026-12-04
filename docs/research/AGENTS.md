@@ -94,9 +94,9 @@ the result with a one-line reason. The comparison never goes on an app page
 ([ADR 0017](../adr/0017-sources-backstage.md)).
 
 When a finding moves into the app, put it where it belongs
-([ADR 0018](../adr/0018-team-pages-show-the-team.md)): what holds for an Agent in any team (the
-free W-Engine, stat targets from their kit, Core Skill first) goes in their build, where to get a
-W-Engine goes on the W-Engine, and the team guide keeps only what that team changes. The notes
+([ADR 0018](../adr/0018-team-pages-show-the-team.md)): what holds for an Agent in any team (reasons,
+stat targets from their kit, Core Skill first) goes in their build, where to get a W-Engine goes on
+the W-Engine (that also makes it Free), and the team guide keeps only what that team changes. The notes
 themselves keep their full W-Engine, Drive Disc and skill sections: the owner reads them as one
 page per team.
 

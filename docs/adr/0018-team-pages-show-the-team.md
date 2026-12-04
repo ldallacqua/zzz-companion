@@ -36,17 +36,20 @@ first).
 - **"Builds for this team" shows only what the team changes.** One card per Agent: the team's
   W-Engine notes (a standing and why, e.g. "Not worth it: Kaboom the Cannon"), the team's
   suggested targets, or "Nothing changes in this team", and a link to the full build.
-- **Builds own the gear.** On the build page every W-Engine has a standing (the first is Best, a
-  marked free pick is Free, the rest Alternative), where to get it when researched, and the build's
-  own reason when it has one. The build page also shows suggested targets and the Core Skill first
+- **Builds own the gear.** On the build page every W-Engine has a standing (the first is Best;
+  below it, one that can be had without pulls is Free, the rest Alternative), where to get it when
+  researched, and the build's own reason, under the W-Engine's summary, when it has one. Free comes
+  from the W-Engine's `obtain` (`canGetWithoutPulls`: Box Galaxy shop, free battle pass, free
+  rewards), so the same W-Engine is Free on every build that ranks it below the top. The build page also shows suggested targets and the Core Skill first
   when the Agent's kit calls for it.
 - **The data follows the page.**
   - `WEngineSchema.obtain` holds where to get a W-Engine (was on each team pick).
-  - `BuildVariant` gains `free` and `why` per W-Engine, `targets` and `coreFirst`.
+  - `BuildVariant` gains `why` per W-Engine, `targets` and `coreFirst`.
   - `TeamGuide.wEngines` keeps only team notes, each with a required `why`; `TeamGuide.discs.targets`
     only team targets (plus the maintainers' `disagreement`); `TeamGuide.skills` is removed.
-  - Tests: a team W-Engine note is about a W-Engine in that Agent's build, or one to skip; a free
-    pick can be had without pulls; build reasons stay one line without "%".
+  - Tests: a team W-Engine note is about a W-Engine in that Agent's build, or one to skip; the
+    researched free W-Engines say where to get them without pulls; build reasons stay one line
+    without "%".
 
 ## Consequences
 

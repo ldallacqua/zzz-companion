@@ -196,9 +196,9 @@ export const features: Feature[] = [
     act: 'loadout',
     title: { en: 'Teams', 'pt-BR': 'Equipes' },
     description: {
-      en: 'The best teams for each main DPS, ranked: the lineup you can field today, team order, what each build changes in the team, and Bangboo, without the guides’ math.',
+      en: 'The best teams for each main DPS, ranked: the lineup you can field today, team order, what the team changes in each build, and Bangboo, without the guides’ math.',
       'pt-BR':
-        'As melhores equipes para cada DPS principal, em ordem: a escalação que você já monta hoje, a ordem do time, o que muda em cada build no time e Bangboo, sem as contas dos guias.',
+        'As melhores equipes para cada DPS principal, em ordem: a escalação que você já monta hoje, a ordem da equipe, o que a equipe muda em cada build e Bangboo, sem as contas dos guias.',
     },
   },
   {

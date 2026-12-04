@@ -220,8 +220,8 @@ a suspect is cleared, a company is exposed. Glossary and character texts are the
    wiki for game facts; every item cites source ids. Mark our own deductions `inferred` (with
    `confirmInGame` when the game can confirm them).
 3. **Team pages show the team; builds own the gear** ([ADR 0018](docs/adr/0018-team-pages-show-the-team.md)).
-   What holds for an Agent in any team goes in their build: the free W-Engine (`free`), reasons,
-   stat targets, Core Skill first. Where to get a W-Engine goes in `w-engines.ts` (`obtain`). A
+   What holds for an Agent in any team goes in their build: reasons, stat targets, Core Skill
+   first. Where to get a W-Engine goes in `w-engines.ts` (`obtain`), and decides if it's Free. A
    team guide keeps only what the team changes: W-Engine notes with a `why` (one that does more
    here, or `skip`), role targets and maintainers' `disagreement` notes (never shown). Bangboo
    (`bangboo.ts`) are wiki data: names from "Other Languages", icons hotlinked, bonus conditions

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { compareVersions, LOCALES, MAIN_STAT_SLOTS, WHY_MAX } from '@zzz/core'
+import { canGetWithoutPulls, compareVersions, LOCALES, MAIN_STAT_SLOTS, WHY_MAX } from '@zzz/core'
 import {
   agents,
   agentsById,
@@ -135,16 +135,17 @@ describe('builds', () => {
             }
   })
 
-  it('a free pick can be had without pulls, and says where', () => {
-    const noPulls = (o: { kind: string; shop?: string; tier?: string }) =>
-      o.kind === 'free' ||
-      (o.kind === 'shop' && o.shop === 'box-galaxy') ||
-      (o.kind === 'battle-pass' && o.tier === 'free')
-    for (const b of builds)
-      for (const v of b.variants)
-        for (const w of v.wEngines)
-          if (w.free)
-            expect(wEnginesById.get(w.id)?.obtain.some(noPulls), `${b.agent}: ${w.id}`).toBe(true)
+  it('the researched free W-Engines say where to get them without pulls (ADR 0018)', () => {
+    // Free is worked out from `obtain`, so it reads the same on every build that ranks them.
+    for (const id of [
+      'catty-luck',
+      'original-transmorpher',
+      'precious-fossilized-core',
+      'slice-of-time',
+      'steam-oven',
+      'weeping-gemini',
+    ])
+      expect(canGetWithoutPulls(wEnginesById.get(id)?.obtain ?? []), id).toBe(true)
   })
 })
 

@@ -70,8 +70,9 @@ teammate in another guide (tested). `e2e/teams.spec.ts` checks the raw HTML of e
 
 1. Research it (`docs/research/AGENTS.md`): the primary guide, the cross-checks and the wiki.
 2. Add `packages/game/src/team-guides/<anchor>.ts` and list it in `team-guides/index.ts`; add any
-   new Bangboo to `bangboo.ts`. Sort each finding: what holds for the Agent in any team (the free
-   W-Engine, stat targets from their kit, Core Skill first) goes in their build, where to get a
-   W-Engine goes in `w-engines.ts`, and the guide keeps only what this team changes.
+   new Bangboo to `bangboo.ts`. Sort each finding: what holds for the Agent in any team (reasons,
+   stat targets from their kit, Core Skill first) goes in their build, where to get a W-Engine
+   goes in `w-engines.ts` (it also decides if the W-Engine is Free), and the guide keeps only what
+   this team changes.
 3. `pnpm --filter @zzz/game test`: references, standings, reason length, no "%", sources.
 4. Add the page to `lighthouserc.cjs` only if it's a new kind of page.

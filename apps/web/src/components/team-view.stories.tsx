@@ -46,9 +46,13 @@ export const Guest: Story = {
     await expect(canvas.getByTestId('order-edges')).toHaveTextContent(
       'Robin → Sunbringer: Quick Assist',
     )
-    // Robin's W-Engine does more in this team; Sunbringer's and Roxy's builds don't change here.
+    // Robin's W-Engine does more in this team; Sunbringer's and Roxy's builds don't change here,
+    // so they share one line instead of two empty cards.
     await expect(canvas.getByTestId('team-build-robin')).toHaveTextContent('Laceration')
-    await expect(canvas.getByTestId('team-build-roxy')).toHaveTextContent('Nothing changes')
+    await expect(canvas.queryByTestId('team-build-roxy')).toBeNull()
+    await expect(canvas.getByTestId('team-builds-unchanged')).toHaveTextContent(
+      'Nothing changes for Sunbringer and Roxy in this team: use their full builds.',
+    )
     await expect(canvas.getByRole('link', { name: /Full build: Roxy/ })).toBeVisible()
     await expect(canvas.queryByRole('button', { name: /I have it/ })).toBeNull()
   },

@@ -34,6 +34,7 @@ import {
 import {
   agentShortName,
   bestOwnedWEngine,
+  canGetWithoutPulls,
   compareVersions,
   teamsForAgent,
   type Agent,
@@ -51,6 +52,7 @@ import {
   GAME_VERSION,
   specialtiesById,
   teamGuides,
+  wEnginesById,
 } from '@zzz/game'
 import { Link } from '@/i18n/navigation'
 import { isHidden } from '@/lib/agent-filters'
@@ -242,10 +244,16 @@ function OpenBuild({
   const roster = rosterReady ? { owned: rosterOwned, revealed } : null
   const isClassified = (w: WEngine) => isClassifiedWEngine(w, roster)
   const best = arsenalReady ? bestOwnedWEngine(variant, ownedEngines) : null
-  // Every pick gets a standing: the first is the best, a marked free pick is Free (ADR 0018).
+  // Every pick gets a standing: the first is the best; below it, one to get without pulls is Free,
+  // worked out from the W-Engine itself so it reads the same on every build (ADR 0018).
   const ladder: LadderPick[] = variant.wEngines.map((w, i) => ({
     ...w,
-    standing: i === 0 ? 'best' : w.free ? 'free' : 'alternative',
+    standing:
+      i === 0
+        ? 'best'
+        : canGetWithoutPulls(wEnginesById.get(w.id)?.obtain ?? [])
+          ? 'free'
+          : 'alternative',
   }))
   const level = rosterReady && agent.id in rosterOwned ? (rosterOwned[agent.id] ?? 0) : null
   const stale = compareVersions(BUILDS_REVIEWED_FOR, GAME_VERSION) < 0

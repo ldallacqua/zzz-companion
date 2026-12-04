@@ -24,10 +24,11 @@ What to equip on every Agent. Data and sourcing: [ADR 0015](../adr/0015-builds-d
   Slots 1–3 are fixed (HP, ATK, DEF) and recede; 4–6 show the main stat to aim for and the
   fallbacks. Below: the 4 + 2 set split and the top W-Engine, plus "Best you have" when the player
   owns a lower-ranked one.
-- **W-Engines**: ranked list (#1 large), each with rank, a standing (the first Best, a free pick
-  Free, the rest Alternative), "Signature" for the Agent's own, the Overclock phase when the
-  ranking assumes duplicates (P5), the build's reason or the item's one-line summary, where to get
-  it (once researched) and an "I have it" toggle. Lists longer than four collapse.
+- **W-Engines**: ranked list (#1 large), each with rank, a standing (the first Best; below it, one
+  to get without pulls Free, the same on every build; the rest Alternative), "Signature" for the
+  Agent's own, the Overclock phase when the ranking assumes duplicates (P5), the item's one-line
+  summary, the build's reason when it has one, where to get it (once researched) and an "I have
+  it" toggle. Lists longer than four collapse.
 - **Drive Discs**: the best 4-piece set (both bonuses) and 2-piece set, each with up to two
   alternatives. When the source names no 2-piece set, the board says the other two slots can be
   any set.

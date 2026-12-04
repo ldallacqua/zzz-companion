@@ -91,6 +91,18 @@ export const ObtainSchema = z.discriminatedUnion('kind', [
 ])
 export type Obtain = z.infer<typeof ObtainSchema>
 
+/**
+ * Can be had without pulls: a free reward, the Box Galaxy shop or the free battle pass. A W-Engine
+ * that can is "Free" on every build that ranks it below the top (ADR 0018).
+ */
+export const canGetWithoutPulls = (obtain: readonly Obtain[]) =>
+  obtain.some(
+    (o) =>
+      o.kind === 'free' ||
+      (o.kind === 'shop' && o.shop === 'box-galaxy') ||
+      (o.kind === 'battle-pass' && o.tier === 'free'),
+  )
+
 export const WEngineRankSchema = z.enum(['S', 'A', 'B'])
 export type WEngineRank = z.infer<typeof WEngineRankSchema>
 
@@ -151,16 +163,15 @@ export const BuildVariantSchema = z.object({
   /** Required when the Agent has several variants (the tab labels). */
   name: LocalizedTextSchema.optional(),
   /**
-   * Best first. `phase` = the W-Engine's Overclock phase the ranking assumes (1–5); `free` marks
-   * the pick to get without pulls; `why` is a one-line reason for this Agent, shown instead of the
-   * W-Engine's summary.
+   * Best first. `phase` = the W-Engine's Overclock phase the ranking assumes (1–5); `why` is a
+   * one-line reason for this Agent, shown under the W-Engine's summary. Whether a pick is Free
+   * comes from the W-Engine's `obtain` (`canGetWithoutPulls`), the same on every build.
    */
   wEngines: z
     .array(
       z.object({
         id: IdSchema,
         phase: z.number().int().min(1).max(5).default(1),
-        free: z.boolean().default(false),
         why: LocalizedTextSchema.optional(),
       }),
     )

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { bestOwnedWEngine, BuildSchema, compareVersions } from './game'
+import { bestOwnedWEngine, BuildSchema, canGetWithoutPulls, compareVersions } from './game'
 
 const variant = {
   id: 'standard',
@@ -55,6 +55,16 @@ describe('builds', () => {
       id: 'deep-sea-visitor',
       rank: 1,
     })
+  })
+
+  it('counts the Box Galaxy shop, the free battle pass and free rewards as no pulls', () => {
+    expect(canGetWithoutPulls([{ kind: 'shop', shop: 'box-galaxy' }, { kind: 'any-banner' }])).toBe(
+      true,
+    )
+    expect(canGetWithoutPulls([{ kind: 'battle-pass', tier: 'free' }])).toBe(true)
+    expect(canGetWithoutPulls([{ kind: 'battle-pass', tier: 'paid' }])).toBe(false)
+    expect(canGetWithoutPulls([{ kind: 'shop', shop: 'residual-signal' }])).toBe(false)
+    expect(canGetWithoutPulls([])).toBe(false)
   })
 
   it('compares game versions numerically', () => {

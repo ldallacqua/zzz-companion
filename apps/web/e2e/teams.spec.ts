@@ -34,7 +34,7 @@ const SECTIONS = {
     'A equipe',
     'Ordem da equipe',
     'Rotação',
-    'Builds neste time',
+    'Builds nesta equipe',
     'Bangboo',
     'Como melhorar',
   ],

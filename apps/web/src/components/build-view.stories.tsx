@@ -64,6 +64,16 @@ export const Researched: Story = {
   },
 }
 
+/** Free comes from the W-Engine, not the build: Steam Oven is Free on Koleda's page too. */
+export const FreeFromTheItem: Story = {
+  args: { agentId: 'koleda' },
+  play: async ({ canvas }) => {
+    const row = canvas.getByTestId('w-engine-steam-oven')
+    await expect(row.querySelector('[data-standing="free"]')).not.toBeNull()
+    await expect(row).toHaveTextContent('Box Galaxy shop')
+  },
+}
+
 /** Two variants: switching changes only the slots that differ, and the URL hash. */
 export const Variants: Story = {
   args: { agentId: 'caesar' },

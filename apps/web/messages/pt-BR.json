@@ -321,7 +321,7 @@
     "then": "depois",
     "setSplit": "Bônus de conjunto",
     "wEngines": "Motores-W",
-    "wEnginesLede": "O melhor primeiro. Marque os que você tem para ver o melhor que já pode equipar.",
+    "wEnginesLede": "O melhor primeiro; os Grátis não precisam de pulls. Marque os que você tem para ver o melhor que já pode equipar.",
     "discs": "Discos",
     "discsLede": "Um conjunto de 4 peças e um de 2 peças, o melhor primeiro.",
     "fourPiece": "4 peças",
@@ -372,11 +372,11 @@
     "hubBuilds": "Builds",
     "hubTeams": "Equipes",
     "bestTeams": "Melhores equipes",
-    "bestTeamsLede": "Equipes em que {name} joga, na ordem dos guias.",
+    "bestTeamsLede": "Equipes em que {name} joga, a melhor primeiro.",
     "noTeams": "Ainda não há guia de equipe para {name}.",
     "allTeams": "Todas as equipes",
     "targets": "Metas sugeridas",
-    "coreSkill": "Core Skill"
+    "coreSkill": "Habilidade Principal"
   },
   "teams": {
     "kicker": "Esquadrões",
@@ -408,7 +408,7 @@
     "pageKicker": "Equipe",
     "back": "Todas as equipes",
     "docTitle": "Equipes de {name}",
-    "agentMetaDescription": "As melhores equipes para {name} em Zenless Zone Zero: formações, ordem da equipe, o que muda em cada build no time e Bangboo.",
+    "agentMetaDescription": "As melhores equipes para {name} em Zenless Zone Zero: formações, ordem da equipe, o que a equipe muda em cada build e Bangboo.",
     "lineupLabel": "Formações de {name}",
     "checked": "Conferido em {date} · para a {version}",
     "stale": "Conferido para a versão {version}; o jogo está na {current}. Algumas escolhas podem ter mudado.",
@@ -419,9 +419,9 @@
     "orderLede": "Monte nesta ordem no jogo: o primeiro começa em campo.",
     "rotation": "Rotação",
     "rotationBody": "Passo a passo, como esta equipe joga: a abertura, o burst no Atordoamento e os erros comuns.",
-    "builds": "Builds neste time",
-    "buildsLede": "Cada Agente usa a própria build. Aqui, só o que muda neste time.",
-    "buildsUnchanged": "Nada muda neste time: use a build completa.",
+    "builds": "Builds nesta equipe",
+    "buildsLede": "Cada Agente usa a própria build. Aqui, só o que muda nesta equipe.",
+    "buildsUnchanged": "{count, plural, one {Nada muda para {names} nesta equipe: use a build completa.} other {Nada muda para {names} nesta equipe: use as builds completas.}}",
     "improve": "Como melhorar",
     "improveBody": "Primeiro as melhorias grátis, depois o que vale gastar, em ordem.",
     "slot": "Vaga {n}",
@@ -446,7 +446,7 @@
       "best": "Melhor",
       "alternative": "Alternativa",
       "free": "Grátis",
-      "skip": "Não vale"
+      "skip": "Não compensa"
     },
     "obtain": {
       "limited-banner": "Banner limitado · até {date}",
