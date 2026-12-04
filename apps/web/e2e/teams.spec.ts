@@ -106,6 +106,28 @@ test.describe('Teams', () => {
     await expect(page).toHaveURL(/#seth$/)
   })
 
+  test('the rotation follows the lineup switch, step by step with keycaps', async ({ page }) => {
+    await open(page, '/en/teams/sunbringer/#nicole')
+    const rotation = page.getByTestId('team-rotation')
+    await expect(rotation.getByTestId('rotation-before')).toContainText('Chain Attack to manual')
+    await expect(rotation.getByTestId('rotation-phase-stun')).toContainText('Nicole')
+    await expect(rotation.locator('kbd', { hasText: 'Ultimate' }).first()).toBeVisible()
+    await page.getByRole('radio', { name: 'With Anby (free)' }).click()
+    await expect(rotation.getByTestId('rotation-phase-neutral')).toContainText('Anby')
+    await expect(rotation.getByTestId('rotation-phase-stun')).not.toContainText('Nicole')
+    // Ranks, never quantifies (ADR 0016): no guide percentages in the steps.
+    await expect(rotation).not.toContainText('%')
+  })
+
+  test('the rotation reads in pt-BR, keys included', async ({ page }) => {
+    await open(page, '/pt-BR/teams/jane/#seth')
+    const rotation = page.getByTestId('team-rotation')
+    await expect(rotation.getByRole('heading', { name: 'O ciclo num relance' })).toBeVisible()
+    await expect(rotation.locator('kbd', { hasText: 'Segurar Básico' }).first()).toBeVisible()
+    await rotation.getByText('O que os termos querem dizer').click()
+    await expect(rotation.getByText('Salchow Jump', { exact: true })).toBeVisible()
+  })
+
   test('Builds and Teams share a tab, with a switch between them', async ({ page }) => {
     await open(page, '/en/builds/')
     const hub = page.getByRole('navigation', { name: 'Builds and teams' })

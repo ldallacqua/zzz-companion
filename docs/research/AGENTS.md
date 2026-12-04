@@ -11,8 +11,8 @@ answer questions such as "what's my best team?", "how do I play it?", "is anythi
 worth pulling?" and "what should I upgrade first?".
 
 They are **notes, not app data**. Nothing in `apps/` or `packages/` reads them. They are also the
-groundwork for the planned [Teams](../features/teams.md) feature, rotations and the pull advisor.
-When those features are built, take the picks from here and re-check them; don't copy the notes.
+groundwork for [Teams](../features/teams.md), their rotations (ADR 0019) and the planned pull
+advisor. When a feature uses them, take the picks from here and re-check them; don't copy the notes.
 
 Each game version has one overview note, one note per team and one note for banners and events.
 Every note exists in pt-BR and in English (`.pt-BR.md` and `.en.md`).
@@ -44,7 +44,7 @@ without checking that each member is owned; when one is missing, say so and say 
 
 [Prydwen](https://www.prydwen.gg/zenless) is the primary source. The owner trusts it most, and it
 is the only source that publishes damage calculations. For each Agent, read every tab of the
-character page:
+character page (automated fetches get HTTP 403 there; a real browser reads it, one tab at a time):
 
 | Tab             | What to take from it                                                            |
 | --------------- | ------------------------------------------------------------------------------- |

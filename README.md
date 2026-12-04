@@ -69,7 +69,7 @@
     <td colspan="2"><img src="docs/assets/screenshot-agents.png" alt="My Agents: the seven owned Agents, each with its Mindscape level" /></td>
   </tr>
   <tr>
-    <td colspan="2" align="center"><sub>Tick the Agents you own and their Mindscape — the base for builds and teams, and soon rotations and pull advice</sub></td>
+    <td colspan="2" align="center"><sub>Tick the Agents you own and their Mindscape — the base for builds, teams and rotations, and soon pull advice</sub></td>
   </tr>
   <tr>
     <td colspan="2"><img src="docs/assets/screenshot-builds.png" alt="Ellen's build: the six Drive Disc slots around her portrait, the 4 + 2 set split and the ranked W-Engines" /></td>
@@ -105,9 +105,10 @@ to play them, and whether to pull.
 | 👆  | **Tap-to-explain names**      | Characters, factions and terms inside the recap — and the faces of who was there — open an intel card, explained _as of that part of the story_, never with later facts.                                                                                                                                     |
 | 🗂️  | **Character files**           | Everyone you've met, each with a file that grows as you play: full-body art, what you know now and how it changed, and every part they appear in. Nothing past your progress.                                                                                                                                |
 | 📖  | **Searchable glossary**       | Hollows, Ethereals, TOPS, H.A.N.D.… unlocked as the story introduces them.                                                                                                                                                                                                                                   |
-| 🧾  | **My Agents roster**          | Tick the Agents you own (all 64, through v3.4) and their Mindscape — search, filters, Mark all. The base for builds and teams, and soon rotations and pull advice.                                                                                                                                           |
+| 🧾  | **My Agents roster**          | Tick the Agents you own (all 64, through v3.4) and their Mindscape — search, filters, Mark all. The base for builds, teams and rotations, and soon pull advice.                                                                                                                                              |
 | ⚔️  | **Character builds**          | What to equip on every Agent (reviewed for v3.4): W-Engines in order (best, alternative, free, and where to get them), Drive Disc sets, main stats for slots 4–6, substats with targets and skill priority, with variants where it matters. Mark the W-Engines you own to see the best one you already have. |
 | 👥  | **Teams**                     | The best teams for each main DPS (Sunbringer and Jane so far, checked for v3.4), ranked best / alternative / free: who plays, the team order, what the team changes in each build, and Bangboo. Your Agents decide which lineup you can field today. Ranks only, never the guides' math.                     |
+| 🔁  | **Rotations**                 | How each team plays, step by step (every Sunbringer and Jane lineup): a setting to change first, the loop at a glance, the start of the fight, outside the Stun, the burst on Stun with its other paths, the usual mistakes and the kit's terms. Inputs drawn as keycaps; no guide math.                     |
 | ☁️  | **Accounts & sync**           | Optional email + password account that keeps your story progress and Agents on every device (the most recent progress wins). Guest picks merge in when you sign in; delete it any time.                                                                                                                      |
 | 🌐  | **English + Português**       | Full pt-BR using the game's official localized terms (Esfera Negra, Etéreo, Interlaço…).                                                                                                                                                                                                                     |
 | 🎬  | **Motion with an off switch** | CRT power-ons, glitch titles, hazard tape and scroll-linked timelines — or _Reduced_ / _Off_ in one tap.                                                                                                                                                                                                     |
@@ -116,7 +117,6 @@ to play them, and whether to pull.
 
 ### On the roadmap
 
-- [ ] 🔁 **Rotations** — how to play each build in each team: who opens, which skills to chain and when to swap Agents
 - [ ] ☁️ Your W-Engines synced with your account, and a Drive Disc inventory ("what your gear is missing")
 - [ ] 🎲 **Pull advisor** — should you pull on the current banner? Odds from your pity and currency, weighed against your Agents and the teams a pull would complete
 - [ ] ✉️ Email for accounts: verification and password reset

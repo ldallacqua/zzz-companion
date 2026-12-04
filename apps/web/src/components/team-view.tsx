@@ -15,6 +15,7 @@ import {
   ArrowRight,
   Bot,
   Check,
+  Gamepad2,
   Route,
   Swords,
   TriangleAlert,
@@ -51,12 +52,13 @@ import {
   type RosterView,
 } from './team-card'
 import { TeamBangboo } from './team-bangboo'
+import { TeamRotation } from './team-rotation'
 import { InferenceNote, TeamLineup } from './team-lineup'
 
 /** The page's sections, in order (their ids are in-page anchors). */
 type SectionKey = 'team' | 'order' | 'rotation' | 'builds' | 'bangboo' | 'improve'
 /** The section index lists only sections with content, not the "coming soon" ones. */
-const INDEXED: SectionKey[] = ['team', 'order', 'builds', 'bangboo']
+const INDEXED: SectionKey[] = ['team', 'order', 'rotation', 'builds', 'bangboo']
 const sectionId = (key: SectionKey) => `s-${key}`
 
 /** The URL hash, as a store: the lineup lives there so each lineup has a shareable link. */
@@ -72,7 +74,7 @@ const formatDay = (date: string, locale: string) =>
 
 /**
  * A main DPS's team page (docs/features/teams.md): the answer first (best lineup, and the best one
- * the reader can field), then the team, its order, what it changes in each build (the gear itself
+ * the reader can field), then the team, its order, how it plays (ADR 0019), what it changes in each build (the gear itself
  * is on the build pages, ADR 0018) and its Bangboo for the chosen lineup. Game data,
  * not story; a spoiler anchor stays "Classified" until the reader shows or owns them.
  */
@@ -211,11 +213,15 @@ function OpenTeam({
           <TeamOrder lineup={lineup} roster={roster} />
         </Section>
 
-        <Reveal variants={riseInSolid}>
-          <ComingSoonPanel id={sectionId('rotation')} title={t('rotation')} badge={tf('soonBadge')}>
-            {t('rotationBody')}
-          </ComingSoonPanel>
-        </Reveal>
+        <Section
+          id={sectionId('rotation')}
+          title={t('rotation')}
+          icon={Gamepad2}
+          lede={t('rotationLede')}
+          testId="team-rotation"
+        >
+          <TeamRotation lineup={lineup} roster={roster} />
+        </Section>
 
         <Section
           id={sectionId('builds')}

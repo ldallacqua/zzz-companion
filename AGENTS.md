@@ -8,8 +8,8 @@ This is the single source of truth; tool-specific files only point here.
 **ZZZ Companion** — an unofficial, spoiler-safe companion web app for _Zenless Zone Zero_.
 MVP feature: a story recap that stops exactly at the player's progress. Players can also record the
 Agents they own ("My Agents", with optional account sync), see a recommended build for every
-Agent ("Builds") and the best teams for each main DPS ("Teams"). Next: rotations (how to play each
-build in each team) and pull (gacha) recommendations, all built on that roster. See `docs/features/` for specs and `docs/adr/` for decisions.
+Agent ("Builds"), the best teams for each main DPS ("Teams") and how each team plays
+("Rotations", on the team pages). Next: pull (gacha) recommendations, built on that roster. See `docs/features/` for specs and `docs/adr/` for decisions.
 
 ## Commands (run from the repo root)
 
@@ -232,6 +232,12 @@ a suspect is cleared, a company is exposed. Glossary and character texts are the
    credits every site in `GUIDE_SITES` (`packages/game/src/credits.ts`); add a new site there.
 5. **A spoiler Agent may only be an anchor** (their whole page stays classified), never a teammate
    or alternative in another guide (`teams.test.ts`).
+6. **Rotations** ([ADR 0019](docs/adr/0019-rotations.md)) belong to a lineup and are researched
+   and cited like the rest of the guide, in our words: no "%", each line ≤ `ROTATION_LINE_MAX`,
+   steps played by the lineup's own Agents (`teams.test.ts`). Inputs are `COMBO_KEYS`, drawn as our
+   own keycaps (`InputGlyph`), never the game's button art. Generic moves use the pt-BR client's
+   words (Básico, Ataque em Cadeia, Assistência Rápida); kit names (Wishfire, Passion State) stay as
+   the guides write them until their pt-BR names are checked on the wiki.
 
 ## Conventions
 

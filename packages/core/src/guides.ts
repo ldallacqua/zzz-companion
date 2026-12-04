@@ -84,6 +84,112 @@ export const SlotSchema = z.object({
 })
 export type Slot = z.infer<typeof SlotSchema>
 
+// --- rotations (ADR 0019) ------------------------------------------------------
+
+/**
+ * The inputs a rotation step names, drawn as our own keycaps (never the game's button art).
+ * `assist` is the switch button pressed as the enemy attacks (a parry); `chain-skip` lets a Chain
+ * Attack prompt pass; `wait` is a short pause inside a combo.
+ */
+export const COMBO_KEYS = [
+  'basic',
+  'basic-hold',
+  'basic-mash',
+  'special',
+  'ex',
+  'ex-hold',
+  'ultimate',
+  'dodge',
+  'dodge-counter',
+  'assist',
+  'switch',
+  'chain',
+  'chain-skip',
+  'wait',
+] as const
+export const ComboKeySchema = z.object({
+  key: z.enum(COMBO_KEYS),
+  /** Press it this many times in a row ("Basic ×4"). */
+  times: z.number().int().min(2).max(5).optional(),
+})
+export type ComboKey = z.infer<typeof ComboKeySchema>
+
+/** A rotation line (a step, a tip, a mistake) stays this short in any locale. */
+export const ROTATION_LINE_MAX = 140
+/** A term's explanation in the rotation's term sheet. */
+export const TERM_MAX = 180
+
+export const RotationStepSchema = z.object({
+  /** Who is on the field doing it (an Agent of the lineup). */
+  agent: IdSchema,
+  /** The inputs, in order; empty when the step is a goal rather than a combo. */
+  combo: z.array(ComboKeySchema).max(8).default([]),
+  /** What to do, in our words: one line, no percentages. */
+  text: LocalizedTextSchema,
+  ...backed,
+})
+export type RotationStep = z.infer<typeof RotationStepSchema>
+export type RotationStepInput = z.input<typeof RotationStepSchema>
+
+export const PHASE_KINDS = ['opener', 'neutral', 'stun'] as const
+
+export const RotationPhaseSchema = z.object({
+  id: IdSchema,
+  /** Start of the fight, outside the Stun, or the burst on Stun. */
+  kind: z.enum(PHASE_KINDS),
+  /** When the phase starts, in one line ("When the enemy is Stunned"). */
+  when: LocalizedTextSchema.optional(),
+  steps: z.array(RotationStepSchema).min(1).max(8),
+  /** Another way the phase can go ("Already at 120 Wishfire?"), each a short path. */
+  branches: z
+    .array(
+      z.object({
+        when: LocalizedTextSchema,
+        steps: z.array(RotationStepSchema).min(1).max(4),
+      }),
+    )
+    .max(3)
+    .default([]),
+  /** What holds for the whole phase. */
+  tips: z.array(LocalizedTextSchema).max(4).default([]),
+})
+export type RotationPhase = z.infer<typeof RotationPhaseSchema>
+
+/**
+ * How a lineup plays (docs/features/research-in-app.md §3): what to set up once, the loop at a
+ * glance, each phase step by step, the usual mistakes and the kit's terms. Researched and cited like
+ * the rest of the guide; a lineup without one shows "coming soon".
+ */
+export const RotationSchema = z.object({
+  /** Set up once before playing (a game setting the rotation needs). */
+  before: z.array(LocalizedTextSchema).max(2).default([]),
+  /** The loop at a glance, in order. */
+  summary: z
+    .array(
+      z.object({
+        agent: IdSchema,
+        combo: z.array(ComboKeySchema).max(8).default([]),
+        text: LocalizedTextSchema,
+      }),
+    )
+    .min(3)
+    .max(5),
+  phases: z.array(RotationPhaseSchema).min(1).max(3),
+  mistakes: z.array(LocalizedTextSchema).max(6).default([]),
+  /** The kit's words the steps use (kit names may be the same in every locale). */
+  terms: z
+    .array(z.object({ term: sameOrLocalized(nonEmpty), means: LocalizedTextSchema }))
+    .max(12)
+    .default([]),
+  ...backed,
+})
+export type Rotation = z.infer<typeof RotationSchema>
+export type RotationInput = z.input<typeof RotationSchema>
+
+/** Every step of a rotation (phases and their branches), for checks and counts. */
+export const rotationSteps = (rotation: Rotation): RotationStep[] =>
+  rotation.phases.flatMap((p) => [...p.steps, ...p.branches.flatMap((b) => b.steps)])
+
 export const LineupSchema = z.object({
   /** Also the URL hash (`/teams/jane/#seth`). */
   id: IdSchema,
@@ -115,6 +221,8 @@ export const LineupSchema = z.object({
   whyNot: z
     .array(z.object({ agents: z.array(IdSchema).min(1), reason: LocalizedTextSchema }))
     .default([]),
+  /** How this lineup plays (ADR 0019); missing until researched. */
+  rotation: RotationSchema.optional(),
   ...backed,
 })
 export type Lineup = z.infer<typeof LineupSchema>
