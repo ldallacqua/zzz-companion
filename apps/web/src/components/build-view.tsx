@@ -145,6 +145,7 @@ export function Section({
   testId,
   first,
   id,
+  reveal = true,
 }: {
   title: string
   icon: typeof Swords
@@ -155,20 +156,24 @@ export function Section({
   first?: boolean
   /** Anchor for in-page links (scrolls clear of the sticky header). */
   id?: string
+  /**
+   * Rise in as one block (default). Turn it off for a long section whose cards reveal one by one,
+   * so a card doesn't rise twice.
+   */
+  reveal?: boolean
 }) {
-  return (
-    // Each section is its own Reveal, so spacing goes on the section, not via :first-child.
-    <Reveal variants={riseInSolid}>
-      <section id={id} className={cn('scroll-mt-28', !first && 'mt-14')} data-testid={testId}>
-        <h2 className="gap-2.5 text-3xl flex items-center display">
-          <Icon className="size-6 shrink-0 text-(--agent)" aria-hidden />
-          {title}
-        </h2>
-        {lede && <p className="mt-1.5 text-sm max-w-[60ch] text-muted">{lede}</p>}
-        <div className="mt-4">{children}</div>
-      </section>
-    </Reveal>
+  const section = (
+    <section id={id} className={cn('scroll-mt-28', !first && 'mt-14')} data-testid={testId}>
+      <h2 className="gap-2.5 text-3xl flex items-center display">
+        <Icon className="size-6 shrink-0 text-(--agent)" aria-hidden />
+        {title}
+      </h2>
+      {lede && <p className="mt-1.5 text-sm max-w-[60ch] text-muted">{lede}</p>}
+      <div className="mt-4">{children}</div>
+    </section>
   )
+  // Each section is its own Reveal, so spacing goes on the section, not via :first-child.
+  return reveal ? <Reveal variants={riseInSolid}>{section}</Reveal> : section
 }
 
 /** Which slots and lists differ between an Agent's variants ("slot 4 and substats"). */

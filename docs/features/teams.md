@@ -2,9 +2,11 @@
 
 The best teams for each main DPS, ranked, and which lineup the reader can field today. Status:
 **shipped** (v1: Sunbringer and Jane, checked for 3.4). Data rules: [ADR 0016](../adr/0016-teams-data.md);
-what the page shows: [ADR 0018](../adr/0018-team-pages-show-the-team.md).
+what the page shows: [ADR 0018](../adr/0018-team-pages-show-the-team.md); rotations:
+[ADR 0019](../adr/0019-rotations.md).
 
-Design guidance for what comes next (rotation, how to improve, banners), built from the 3.4
+Design guidance for what comes next (how to improve, banners) and for the rotation's later parts
+(the sticky phase strip, swapping in a variant's steps), built from the 3.4
 research notes: [research-in-app.md](research-in-app.md).
 
 ## Principles
@@ -48,7 +50,11 @@ research notes: [research-in-app.md](research-in-app.md).
       Agents the reader owns that players often try here.
    2. **Team order**: the chain, who starts on the field, the edges ("Robin → Sunbringer: Quick
       Assist") and up to three notes.
-   3. **Rotation**: reserved (coming soon).
+   3. **Rotation** ([ADR 0019](../adr/0019-rotations.md)): a setting to change first (Sunbringer
+      needs manual Chain Attack), the loop at a glance (3–5 numbered lines, each with the Agent on
+      the field and the inputs), then one card per phase (start of the fight, outside the Stun, the
+      burst on Stun) with its steps, its other paths ("Already at 120 Wishfire?") and tips, the
+      usual mistakes, and the kit's terms behind a disclosure. A lineup not researched yet says so.
    4. **Builds for this team**: each Agent plays their own build, so the page doesn't repeat it.
       A card for each Agent the team changes: a W-Engine that does more here or isn't worth it here
       (standing and why, "Not worth it" greyed), suggested targets for the role, then "Full build:

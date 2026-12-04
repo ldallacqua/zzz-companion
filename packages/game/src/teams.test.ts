@@ -1,5 +1,16 @@
 import { describe, expect, it } from 'vitest'
-import { compareVersions, LOCALES, WHY_MAX, type LocalizedText, type TeamGuide } from '@zzz/core'
+import {
+  compareVersions,
+  LOCALES,
+  PHASE_KINDS,
+  ROTATION_LINE_MAX,
+  rotationSteps,
+  TERM_MAX,
+  WHY_MAX,
+  type LocalizedText,
+  type Rotation,
+  type TeamGuide,
+} from '@zzz/core'
 import {
   agentsById,
   attributesById,
@@ -237,6 +248,53 @@ describe('team guides', () => {
     for (const g of teamGuides)
       for (const text of shownTexts(g))
         for (const site of GUIDE_SITES) expect(text, g.anchor).not.toContain(site.name)
+  })
+
+  it('a rotation is played by the lineup’s own Agents, its phases in fight order (ADR 0019)', () => {
+    for (const g of teamGuides)
+      for (const l of g.lineups) {
+        if (!l.rotation) continue
+        const here = new Set(l.slots.map((s) => s.agent))
+        const who = [...l.rotation.summary, ...rotationSteps(l.rotation)].map((s) => s.agent)
+        for (const agent of who) expect(here, `${g.anchor}#${l.id}: ${agent}`).toContain(agent)
+        const kinds = l.rotation.phases.map((p) => PHASE_KINDS.indexOf(p.kind))
+        expect(kinds, `${g.anchor}#${l.id}`).toEqual([...new Set(kinds)].sort((a, b) => a - b))
+        expect(unique(l.rotation.phases.map((p) => p.id)), `${g.anchor}#${l.id}`).toBe(true)
+      }
+  })
+
+  it(`rotation lines stay short (≤ ${ROTATION_LINE_MAX} characters; terms ≤ ${TERM_MAX})`, () => {
+    const lines = (r: Rotation): LocalizedText[] => [
+      ...r.before,
+      ...r.summary.map((s) => s.text),
+      ...r.phases.flatMap((p) => [
+        ...(p.when ? [p.when] : []),
+        ...p.tips,
+        ...p.branches.map((b) => b.when),
+      ]),
+      ...rotationSteps(r).map((s) => s.text),
+      ...r.mistakes,
+    ]
+    for (const g of teamGuides)
+      for (const l of g.lineups) {
+        if (!l.rotation) continue
+        for (const line of lines(l.rotation))
+          for (const locale of LOCALES)
+            expect(line[locale].length, `${g.anchor}#${l.id}: ${line[locale]}`).toBeLessThanOrEqual(
+              ROTATION_LINE_MAX,
+            )
+        for (const { means } of l.rotation.terms)
+          for (const locale of LOCALES)
+            expect(
+              means[locale].length,
+              `${g.anchor}#${l.id}: ${means[locale]}`,
+            ).toBeLessThanOrEqual(TERM_MAX)
+      }
+  })
+
+  it('every researched lineup has a rotation', () => {
+    for (const g of teamGuides)
+      for (const l of g.lineups) expect(l.rotation, `${g.anchor}#${l.id}`).toBeDefined()
   })
 
   it('a team W-Engine note is about a W-Engine in that Agent’s build, or one to skip (ADR 0018)', () => {

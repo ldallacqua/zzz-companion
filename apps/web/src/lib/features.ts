@@ -203,16 +203,15 @@ export const features: Feature[] = [
   },
   {
     id: 'rotations',
-    status: 'planned',
+    status: 'shipped',
     icon: 'rotate',
-    act: 'next',
+    act: 'loadout',
     title: { en: 'Rotations', 'pt-BR': 'Rotações' },
     description: {
-      en: 'How to play each build in each team: who opens, which skills to chain and when to swap Agents.',
+      en: 'How each team plays, step by step: who is on the field, what to press, when to switch, the burst on Stun and the usual mistakes.',
       'pt-BR':
-        'Como jogar cada build em cada equipe: quem abre a luta, quais habilidades encadear e quando trocar de Agente.',
+        'Como cada equipe joga, passo a passo: quem fica em campo, o que apertar, quando trocar, o burst no Atordoamento e os erros comuns.',
     },
-    needs: ['builds', 'teams'],
   },
   {
     id: 'pull-advisor',

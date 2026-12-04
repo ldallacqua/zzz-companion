@@ -7,6 +7,9 @@
 - Screenshots: about 30 Playwright captures of the running site (390 and 1440 wide, both locales,
   with and without a seeded roster). They were taken locally and aren't committed; names like
   `build-jane-*` below refer to them. Retake them with the `ux-reviewer.md` recipe.
+- December 4, 2026: §3's first version shipped ([ADR 0019](../adr/0019-rotations.md)): the
+  prerequisite banner, the run sheet, phase cards with branches and tips, mistakes and the terms.
+  The phase strip, the "STUN" stamp, tappable terms and inline variants are still proposals.
 - Status of claims: **Verified** means I checked it in code or in a screenshot. **Proposal** means
   something new. Each section says which one applies.
 

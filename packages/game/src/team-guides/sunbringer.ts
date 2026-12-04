@@ -1,4 +1,13 @@
-import type { TeamGuideInput } from '@zzz/core'
+import type { RotationStepInput, TeamGuideInput } from '@zzz/core'
+import {
+  anbyDaze,
+  anbyNoEnergy,
+  anbyTips,
+  beforeStunWhen,
+  k,
+  nicoleDefCut,
+  nicoleRefresh,
+} from './rotation-parts'
 
 /**
  * Sunbringer's teams (research: docs/research/sunbringer-team-3.4.*.md). Picks and standings
@@ -102,6 +111,432 @@ const whyNot = [
   },
 ]
 
+// --- rotations (ADR 0019; research: docs/research/sunbringer-team-3.4.*.md) ---------------------
+
+const manualChain = t(
+  'In the game settings, set Chain Attack to manual: Sunbringer chains into herself, and auto may pick someone else.',
+  'Nas configurações do jogo, deixe o Ataque em Cadeia no manual: a Alvorada encadeia nela mesma, e o automático pode escolher outra.',
+)
+const openWithRobin = {
+  agent: 'robin',
+  combo: [k('ultimate'), k('switch')],
+  text: t(
+    'Open with Robin’s Ultimate, then switch to Sunbringer.',
+    'Abra com a Ultimate da Robin e troque para a Alvorada.',
+  ),
+}
+const buildWishfire = {
+  agent: 'sunbringer',
+  combo: [k('basic', 4), k('ex')],
+  text: t(
+    'Stay on Sunbringer, mixing Basic and EX, to build Wishfire and Decibels.',
+    'Fique na Alvorada, alternando Básico e EX, para juntar Wishfire e Decibéis.',
+  ),
+}
+const burstAtAGlance = {
+  agent: 'sunbringer',
+  combo: [k('ultimate'), k('chain'), k('basic-hold'), k('ex'), k('ultimate')],
+  text: t(
+    'On Stun, Sunbringer’s burst: Ultimate, held Basic, EX and the second Ultimate.',
+    'No Atordoamento, o burst da Alvorada: Ultimate, Básico segurado, EX e a segunda Ultimate.',
+  ),
+}
+const robinAgain = {
+  agent: 'robin',
+  combo: [k('switch'), k('switch')],
+  text: t(
+    'When Robin’s bar is full, switch to her and back. Repeat from step 2.',
+    'Quando a barra da Robin encher, troque para ela e volte. Repita do passo 2.',
+  ),
+}
+const opener = {
+  id: 'opener',
+  kind: 'opener' as const,
+  when: t('As the fight starts', 'Assim que a luta começa'),
+  steps: [
+    {
+      agent: 'robin',
+      combo: [k('ultimate')],
+      text: t(
+        'She starts on the field with full Decibels when Sunbringer is in the team: use her Ultimate at once.',
+        'Ela começa em campo com os Decibéis cheios quando a Alvorada está na equipe: use a Ultimate dela logo de cara.',
+      ),
+    },
+    {
+      agent: 'sunbringer',
+      combo: [k('switch')],
+      text: t(
+        'At the Quick Assist prompt, switch to Sunbringer. Robin leaves and starts her DEF buff and shield.',
+        'No aviso de Assistência Rápida, troque para a Alvorada. A Robin sai e começa o buff de DEF e o escudo.',
+      ),
+    },
+  ],
+}
+const wishfireLoop = {
+  agent: 'sunbringer',
+  combo: [k('basic', 4), k('ex'), k('basic', 2), k('ex')],
+  text: t(
+    'Repeat: Basic to the 4th hit, EX, Basic twice, EX. It fills Gash, triggers Maim and builds Wishfire.',
+    'Repita: Básico até o 4º golpe, EX, Básico duas vezes, EX. Enche o Gash, causa Maim e junta Wishfire.',
+  ),
+}
+const parry = {
+  agent: 'sunbringer',
+  combo: [k('assist')],
+  text: t(
+    'When the enemy attacks, press switch to parry: Dracaene blocks and Sunbringer stays on the field.',
+    'Quando o inimigo atacar, aperte trocar para aparar: a Dracaene bloqueia e a Alvorada continua em campo.',
+  ),
+}
+const robinStarglow = {
+  agent: 'robin',
+  combo: [k('switch'), k('switch')],
+  text: t(
+    'When her Starglow bar is full, switch to her, then take her Quick Assist back to Sunbringer.',
+    'Quando a barra Starglow dela encher, troque para ela e use a Assistência Rápida para voltar à Alvorada.',
+  ),
+}
+const stunGoal = {
+  agent: 'sunbringer',
+  text: t(
+    'Aim to reach the Stun with full Decibels and 120 Wishfire, or 3 Gash on the enemy.',
+    'Tente chegar ao Atordoamento com os Decibéis cheios e 120 de Wishfire, ou 3 Gash no inimigo.',
+  ),
+}
+const kindledLight = {
+  when: t(
+    'Wishfire near 160 and no Ultimate ready for the Stun?',
+    'Wishfire perto de 160 e sem Ultimate para o Atordoamento?',
+  ),
+  steps: [
+    {
+      agent: 'sunbringer',
+      combo: [k('basic-hold'), k('ex'), k('basic-mash'), k('ex')],
+      text: t(
+        'Spend it: hold Basic, EX, mash Basic, EX. The last EX is EEX2, which uses up Flag Order.',
+        'Gaste: segure o Básico, EX, Básico várias vezes, EX. O último EX é o EEX2, que gasta o Flag Order.',
+      ),
+    },
+  ],
+}
+const exOften = t(
+  'Use EX whenever you can: it keeps Eternal Day and her team bonus running.',
+  'Use EX sempre que puder: mantém o Eternal Day e o bônus dela para a equipe.',
+)
+const counterAssist = t(
+  'Boss Control Skill? Press switch for a Counter Assist: Dracaene interrupts it and adds a full Gash.',
+  'O chefe usou um Control Skill? Aperte trocar para o Counter Assist: a Dracaene interrompe e põe 1 Gash cheio.',
+)
+const neutral = (extra: RotationStepInput[], tips: ReturnType<typeof t>[]) => ({
+  id: 'neutral',
+  kind: 'neutral' as const,
+  when: t(
+    'Until the enemy’s Daze bar is almost full',
+    'Até a barra de Atordoamento do inimigo quase encher',
+  ),
+  steps: [wishfireLoop, parry, ...extra, robinStarglow, stunGoal],
+  branches: [kindledLight],
+  tips: [exOften, counterAssist, ...tips],
+})
+/** Sunbringer's burst, the same whoever opened the Stun. */
+const burstSteps: RotationStepInput[] = [
+  {
+    agent: 'sunbringer',
+    combo: [k('ultimate')],
+    text: t(
+      'With the enemy Stunned and carrying 3 Gash, use the Ultimate.',
+      'Com o inimigo atordoado e com 3 Gash, use a Ultimate.',
+    ),
+  },
+  {
+    agent: 'sunbringer',
+    combo: [k('chain')],
+    text: t(
+      'At the Chain Attack prompt, pick Sunbringer herself.',
+      'No aviso de Ataque em Cadeia, escolha a própria Alvorada.',
+    ),
+  },
+  {
+    agent: 'sunbringer',
+    combo: [k('chain-skip'), k('basic-hold')],
+    text: t(
+      'Skip the next Chain. Hold Basic for the Enhanced Basic, which makes the Wishcore; keep holding.',
+      'Pule a próxima Cadeia. Segure o Básico (o Enhanced Basic), que gera o Wishcore; continue segurando.',
+    ),
+  },
+  {
+    agent: 'sunbringer',
+    combo: [k('ex')],
+    text: t(
+      'Press EX: with Chain Teeth, it becomes EEX1.',
+      'Aperte EX: com o Chain Teeth, ele vira o EEX1.',
+    ),
+  },
+  {
+    agent: 'sunbringer',
+    combo: [k('chain'), k('ex'), k('basic')],
+    text: t(
+      'Take the Chain that follows, then EX and Basic until the Stun is almost over.',
+      'Faça a Cadeia que aparecer e depois EX e Básico até o Atordoamento quase acabar.',
+    ),
+  },
+  {
+    agent: 'sunbringer',
+    combo: [k('ultimate')],
+    text: t(
+      'Second Ultimate: its 1st hit must land in the Stun; the 2nd sets off the Emberburst.',
+      'Segunda Ultimate: o 1º golpe precisa acertar no Atordoamento; o 2º detona o Emberburst.',
+    ),
+  },
+]
+const burstBranches = [
+  {
+    when: t(
+      'Already at 120 Wishfire when the Stun starts?',
+      'Já tem 120 de Wishfire quando o Atordoamento começa?',
+    ),
+    steps: [
+      {
+        agent: 'sunbringer',
+        combo: [
+          k('basic-hold'),
+          k('ultimate'),
+          k('chain'),
+          k('chain-skip'),
+          k('ex'),
+          k('chain'),
+          k('ex'),
+          k('ultimate'),
+        ],
+        text: t(
+          'Hold Basic first, then Ultimate. Then Chain into Sunbringer, skip the next, EX, Chain, EX, second Ultimate.',
+          'Segure o Básico antes e depois a Ultimate. Então Cadeia na Alvorada, pule a próxima, EX, Cadeia, EX e a segunda Ultimate.',
+        ),
+      },
+    ],
+  },
+  {
+    when: t('EX came out normal instead of EEX1?', 'O EX saiu normal em vez do EEX1?'),
+    steps: [
+      {
+        agent: 'sunbringer',
+        combo: [k('ex')],
+        text: t(
+          'Lindverne was on the field. Use that EX; the next one becomes EEX1.',
+          'A Lindverne estava em campo. Use esse EX; o próximo vira o EEX1.',
+        ),
+      },
+    ],
+  },
+]
+const stunWhen = t('When the enemy is Stunned', 'Quando o inimigo fica atordoado')
+const burst = (first: RotationStepInput[], tips: ReturnType<typeof t>[] = [], when = stunWhen) => ({
+  id: 'stun',
+  kind: 'stun' as const,
+  when,
+  steps: [...first, ...burstSteps],
+  branches: burstBranches,
+  tips,
+})
+const mistakes = {
+  wishfireCap: t(
+    'Leaving Wishfire at 160: Sunbringer stops triggering Maim.',
+    'Deixar o Wishfire em 160: a Alvorada para de causar Maim.',
+  ),
+  eex2: t(
+    'Pressing EX on Lindverne with Flag Order when you meant to Ultimate: EEX2 costs you the second Ultimate.',
+    'Apertar EX com a Lindverne e Flag Order quando ia usar a Ultimate: o EEX2 custa a segunda Ultimate.',
+  ),
+  lateUlt: t(
+    'Using the second Ultimate after the Stun ends: its 1st hit has to catch the enemy Stunned.',
+    'Usar a segunda Ultimate depois que o Atordoamento acabou: o 1º golpe precisa pegar o inimigo atordoado.',
+  ),
+  autoChain: t(
+    'Leaving Chain Attack on auto: the game may pick another Agent and break the combo.',
+    'Deixar o Ataque em Cadeia no automático: o jogo pode escolher outro Agente e quebrar o combo.',
+  ),
+}
+const terms = [
+  {
+    term: 'Eldreda, Lindverne, Dracaene',
+    means: t(
+      'The three sisters who make up Sunbringer. You play Eldreda or Lindverne, who swap on Special or EX; Dracaene comes in to parry.',
+      'As três irmãs que formam a Alvorada. Você joga com a Eldreda ou a Lindverne, que trocam no Especial ou EX; a Dracaene entra para aparar.',
+    ),
+  },
+  {
+    term: 'Gash, Maim',
+    means: t(
+      'Gash builds on the enemy as she hits, up to 3. A heavy hit (4th Basic, EX) spends it for Maim, which gives Wishfire.',
+      'O Gash enche no inimigo conforme ela bate, até 3. Um golpe forte (4º Básico, EX) gasta e causa Maim, que dá Wishfire.',
+    ),
+  },
+  {
+    term: 'Wishfire',
+    means: t(
+      'Her resource, up to 160. At 120, holding Basic (Enhanced Basic) turns it into Chain Teeth and Flag Order. At 160, no more Maim.',
+      'O recurso dela, até 160. Com 120, segurar o Básico (Enhanced Basic) vira Chain Teeth e Flag Order. Com 160, não há mais Maim.',
+    ),
+  },
+  {
+    term: 'Chain Teeth, Flag Order',
+    means: t(
+      'Chain Teeth turns the next EX into EEX1. Flag Order lets the Ultimate make a Wishcore; EX on Lindverne spends it as EEX2.',
+      'O Chain Teeth transforma o próximo EX no EEX1. O Flag Order faz a Ultimate gerar um Wishcore; EX com a Lindverne gasta como EEX2.',
+    ),
+  },
+  {
+    term: 'Wishcore',
+    means: t(
+      'Unlocks the second Ultimate, her strongest move.',
+      'Libera a segunda Ultimate, o golpe mais forte dela.',
+    ),
+  },
+  {
+    term: 'Embermark, Emberburst',
+    means: t(
+      'Part of her damage is stored on the enemy, then Emberburst sets it all off. Debuffs count while it is stored, not as it goes off.',
+      'Parte do dano dela fica guardada no inimigo, e o Emberburst detona tudo. Debuffs contam enquanto o dano é guardado, não na explosão.',
+    ),
+  },
+  {
+    term: 'Eternal Day',
+    means: t(
+      'A CRIT Rate and DEF ignore buff for 20 s on entering the field. EX and Enhanced Basic refresh it; it pauses off the field.',
+      'Buff de Taxa CRIT e DEF ignorada por 20 s ao entrar em campo. EX e Enhanced Basic renovam; ele pausa fora de campo.',
+    ),
+  },
+  {
+    term: 'Control Skill, Counter Assist',
+    means: t(
+      'A Control Skill is a boss move that grabs or locks you. Pressing switch as it starts makes Dracaene interrupt it: a Counter Assist.',
+      'Control Skill é um golpe de chefe que agarra ou prende. Apertar trocar quando ele começa faz a Dracaene interromper: é o Counter Assist.',
+    ),
+  },
+]
+const rotationSources = ['prydwen-sunbringer', 'game8-sunbringer', 'mobalytics-sunbringer']
+
+const roxyRotation = {
+  before: [manualChain],
+  summary: [
+    openWithRobin,
+    buildWishfire,
+    {
+      agent: 'roxy',
+      combo: [k('switch'), k('ex-hold'), k('switch')],
+      text: t(
+        'With high energy, swap to Roxy: hold EX as long as it lasts, then back to Sunbringer.',
+        'Com energia alta, troque para a Roxy: segure o EX o máximo que der e volte para a Alvorada.',
+      ),
+    },
+    burstAtAGlance,
+    robinAgain,
+  ],
+  phases: [
+    opener,
+    neutral(
+      [
+        {
+          agent: 'roxy',
+          combo: [k('switch'), k('ex-hold')],
+          text: t(
+            'With high energy, switch to her and hold EX as long as it lasts: it builds Daze and Windswept.',
+            'Com energia alta, troque para ela e segure o EX o máximo que der: acumula Atordoamento e Windswept.',
+          ),
+        },
+        {
+          agent: 'sunbringer',
+          combo: [k('switch')],
+          text: t(
+            'Right after a Windswept, switch back: her hits set off Contamination, and Roxy buffs the team.',
+            'Logo depois de um Windswept, volte para ela: os golpes dela causam Contamination, e a Roxy fortalece a equipe.',
+          ),
+        },
+      ],
+      [
+        t(
+          'Swap to Roxy or Robin during Sunbringer’s long EX animations to refresh their buffs.',
+          'Troque para a Roxy ou a Robin durante as animações longas de EX da Alvorada para renovar os buffs delas.',
+        ),
+        t(
+          'Bring Roxy in for Assists and her Ultimate when you need extra Daze.',
+          'Traga a Roxy para Assistências e para a Ultimate dela quando precisar de mais Atordoamento.',
+        ),
+      ],
+    ),
+    burst([]),
+  ],
+  mistakes: [mistakes.wishfireCap, mistakes.eex2, mistakes.lateUlt, mistakes.autoChain],
+  terms: [
+    ...terms,
+    {
+      term: 'Windswept, Contamination',
+      means: t(
+        'Windswept is the Wind Anomaly Roxy applies. Your DPS hitting it turns it into Contamination, and Roxy then buffs the team.',
+        'Windswept é a Anomalia de Vento que a Roxy aplica. Quando a sua DPS bate, vira Contamination, e a Roxy fortalece a equipe.',
+      ),
+    },
+  ],
+  sources: [...rotationSources, 'prydwen-roxy'],
+}
+
+const nicoleRotation = {
+  before: [manualChain],
+  summary: [
+    openWithRobin,
+    buildWishfire,
+    {
+      agent: 'nicole',
+      combo: [k('switch'), k('ex'), k('switch')],
+      text: t(
+        'Daze bar almost full: switch to Nicole for her EX, then back.',
+        'Barra de Atordoamento quase cheia: troque para a Nicole, use o EX e volte.',
+      ),
+    },
+    burstAtAGlance,
+    robinAgain,
+  ],
+  phases: [
+    opener,
+    neutral([], []),
+    burst([nicoleDefCut('Sunbringer', 'a Alvorada')], [nicoleRefresh], beforeStunWhen),
+  ],
+  mistakes: [
+    mistakes.wishfireCap,
+    mistakes.eex2,
+    mistakes.lateUlt,
+    t(
+      'Using Nicole only at the end of the Stun: the Emberburst doesn’t use a debuff applied as it goes off.',
+      'Usar a Nicole só no fim do Atordoamento: o Emberburst não aproveita um debuff aplicado na hora da explosão.',
+    ),
+    mistakes.autoChain,
+  ],
+  terms,
+  sources: [...rotationSources, 'prydwen-nicole'],
+}
+
+const anbyRotation = {
+  before: [manualChain],
+  summary: [
+    openWithRobin,
+    buildWishfire,
+    {
+      agent: 'anby',
+      combo: [k('switch'), k('basic', 3), k('ex'), k('basic')],
+      text: t(
+        'Switch to Anby to fill the Daze bar: Basic 3 times, EX, Basic.',
+        'Troque para a Anby para encher o Atordoamento: Básico 3 vezes, EX, Básico.',
+      ),
+    },
+    burstAtAGlance,
+    robinAgain,
+  ],
+  phases: [opener, neutral([anbyDaze, anbyNoEnergy], anbyTips), burst([])],
+  mistakes: [mistakes.wishfireCap, mistakes.eex2, mistakes.lateUlt, mistakes.autoChain],
+  terms,
+  sources: [...rotationSources, 'prydwen-anby'],
+}
+
 export const sunbringerTeams: TeamGuideInput = {
   anchor: 'sunbringer',
   gameVersion: '3.4',
@@ -150,6 +585,7 @@ export const sunbringerTeams: TeamGuideInput = {
       },
       bangboo: [sleepwalkerboo, sumoboo, pomPom],
       whyNot,
+      rotation: roxyRotation,
     },
     {
       id: 'nicole',
@@ -217,6 +653,7 @@ export const sunbringerTeams: TeamGuideInput = {
         pomPom,
       ],
       whyNot,
+      rotation: nicoleRotation,
     },
     {
       id: 'anby',
@@ -252,6 +689,7 @@ export const sunbringerTeams: TeamGuideInput = {
       },
       bangboo: [sleepwalkerboo, sumoboo, pomPom],
       whyNot,
+      rotation: anbyRotation,
     },
   ],
   // Only what this team changes in each build (ADR 0018); the rest is on the build pages.
@@ -333,6 +771,15 @@ export const sunbringerTeams: TeamGuideInput = {
       checkedOn: ON,
       guideVersion: '3.4',
       took: t('W-Engines, HP target', 'Motores-W, meta de PV'),
+    },
+    {
+      id: 'prydwen-roxy',
+      kind: 'cross-check',
+      label: 'Prydwen: Roxy',
+      url: 'https://www.prydwen.gg/zenless/characters/roxy',
+      checkedOn: '2026-12-04',
+      guideVersion: '3.2',
+      took: t('how to play her in a rotation', 'como jogar com ela na rotação'),
     },
     {
       id: 'prydwen-nicole',

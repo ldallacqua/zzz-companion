@@ -1,4 +1,13 @@
 import type { TeamGuideInput } from '@zzz/core'
+import {
+  anbyDaze,
+  anbyNoEnergy,
+  anbyTips,
+  beforeStunWhen,
+  k,
+  nicoleDefCut,
+  nicoleRefresh,
+} from './rotation-parts'
 
 /**
  * Jane Doe's teams (research: docs/research/jane-team-3.4.*.md, and Game8's three Jane teams).
@@ -26,6 +35,427 @@ const magnetiboo = {
   standing: 'alternative' as const,
   why: t('Its bonus turns on with Jane alone.', 'O bônus ativa só com a Jane.'),
   sources: ['game8-jane'],
+}
+
+// --- rotations (ADR 0019; research: docs/research/jane-team-3.4.*.md) ----------------------------
+
+/** Jane's own loop, the same in every lineup: she stays on the field. */
+const janeOpen = {
+  agent: 'jane',
+  combo: [k('dodge-counter')],
+  text: t(
+    'Start with Jane: Perfect Dodge and counter until her gauge fills and she enters the Passion State.',
+    'Comece com a Jane: Esquiva Perfeita e contra-ataque até a barra encher e ela entrar no Passion State.',
+  ),
+}
+const janePassion = {
+  agent: 'jane',
+  combo: [k('basic-hold'), k('ex')],
+  text: t(
+    'In the Passion State, hold Basic (Salchow Jump) and use her EX.',
+    'No Passion State, segure o Básico (Salchow Jump) e use o EX dela.',
+  ),
+}
+const janeBuild = {
+  agent: 'jane',
+  combo: [k('basic'), k('dodge-counter')],
+  text: t(
+    'Outside the Passion State, Basic and dodges: each Perfect Dodge and Dodge Counter fills her gauge.',
+    'Fora do Passion State, Básico e esquivas: cada Esquiva Perfeita com Contra-ataque enche a barra dela.',
+  ),
+}
+const janeSpend = {
+  agent: 'jane',
+  combo: [k('basic-hold'), k('ex')],
+  text: t(
+    'In the Passion State, hold Basic for the Salchow Jump, release for the finisher, and spend her EX here.',
+    'No Passion State, segure o Básico para o Salchow Jump, solte para o golpe final e gaste o EX aqui.',
+  ),
+}
+const janeFinish = {
+  agent: 'jane',
+  combo: [k('ex'), k('ultimate')],
+  text: t(
+    'Finish with her EX and, if it’s ready, her Ultimate.',
+    'Termine com o EX dela e, se estiver pronta, a Ultimate.',
+  ),
+}
+const noPlainSpecial = t(
+  'Skip Jane’s plain Special: it’s weak.',
+  'Não use o Especial comum da Jane: é fraco.',
+)
+const lowGaugeOk = t(
+  'Jane’s Chain Attack and Ultimate refill the Passion State, so a low gauge at the Stun is fine.',
+  'O Ataque em Cadeia e a Ultimate da Jane recarregam o Passion State, então tudo bem chegar ao Atordoamento com a barra baixa.',
+)
+const stunWhen = t('When the enemy is Stunned', 'Quando o inimigo fica atordoado')
+const janeMistakes = {
+  exOutside: t(
+    'Spending Jane’s EX outside the Passion State.',
+    'Gastar o EX da Jane fora do Passion State.',
+  ),
+  special: t('Using Jane’s plain Special.', 'Usar o Especial comum da Jane.'),
+}
+const janeTerms = [
+  {
+    term: { en: 'Passion State', 'pt-BR': 'Passion State' },
+    means: t(
+      'When the gauge under Jane’s portrait fills, she hits harder and builds Anomaly faster. Attacks drain it; Perfect Dodges refill it.',
+      'Quando a barra sob o retrato da Jane enche, ela bate mais forte e acumula Anomalia mais rápido. Ataques gastam; Esquivas Perfeitas recarregam.',
+    ),
+  },
+  {
+    term: 'Salchow Jump',
+    means: t(
+      'Holding Basic in the Passion State: Jane spins, builds Anomaly, takes less damage and refills the gauge. Release for the finisher.',
+      'Segurar o Básico no Passion State: a Jane gira, acumula Anomalia, leva menos dano e recarrega a barra. Solte para o golpe final.',
+    ),
+  },
+  {
+    term: 'Assault, Gnawed',
+    means: t(
+      'Assault is the Physical Anomaly, Jane’s main damage. Gnawed is her mark: while it lasts, any teammate’s Assault can crit.',
+      'Assault é a Anomalia Física, o principal dano da Jane. Gnawed é a marca dela: enquanto dura, o Assault de qualquer Agente pode dar crítico.',
+    ),
+  },
+]
+
+const sethRotation = {
+  summary: [
+    janeOpen,
+    {
+      agent: 'seth',
+      combo: [k('switch'), k('ex'), k('basic-hold')],
+      text: t(
+        'When Seth has 80 energy, switch to him: EX, then hold Basic. The finisher brings Jane back shielded.',
+        'Quando o Seth tiver 80 de energia, troque para ele: EX e segure o Básico. O golpe final traz a Jane com escudo.',
+      ),
+    },
+    {
+      agent: 'yuzuha',
+      combo: [k('switch'), k('ex'), k('switch')],
+      text: t(
+        'Every 40 s, bring Yuzuha in: EX (or Ultimate), then back to Jane.',
+        'A cada 40 s, traga a Yuzuha: EX (ou Ultimate) e volte para a Jane.',
+      ),
+    },
+    janePassion,
+    {
+      agent: 'jane',
+      combo: [k('chain')],
+      text: t(
+        'On Stun, take the Chain Attacks and finish with Jane on the field.',
+        'No Atordoamento, faça os Ataques em Cadeia e termine com a Jane em campo.',
+      ),
+    },
+  ],
+  phases: [
+    {
+      id: 'neutral',
+      kind: 'neutral' as const,
+      when: t('Most of the fight', 'Quase toda a luta'),
+      steps: [
+        janeBuild,
+        janeSpend,
+        {
+          agent: 'seth',
+          combo: [k('switch'), k('ex'), k('basic-hold')],
+          text: t(
+            'Whenever he has 80 energy: EX, then hold Basic. Jane comes back with a shield and Anomaly Proficiency.',
+            'Sempre que ele tiver 80 de energia: EX e segure o Básico. A Jane volta com escudo e Proficiência de Anomalia.',
+          ),
+        },
+        {
+          agent: 'yuzuha',
+          combo: [k('assist'), k('ex'), k('switch')],
+          text: t(
+            'Every 40 s, as the enemy attacks, switch to her to parry, use her EX or Ultimate, and Quick Assist back.',
+            'A cada 40 s, quando o inimigo atacar, troque para ela para aparar, use o EX ou a Ultimate e volte pela Assistência Rápida.',
+          ),
+        },
+      ],
+      tips: [
+        noPlainSpecial,
+        t(
+          'After Seth’s Chain Attack or Ultimate, switch to him and hold Basic.',
+          'Depois do Ataque em Cadeia ou da Ultimate do Seth, troque para ele e segure o Básico.',
+        ),
+        t(
+          'This team stuns late, and that’s fine: Anomaly teams deal much of their damage outside the Stun.',
+          'Esta equipe atordoa tarde, e tudo bem: equipes de Anomalia causam boa parte do dano fora do Atordoamento.',
+        ),
+      ],
+    },
+    {
+      id: 'stun',
+      kind: 'stun' as const,
+      when: stunWhen,
+      steps: [
+        {
+          agent: 'jane',
+          combo: [k('chain')],
+          text: t(
+            'Take the Chain Attacks: Yuzuha’s gives Sugar Points, Seth’s fills Resolve, Jane’s refills Passion.',
+            'Faça os Ataques em Cadeia: o da Yuzuha dá Sugar Points, o do Seth enche o Resolve e o da Jane recarrega o Passion.',
+          ),
+        },
+        janeFinish,
+      ],
+      tips: [lowGaugeOk],
+    },
+  ],
+  mistakes: [
+    t(
+      'Wrong team order: if Jane isn’t right before Seth, his shield goes to someone else.',
+      'Ordem errada: se a Jane não estiver logo antes do Seth, o escudo vai para outro Agente.',
+    ),
+    janeMistakes.exOutside,
+    t('Leaving Yuzuha out for more than 40 s.', 'Deixar a Yuzuha mais de 40 s sem entrar.'),
+    t(
+      'Staying on Seth: he only needs the EX and the held Basic.',
+      'Ficar no Seth: ele só precisa do EX e do Básico segurado.',
+    ),
+    janeMistakes.special,
+  ],
+  terms: [
+    ...janeTerms,
+    {
+      term: 'Resolve',
+      means: t(
+        'Seth’s gauge. His EX, Chain Attack and Ultimate fill most of it; then holding Basic unleashes his finisher.',
+        'A barra do Seth. O EX, o Ataque em Cadeia e a Ultimate dele enchem quase tudo; aí segurar o Básico solta o golpe final.',
+      ),
+    },
+    {
+      term: 'Sweet Scare, Sugar Points',
+      means: t(
+        'Yuzuha’s mark on the enemy for 40 s, from her EX and Ultimate. With it, her off-field shots (Sugar Points) build Anomaly.',
+        'A marca da Yuzuha no inimigo por 40 s, do EX e da Ultimate dela. Com ela, os tiros fora de campo (Sugar Points) acumulam Anomalia.',
+      ),
+    },
+  ],
+  sources: ['prydwen-jane', 'prydwen-seth', 'prydwen-yuzuha', 'game8-jane'],
+}
+
+const premiumRotation = {
+  summary: [
+    janeOpen,
+    {
+      agent: 'remielle',
+      combo: [k('switch'), k('ex-hold'), k('switch')],
+      text: t(
+        'Remielle’s gauge full: switch to her, hold EX and switch out. She keeps fighting on her own.',
+        'Barra da Remielle cheia: troque para ela, segure o EX e troque de novo. Ela segue lutando sozinha.',
+      ),
+    },
+    {
+      agent: 'velina',
+      combo: [k('switch'), k('ex')],
+      text: t(
+        'Swap Velina in for her EX; at 90 Windbloom, Eye of the Storm hands back to Jane.',
+        'Troque para a Velina para o EX; com 90 de Windbloom, o Eye of the Storm devolve para a Jane.',
+      ),
+    },
+    {
+      agent: 'remielle',
+      combo: [k('switch'), k('ultimate'), k('basic-hold')],
+      text: t(
+        'Remielle’s 3 pips lit: switch to her for her Assist, Ultimate if ready, then hold Basic.',
+        'Com os 3 marcadores da Remielle acesos: troque para ela, Ultimate se estiver pronta e segure o Básico.',
+      ),
+    },
+    {
+      agent: 'jane',
+      combo: [k('chain')],
+      text: t(
+        'On Stun, take Jane’s Chain Attacks and finish with her EX.',
+        'No Atordoamento, faça os Ataques em Cadeia da Jane e termine com o EX dela.',
+      ),
+    },
+  ],
+  phases: [
+    {
+      id: 'neutral',
+      kind: 'neutral' as const,
+      when: t('Most of the fight', 'Quase toda a luta'),
+      steps: [
+        janeBuild,
+        janeSpend,
+        {
+          agent: 'velina',
+          combo: [k('switch'), k('ex')],
+          text: t(
+            'Swap her in for an EX: it builds Windbloom, Daze and Wind Anomaly.',
+            'Troque para ela para um EX: junta Windbloom, Atordoamento e Anomalia de Vento.',
+          ),
+        },
+        {
+          agent: 'velina',
+          combo: [k('ex')],
+          text: t(
+            'At 90 Windbloom, use Eye of the Storm. You can’t switch out of it; it ends with a Quick Assist to Jane.',
+            'Com 90 de Windbloom, use o Eye of the Storm. Não dá para trocar no meio; ele termina com uma Assistência Rápida para a Jane.',
+          ),
+        },
+        {
+          agent: 'remielle',
+          combo: [k('switch'), k('ex-hold'), k('switch')],
+          text: t(
+            'Her gauge full: switch to her, hold EX or Special, then switch out at the Quick Assist.',
+            'Barra dela cheia: troque para ela, segure o EX ou o Especial e saia na Assistência Rápida.',
+          ),
+        },
+        {
+          agent: 'remielle',
+          combo: [k('switch'), k('ultimate'), k('basic-hold')],
+          text: t(
+            'Her 3 pips lit: switch to her. She Assists on her own; Ultimate if ready, then hold Basic.',
+            'Com os 3 marcadores acesos: troque para ela. Ela faz a Assistência sozinha; Ultimate se estiver pronta e segure o Básico.',
+          ),
+        },
+      ],
+      tips: [
+        t(
+          'Switch to Remielle below 90 of her gauge: her held Basic is much stronger then.',
+          'Troque para a Remielle com a barra abaixo de 90: o Básico segurado dela fica bem mais forte.',
+        ),
+        t(
+          'Her animations are long: don’t send her in just as a buff or Anomaly is about to run out.',
+          'As animações dela são longas: não a chame quando um buff ou uma Anomalia está para acabar.',
+        ),
+        noPlainSpecial,
+      ],
+    },
+    {
+      id: 'stun',
+      kind: 'stun' as const,
+      when: stunWhen,
+      steps: [
+        {
+          agent: 'jane',
+          combo: [k('chain')],
+          text: t(
+            'In the Chain Attacks, pick her: Velina’s does little, and Remielle’s skips her Assist.',
+            'Nos Ataques em Cadeia, escolha ela: o da Velina faz pouco, e o da Remielle pula a Assistência dela.',
+          ),
+        },
+        {
+          agent: 'remielle',
+          combo: [k('ultimate'), k('basic-hold')],
+          text: t(
+            'Ultimate ready just before the Stun? Use it now, then hold Basic.',
+            'A Ultimate ficou pronta pouco antes do Atordoamento? Use agora e segure o Básico.',
+          ),
+        },
+        janeFinish,
+      ],
+      tips: [lowGaugeOk],
+    },
+  ],
+  mistakes: [
+    janeMistakes.exOutside,
+    t(
+      'Picking Remielle in a Chain Attack: she comes in without her Assist.',
+      'Escolher a Remielle num Ataque em Cadeia: ela entra sem a Assistência.',
+    ),
+    t(
+      'Switching to Remielle above 90 of her gauge: you get the weaker held Basic.',
+      'Trocar para a Remielle com a barra acima de 90: sai o Básico segurado mais fraco.',
+    ),
+    janeMistakes.special,
+  ],
+  terms: [
+    ...janeTerms,
+    {
+      term: 'Windbloom, Eye of the Storm',
+      means: t(
+        'Velina’s gauge, filled by her EX. At 90, Eye of the Storm spends it on a big cyclone that builds Daze and Wind Anomaly.',
+        'A barra da Velina, que o EX dela enche. Com 90, o Eye of the Storm gasta tudo num ciclone que acumula Atordoamento e Anomalia de Vento.',
+      ),
+    },
+    {
+      term: { en: 'Floating Radiance, pips', 'pt-BR': 'Floating Radiance, marcadores' },
+      means: t(
+        'Remielle’s gauge, and the 3 pips under her portrait. Full pips unlock her return: an Assist that triggers her damage.',
+        'A barra da Remielle e os 3 marcadores sob o retrato dela. Com os 3 cheios, ela volta com uma Assistência que causa o dano dela.',
+      ),
+    },
+  ],
+  inferred: true,
+  confirmInGame: t(
+    'After Eye of the Storm, Jane should come back on the field.',
+    'Depois do Eye of the Storm, a Jane deve voltar a campo.',
+  ),
+  sources: ['prydwen-jane', 'prydwen-velina', 'prydwen-remielle', 'game8-jane'],
+}
+
+const freeRotation = {
+  summary: [
+    janeOpen,
+    {
+      agent: 'anby',
+      combo: [k('switch'), k('basic', 3), k('ex'), k('basic')],
+      text: t(
+        'Switch to Anby to fill the Daze bar: Basic 3 times, EX, Basic.',
+        'Troque para a Anby para encher o Atordoamento: Básico 3 vezes, EX, Básico.',
+      ),
+    },
+    janePassion,
+    {
+      agent: 'nicole',
+      combo: [k('switch'), k('ex'), k('switch')],
+      text: t(
+        'Daze bar almost full: switch to Nicole for her EX, then back to Jane.',
+        'Barra de Atordoamento quase cheia: troque para a Nicole, use o EX e volte para a Jane.',
+      ),
+    },
+    {
+      agent: 'jane',
+      combo: [k('chain')],
+      text: t(
+        'On Stun, take the Chain Attacks and finish with Jane on the field.',
+        'No Atordoamento, faça os Ataques em Cadeia e termine com a Jane em campo.',
+      ),
+    },
+  ],
+  phases: [
+    {
+      id: 'neutral',
+      kind: 'neutral' as const,
+      when: t(
+        'Until the enemy’s Daze bar is almost full',
+        'Até a barra de Atordoamento do inimigo quase encher',
+      ),
+      steps: [janeBuild, janeSpend, anbyDaze, anbyNoEnergy],
+      tips: [...anbyTips, noPlainSpecial],
+    },
+    {
+      id: 'stun',
+      kind: 'stun' as const,
+      when: beforeStunWhen,
+      steps: [
+        nicoleDefCut('Jane', 'a Jane'),
+        {
+          agent: 'jane',
+          combo: [k('chain')],
+          text: t(
+            'Take the Chain Attacks and finish with Jane on the field.',
+            'Faça os Ataques em Cadeia e termine com a Jane em campo.',
+          ),
+        },
+        janeFinish,
+      ],
+      tips: [nicoleRefresh, lowGaugeOk],
+    },
+  ],
+  mistakes: [janeMistakes.exOutside, janeMistakes.special],
+  terms: janeTerms,
+  inferred: true,
+  confirmInGame: t(
+    'Nicole’s field should still be on the ground when Jane’s Chain Attack lands.',
+    'O campo da Nicole ainda deve estar no chão quando o Ataque em Cadeia da Jane acertar.',
+  ),
+  sources: ['prydwen-jane', 'prydwen-anby', 'prydwen-nicole', 'game8-jane'],
 }
 
 export const janeTeams: TeamGuideInput = {
@@ -96,6 +526,7 @@ export const janeTeams: TeamGuideInput = {
         },
         magnetiboo,
       ],
+      rotation: premiumRotation,
     },
     {
       id: 'seth',
@@ -205,6 +636,7 @@ export const janeTeams: TeamGuideInput = {
           sources: ['game8-jane', 'game8-luckyboo'],
         },
       ],
+      rotation: sethRotation,
     },
     {
       id: 'free',
@@ -251,6 +683,7 @@ export const janeTeams: TeamGuideInput = {
           sources: ['game8-jane'],
         },
       ],
+      rotation: freeRotation,
     },
   ],
   // Nothing in Jane's teams changes a build (ADR 0018): each Agent's build page has their gear.
@@ -306,6 +739,28 @@ export const janeTeams: TeamGuideInput = {
       url: 'https://www.prydwen.gg/zenless/characters/remielle',
       checkedOn: ON,
       guideVersion: '3.1',
+    },
+    {
+      id: 'prydwen-velina',
+      kind: 'cross-check',
+      label: 'Prydwen: Velina',
+      url: 'https://www.prydwen.gg/zenless/characters/velina',
+      checkedOn: '2026-12-04',
+      took: t('how to play her in a rotation', 'como jogar com ela na rotação'),
+    },
+    {
+      id: 'prydwen-anby',
+      kind: 'cross-check',
+      label: 'Prydwen: Anby',
+      url: 'https://www.prydwen.gg/zenless/characters/anby-demara',
+      checkedOn: ON,
+    },
+    {
+      id: 'prydwen-nicole',
+      kind: 'cross-check',
+      label: 'Prydwen: Nicole',
+      url: 'https://www.prydwen.gg/zenless/characters/nicole-demara',
+      checkedOn: ON,
     },
     {
       id: 'game8-jane',
