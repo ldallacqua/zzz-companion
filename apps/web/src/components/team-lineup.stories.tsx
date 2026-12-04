@@ -5,7 +5,6 @@ import { teamGuidesByAnchor } from '@zzz/game'
 import { InferenceNote, TeamLineup } from './team-lineup'
 
 const sunbringer = teamGuidesByAnchor.get('sunbringer')!
-const jane = teamGuidesByAnchor.get('jane')!
 
 const meta = {
   title: 'Teams/TeamLineup',
@@ -24,14 +23,14 @@ const meta = {
 export default meta
 type Story = StoryObj<typeof meta>
 
-/** No roster: three slots in game order, the Bangboo ranked, each with a one-line reason. */
+/** No roster: three slots in game order, each with a one-line reason (Bangboo sit lower on the page). */
 export const Guest: Story = {
   play: async ({ canvas, userEvent }) => {
     const slots = within(canvas.getByTestId('lineup-slots'))
     for (const id of ['robin', 'sunbringer', 'roxy'])
       await expect(slots.getByTestId(`slot-${id}`)).toBeVisible()
     await expect(canvas.getByText('Starts on field')).toBeVisible()
-    await expect(canvas.getByTestId('bangboo-sleepwalkerboo')).toHaveTextContent('Bonus on')
+    await expect(canvas.queryByTestId('lineup-bangboo')).toBeNull()
     await expect(canvas.queryByTestId('why-not')).toBeNull()
     // Alternatives fold away.
     await userEvent.click(canvas.getByText('3 alternatives'))
@@ -47,27 +46,6 @@ export const WithRoster: Story = {
     await expect(canvas.getByTestId('slot-roxy')).toHaveTextContent('Not owned')
     await expect(canvas.getByTestId('playing')).toHaveTextContent('You’d play Norma')
     await expect(canvas.getByTestId('why-not')).toHaveTextContent('Yuzuha')
-  },
-}
-
-/** A Bangboo whose bonus doesn't turn on (Bangvolver needs 2 Physical Agents; this has 1). */
-export const BonusOff: Story = {
-  args: {
-    lineup: {
-      ...jane.lineups[2]!,
-      bangboo: [
-        {
-          id: 'bangvolver',
-          standing: 'alternative',
-          why: { en: 'Example only.', 'pt-BR': 'Só um exemplo.' },
-          sources: [],
-          inferred: false,
-        },
-      ],
-    },
-  },
-  play: async ({ canvas }) => {
-    await expect(canvas.getByTestId('bangboo-bangvolver')).toHaveTextContent('Bonus off')
   },
 }
 

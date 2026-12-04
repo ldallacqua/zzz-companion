@@ -87,8 +87,11 @@ Check each recommendation in at least one more source:
 | News sites (GachaFans, ONE Esports…)                | Banner dates, free rewards, deadlines                             |
 
 Record the result in a "Comparison with other sites" table: point, Prydwen, other sites, match
-(Yes, Almost, Partly, No). When sources disagree, keep both views, say which one changes what the
-owner should do, and suggest a test in the game when it can settle the question.
+(Yes, Almost, Partly, No). When sources disagree, keep both views here, say which one changes what
+the owner should do, and suggest a test in the game when it can settle the question. The app gets
+one answer: decide which site to lean on, or blend them, using what you know of the game, and rank
+the result with a one-line reason. The comparison never goes on an app page
+([ADR 0017](../adr/0017-sources-backstage.md)).
 
 ### 4. Numbers, costs and dates
 

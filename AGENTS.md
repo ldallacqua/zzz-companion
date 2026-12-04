@@ -220,9 +220,13 @@ a suspect is cleared, a company is exposed. Glossary and character texts are the
    wiki for game facts; every item cites source ids. Mark our own deductions `inferred` (with
    `confirmInGame` when the game can confirm them).
 3. **Drive Discs and skills come from the builds**; a team guide only adds targets, disagreements
-   and order tweaks. Bangboo (`bangboo.ts`) are wiki data: names from "Other Languages", icons
+   (maintainer notes, never shown) and order tweaks. Bangboo (`bangboo.ts`) are wiki data: names from "Other Languages", icons
    hotlinked, bonus conditions structured.
-4. **A spoiler Agent may only be an anchor** (their whole page stays classified), never a teammate
+4. **Sources stay backstage** ([ADR 0017](docs/adr/0017-sources-backstage.md)): build and team
+   pages never show sources, source counts or where the guides disagree. When guides split, decide
+   with what you know of the game and give one ranked answer with a one-line reason. The footer
+   credits every site in `GUIDE_SITES` (`packages/game/src/credits.ts`); add a new site there.
+5. **A spoiler Agent may only be an anchor** (their whole page stays classified), never a teammate
    or alternative in another guide (`teams.test.ts`).
 
 ## Conventions

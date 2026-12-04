@@ -102,3 +102,4 @@ export const teamGuidesByAnchor = new Map(teamGuides.map((g) => [g.anchor, g]))
 
 export { BUILDS_REVIEWED_FOR, TEAMS_REVIEWED_FOR }
 export { fixedSlotStats, slotStats, stats, substatPool } from './stats'
+export { GUIDE_SITES, WIKI_HOST } from './credits'

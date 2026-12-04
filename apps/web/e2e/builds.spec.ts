@@ -62,6 +62,9 @@ test.describe('Builds', () => {
     await seedRoster(page, { ellen: 0 })
     await open(page, '/en/builds/ellen/')
     await expect(page.getByTestId('loadout-board')).toBeVisible()
+    // No sources section: the guides are credited once, in the footer (ADR 0017).
+    await expect(page.getByRole('heading', { level: 2, name: 'Sources' })).toHaveCount(0)
+    await expect(page.getByTestId('guide-credits')).toContainText('Prydwen, Game8, and Mobalytics')
     await expect(page.getByTestId('best-you-have')).toHaveCount(0)
 
     await page.getByRole('button', { name: 'I have it: Myriad Eclipse' }).click()
