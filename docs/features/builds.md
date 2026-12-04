@@ -32,9 +32,10 @@ What to equip on every Agent. Data and sourcing: [ADR 0015](../adr/0015-builds-d
   any set.
 - **Substats** and **skill priority** as ordered chains (ties shown with "=").
 - **Teams & rotation**: reserved, "Soon" — the best teams for the Agent (and the ones you can field) arrive with [Teams](teams.md), then how to play the build in each, per variant, with rotations.
-- **Sources**: the build guide it was compiled from and the wiki, plus a note that item summaries
-  are our own words. If builds were last reviewed for an older version than the game's, a warning
-  says some picks may have changed.
+- No sources section: the guides are credited once, in the site footer
+  ([ADR 0017](../adr/0017-sources-backstage.md)); each build keeps its source link in the data. If
+  builds were last reviewed for an older version than the game's, a warning under the title says
+  some picks may have changed.
 - Spoiler Agents: a generic "Classified Agent" page (no name, art or picks) until shown or owned.
 
 ## Navigation

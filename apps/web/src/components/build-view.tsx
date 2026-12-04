@@ -13,8 +13,6 @@ import { useLocale, useTranslations } from 'next-intl'
 import {
   ArrowLeft,
   ArrowRight,
-  ArrowUpRight,
-  BookMarked,
   Disc3,
   ListOrdered,
   Sparkles,
@@ -454,36 +452,6 @@ function OpenBuild({
               {t('rotationBody', { name: short })}
             </ComingSoonPanel>
           </Reveal>
-
-          <Section title={t('sources')} icon={BookMarked}>
-            <p className="text-sm max-w-[60ch] text-muted">{t('sourcesBody')}</p>
-            <ul className="mt-3 space-y-1 text-sm">
-              {build.sources.map((s) => (
-                <li key={s.url}>
-                  <a
-                    href={s.url}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="min-h-10 gap-1 inline-flex items-center text-primary underline underline-offset-4 focus-inset hover:text-foreground"
-                  >
-                    {t('guide', { label: s.label })}
-                    <NewTab />
-                  </a>
-                </li>
-              ))}
-              <li>
-                <a
-                  href="https://zenless-zone-zero.fandom.com/wiki/W-Engine"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="min-h-10 gap-1 inline-flex items-center text-primary underline underline-offset-4 focus-inset hover:text-foreground"
-                >
-                  {t('wiki')}
-                  <NewTab />
-                </a>
-              </li>
-            </ul>
-          </Section>
         </div>
       </div>
       <p role="status" aria-live="polite" className="sr-only">
@@ -531,17 +499,6 @@ function BestTeams({
         <ArrowRight className="size-3.5" aria-hidden />
       </Link>
     </Section>
-  )
-}
-
-/** Marks a link that opens in a new tab (icon + words for screen readers). */
-export function NewTab() {
-  const tr = useTranslations('recap')
-  return (
-    <>
-      <ArrowUpRight className="size-3.5 shrink-0" aria-hidden />
-      <span className="sr-only">{` (${tr('newTab')})`}</span>
-    </>
   )
 }
 

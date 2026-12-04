@@ -36,9 +36,8 @@ const SECTIONS = {
     'W-Engines',
     'Drive Discs',
     'Skill priority',
+    'Bangboo',
     'How to improve',
-    'Do the sites agree?',
-    'Sources',
   ],
   'pt-BR': [
     'A equipe',
@@ -47,9 +46,8 @@ const SECTIONS = {
     'Motores-W',
     'Discos',
     'Prioridade de habilidades',
+    'Bangboo',
     'Como melhorar',
-    'Os sites concordam?',
-    'Fontes',
   ],
 }
 
@@ -79,10 +77,19 @@ test.describe('Teams', () => {
   })
 
   for (const locale of ['en', 'pt-BR'] as const) {
-    test(`a team page has all nine sections (${locale})`, async ({ page }) => {
+    test(`a team page has its sections in order, Bangboo near the end (${locale})`, async ({
+      page,
+    }) => {
       await open(page, `/${locale}/teams/sunbringer/`)
-      for (const name of SECTIONS[locale])
-        await expect(page.getByRole('heading', { level: 2, name, exact: true })).toBeAttached()
+      const headings = await page.getByRole('heading', { level: 2 }).allTextContents()
+      expect(headings.map((h) => h.trim()).filter((h) => SECTIONS[locale].includes(h))).toEqual(
+        SECTIONS[locale],
+      )
+      // Sources are credited once, in the footer (ADR 0017), not on the page.
+      await expect(page.getByTestId('trust')).not.toContainText(
+        locale === 'en' ? 'source' : 'fonte',
+      )
+      await expect(page.getByTestId('guide-credits')).toContainText('Prydwen')
     })
   }
 
@@ -104,9 +111,9 @@ test.describe('Teams', () => {
     await open(page, '/en/teams/jane/#seth')
     await page
       .getByRole('navigation', { name: 'Sections' })
-      .getByRole('link', { name: 'Sources' })
+      .getByRole('link', { name: 'Bangboo' })
       .click()
-    await expect(page.getByRole('heading', { level: 2, name: 'Sources' })).toBeInViewport()
+    await expect(page.getByRole('heading', { level: 2, name: 'Bangboo' })).toBeInViewport()
     await expect(page).toHaveURL(/#seth$/)
   })
 

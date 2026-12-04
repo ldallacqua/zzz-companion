@@ -27,19 +27,21 @@ const SECTIONS = [
   'W-Engines',
   'Drive Discs',
   'Skill priority',
+  'Bangboo',
   'How to improve',
-  'Do the sites agree?',
-  'Sources',
 ]
 
-/** No roster: the best lineup first, a nudge to mark Agents, and all nine sections. */
+/** No roster: the best lineup first, a nudge to mark Agents, and every section in order, Bangboo near the end. */
 export const Guest: Story = {
   play: async ({ canvas }) => {
     await expect(canvas.getByRole('heading', { level: 1, name: 'Sunbringer' })).toBeVisible()
     await expect(canvas.getByTestId('answer-best')).toHaveTextContent('With Roxy')
     await expect(canvas.getByTestId('answer-hint')).toBeVisible()
-    for (const name of SECTIONS)
-      await expect(canvas.getByRole('heading', { level: 2, name })).toBeInTheDocument()
+    const headings = canvas.getAllByRole('heading', { level: 2 }).map((h) => h.textContent)
+    await expect(headings.filter((h) => SECTIONS.includes(h ?? ''))).toEqual(SECTIONS)
+    // No sources or "do the sites agree?" on the page: they're credited in the footer (ADR 0017).
+    await expect(canvas.getByTestId('trust')).not.toHaveTextContent(/source/i)
+    await expect(canvas.queryByRole('heading', { name: 'Sources' })).toBeNull()
     await expect(canvas.getByTestId('order-edges')).toHaveTextContent(
       'Robin → Sunbringer: Quick Assist',
     )

@@ -1,19 +1,11 @@
 'use client'
 
 import { useLocale, useTranslations } from 'next-intl'
-import { Check, ChevronDown, Lightbulb, ScanSearch } from 'lucide-react'
+import { ChevronDown, Lightbulb, ScanSearch } from 'lucide-react'
 import { Badge, cn } from '@zzz/ui'
-import {
-  bangbooConditionMet,
-  fieldable,
-  type LocalizedText,
-  type Lineup,
-  type Locale,
-  type Slot,
-} from '@zzz/core'
-import { agentsById, attributesById, bangbooById, rolesById } from '@zzz/game'
-import { GameIcon } from './game-icon'
-import { ObtainLine, StandingBadge } from './standing-badge'
+import { fieldable, type LocalizedText, type Lineup, type Locale, type Slot } from '@zzz/core'
+import { rolesById } from '@zzz/game'
+import { StandingBadge } from './standing-badge'
 import { isClassifiedAgent, LineupIcon, useAgentName, type RosterView } from './team-card'
 
 /** Marks our own deduction (and what to check in the game), so it never reads as a guide's pick. */
@@ -48,8 +40,8 @@ export function InferenceNote({
 }
 
 /**
- * A lineup's three slots in game order, its Bangboo and, for Agents the reader owns, why they
- * don't fit. Standings rank every choice; the reasons are one line each (ADR 0016).
+ * A lineup's three slots in game order and, for Agents the reader owns, why they don't fit.
+ * Standings rank every choice; the reasons are one line each (ADR 0016).
  */
 export function TeamLineup({ lineup, roster }: { lineup: Lineup; roster: RosterView | null }) {
   const t = useTranslations('teams')
@@ -57,7 +49,6 @@ export function TeamLineup({ lineup, roster }: { lineup: Lineup; roster: RosterV
   const nameOf = useAgentName(roster)
   const hasRoster = roster !== null && Object.keys(roster.owned).length > 0
   const field = hasRoster ? fieldable(lineup, roster.owned) : null
-  const ids = lineup.slots.map((s) => s.agent)
   const whyNot = hasRoster
     ? lineup.whyNot
         .map((w) => ({ ...w, agents: w.agents.filter((a) => a in roster.owned) }))
@@ -82,42 +73,6 @@ export function TeamLineup({ lineup, roster }: { lineup: Lineup; roster: RosterV
         confirmInGame={lineup.confirmInGame}
         className="mt-3"
       />
-
-      <h3 className="mt-8 text-xl display">{t('bangboo')}</h3>
-      <ul className="mt-3 gap-2 sm:grid-cols-2 xl:grid-cols-3 grid" data-testid="lineup-bangboo">
-        {lineup.bangboo.map((pick) => {
-          const b = bangbooById.get(pick.id)
-          if (!b) return null
-          const on = bangbooConditionMet(b.condition, ids, agentsById, attributesById)
-          return (
-            <li key={b.id} className="bg-border p-px chamfer-sm" data-testid={`bangboo-${b.id}`}>
-              <div className="gap-3 p-3 flex h-full items-start bg-surface-2 chamfer-sm">
-                <GameIcon
-                  src={b.icon ?? null}
-                  kind="bangboo"
-                  size={48}
-                  className="bg-background/40"
-                />
-                <div className="min-w-0 flex-1">
-                  <div className="gap-1.5 flex flex-wrap items-center">
-                    <StandingBadge standing={pick.standing} />
-                    <Badge
-                      variant={on ? 'outline' : 'default'}
-                      className={cn('px-1.5 text-[0.62rem]', on ? 'text-primary' : 'text-muted')}
-                    >
-                      {on && <Check className="size-3 stroke-[3]" aria-hidden />}
-                      {t(on ? 'bonusOn' : 'bonusOff')}
-                    </Badge>
-                  </div>
-                  <h4 className="mt-1 text-lg display leading-none">{b.name[locale]}</h4>
-                  <p className="mt-1 text-sm text-muted">{pick.why[locale]}</p>
-                  <ObtainLine obtain={b.obtain} className="mt-1.5" />
-                </div>
-              </div>
-            </li>
-          )
-        })}
-      </ul>
 
       {whyNot.length > 0 && (
         <>

@@ -221,7 +221,7 @@ flowchart LR
   devices ([ADR 0014](docs/adr/0014-progress-sync.md): the most recent progress wins). Without it
   (or offline) everything still works on the device; signing in merges what you picked as a guest.
 - **Builds are researched data** ([ADR 0015](docs/adr/0015-builds-data.md)): each Agent's
-  recommendations are compiled from a community build guide (credited on the page) and checked
+  recommendations are compiled from community build guides (credited in the footer) and checked
   against the item effects on the wiki; W-Engine and Drive Disc names (en + pt-BR) and icons come
   from the wiki, and item summaries are our own words. Tests check every reference, slot and locale.
 - **Teams rank, they never quantify** ([ADR 0016](docs/adr/0016-teams-data.md)): each lineup,
@@ -282,7 +282,7 @@ words, gated with `unlockedAt` and translated to both languages**.
   summaries are our own words.
 - **Team recommendations** (`packages/game/src/team-guides/`) — compiled from
   [Prydwen.gg](https://www.prydwen.gg/zenless/) team sections, cross-checked with Game8 and
-  Mobalytics, every source linked from the team page; picks and standings only, reasons in our own
+  Mobalytics, credited in the site footer; picks and standings only, reasons in our own
   words. Bangboo names and icons come from the wiki.
 - **Trademarks & game assets** — _Zenless Zone Zero_, the "ZZ" logo, character names, artwork and
   all related trademarks are the trademarks and copyrights of **miHoYo / HoYoverse** (COGNOSPHERE

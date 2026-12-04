@@ -29,8 +29,9 @@ The best teams for each main DPS, ranked, and which lineup the reader can field 
 
 ## Team page
 
-1. **Header**: back link, the anchor's name, when the guide was checked, for which version and how
-   many sources; a warning when the guide is older than the game.
+1. **Header**: back link, the anchor's name, when the guide was checked and for which version; a
+   warning when the guide is older than the game. No sources on the page: the guides are credited
+   once, in the site footer ([ADR 0017](../adr/0017-sources-backstage.md)).
 2. **Answer cards**: "Best overall" and "Your best". Your best is the highest-ranked lineup the
    reader can field, or the nearest one and who it still needs, or a nudge to mark Agents (in the
    HTML from the start, so it never delays the largest paint). A card that isn't the lineup on
@@ -39,9 +40,8 @@ The best teams for each main DPS, ranked, and which lineup the reader can field 
    content (one sideways-scrolling row on phones) that scrolls without touching the hash.
 4. Sections, in this order:
    1. **The team**: three slot cards in game order (role, Mindscape or "Not owned", the reason, who
-      the reader would play instead, ranked alternatives behind a disclosure), the Bangboo ranked
-      with "Bonus on/off" for this lineup and where to get each, and "Why not…" for Agents the
-      reader owns that players often try here.
+      the reader would play instead, ranked alternatives behind a disclosure) and "Why not…" for
+      Agents the reader owns that players often try here.
    2. **Team order**: the chain, who starts on the field, the edges ("Robin → Sunbringer: Quick
       Assist") and up to three notes.
    3. **Rotation**: reserved (coming soon).
@@ -49,12 +49,11 @@ The best teams for each main DPS, ranked, and which lineup the reader can field 
       them, or the build's list (its first pick Best, the rest Alternative). The "I have it"
       toggles are the build page's.
    5. **Drive Discs**: for each Agent, the build's 4-piece set, its 2-piece choice ("A or B") and
-      slots 4–6, plus
-      suggested targets and where the sites disagree, with a link to the full build.
+      slots 4–6, plus suggested targets, with a link to the full build.
    6. **Skill priority**: the build's order, with the Core Skill first when the guide says so.
-   7. **How to improve** and 8. **Do the sites agree?**: reserved (coming soon).
-   8. **Sources**: each source with its kind (main guide, cross-check, game facts), the version it
-      covers and what we took from it.
+   7. **Bangboo**: ranked for this lineup, with "Bonus on/off" and where to get each. The least
+      important pick in a team, so it comes last.
+   8. **How to improve**: reserved (coming soon).
 
 ## Roster rules (`@zzz/core`)
 

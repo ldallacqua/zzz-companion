@@ -59,8 +59,8 @@ const sumoboo = {
   id: 'sumoboo',
   standing: 'alternative' as const,
   why: t(
-    'Game8’s pick when the team has a Stun Agent.',
-    'A escolha do Game8 quando a equipe tem um Atordoador.',
+    'Adds Daze when the team has a Stun Agent.',
+    'Soma Atordoamento quando a equipe tem um Atordoador.',
   ),
   sources: ['game8-sumoboo'],
 }
@@ -127,8 +127,8 @@ export const sunbringerTeams: TeamGuideInput = {
             agent,
             standing: 'alternative' as const,
             why: t(
-              'Same job: Prydwen lists her for this slot.',
-              'Mesmo papel: o Prydwen a lista para esta vaga.',
+              'Same job: another Stun Agent who opens the burst window.',
+              'Mesmo papel: outra Atordoadora que abre a janela de burst.',
             ),
             sources: ['prydwen-sunbringer'],
           })),
@@ -172,8 +172,8 @@ export const sunbringerTeams: TeamGuideInput = {
               agent: 'rina',
               standing: 'alternative',
               why: t(
-                'Prydwen’s pick too; Mobalytics says her PEN buff clashes with Sunbringer.',
-                'Também é escolha do Prydwen; o Mobalytics diz que o buff de PEN dela atrapalha.',
+                'Works, but her PEN Ratio buff overlaps with Sunbringer’s own DEF ignore.',
+                'Funciona, mas a Taxa de Perfuração dela se sobrepõe ao ignorar DEF da Alvorada.',
               ),
               sources: ['prydwen-sunbringer', 'mobalytics-sunbringer'],
             },
@@ -181,8 +181,8 @@ export const sunbringerTeams: TeamGuideInput = {
               agent: 'claret',
               standing: 'alternative',
               why: t(
-                'Prydwen’s third team puts Claret here.',
-                'A terceira equipe do Prydwen põe a Claret aqui.',
+                'Can take this slot when Nicole isn’t built.',
+                'Pode ocupar esta vaga quando a Nicole não está pronta.',
               ),
               sources: ['prydwen-sunbringer'],
             },
@@ -230,8 +230,8 @@ export const sunbringerTeams: TeamGuideInput = {
           agent: 'anby',
           role: 'stun',
           why: t(
-            'A free Stun Agent, in Game8’s free team; Robin buffs Stun Agents too.',
-            'Atordoadora grátis, da equipe grátis do Game8; a Robin também fortalece Atordoadores.',
+            'A free Stun Agent; Robin buffs Stun Agents too.',
+            'Atordoadora grátis; a Robin também fortalece Atordoadores.',
           ),
           sources: ['game8-sunbringer', 'prydwen-robin'],
         },

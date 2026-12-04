@@ -13,7 +13,7 @@ import { useLocale, useTranslations } from 'next-intl'
 import {
   ArrowDown,
   ArrowRight,
-  BookMarked,
+  Bot,
   Check,
   Disc3,
   Route,
@@ -50,7 +50,7 @@ import { isClassifiedWEngine, priorityLabels, statShort } from '@/lib/build-labe
 import { useDocumentTitle } from '@/lib/use-document-title'
 import { useRoster } from '@/lib/roster-store'
 import { agentColor, HiddenAgentTile } from './agent-tile'
-import { BackLink, Kicker, NewTab, Section } from './build-view'
+import { BackLink, Kicker, Section } from './build-view'
 import { ComingSoonPanel } from './coming-soon-panel'
 import { GameIcon } from './game-icon'
 import { PriorityChain } from './priority-chain'
@@ -62,22 +62,15 @@ import {
   useAgentName,
   type RosterView,
 } from './team-card'
+import { TeamBangboo } from './team-bangboo'
 import { InferenceNote, TeamLineup } from './team-lineup'
 import { WEngineLadder, type LadderPick } from './w-engine-ladder'
 
 /** The page's sections, in order (their ids are in-page anchors). */
 type SectionKey =
-  | 'team'
-  | 'order'
-  | 'rotation'
-  | 'wEngines'
-  | 'discs'
-  | 'skills'
-  | 'improve'
-  | 'agreement'
-  | 'sources'
+  'team' | 'order' | 'rotation' | 'wEngines' | 'discs' | 'skills' | 'bangboo' | 'improve'
 /** The section index lists only sections with content, not the "coming soon" ones. */
-const INDEXED: SectionKey[] = ['team', 'order', 'wEngines', 'discs', 'skills', 'sources']
+const INDEXED: SectionKey[] = ['team', 'order', 'wEngines', 'discs', 'skills', 'bangboo']
 const sectionId = (key: SectionKey) => `s-${key}`
 
 /** The URL hash, as a store: the lineup lives there so each lineup has a shareable link. */
@@ -93,7 +86,7 @@ const formatDay = (date: string, locale: string) =>
 
 /**
  * A main DPS's team page (docs/features/teams.md): the answer first (best lineup, and the best one
- * the reader can field), then the team, order, gear and sources for the chosen lineup. Game data,
+ * the reader can field), then the team, order, gear and Bangboo for the chosen lineup. Game data,
  * not story; a spoiler anchor stays "Classified" until the reader shows or owns them.
  */
 export function TeamView({ anchorId }: { anchorId: string }) {
@@ -180,7 +173,6 @@ function OpenTeam({
           {t('checked', {
             date: formatDay(guide.checkedOn, locale),
             version: guide.gameVersion,
-            count: guide.sources.length,
           })}
         </p>
         {stale && (
@@ -268,29 +260,21 @@ function OpenTeam({
           <TeamSkills guide={guide} lineup={lineup} roster={roster} />
         </Section>
 
+        <Section
+          id={sectionId('bangboo')}
+          title={t('bangboo')}
+          icon={Bot}
+          lede={t('bangbooLede')}
+          testId="team-bangboo"
+        >
+          <TeamBangboo lineup={lineup} />
+        </Section>
+
         <Reveal variants={riseInSolid}>
           <ComingSoonPanel id={sectionId('improve')} title={t('improve')} badge={tf('soonBadge')}>
             {t('improveBody')}
           </ComingSoonPanel>
         </Reveal>
-        <Reveal variants={riseInSolid}>
-          <ComingSoonPanel
-            id={sectionId('agreement')}
-            title={t('agreement')}
-            badge={tf('soonBadge')}
-          >
-            {t('agreementBody')}
-          </ComingSoonPanel>
-        </Reveal>
-
-        <Section
-          id={sectionId('sources')}
-          title={t('sources')}
-          icon={BookMarked}
-          testId="team-sources"
-        >
-          <TeamSources guide={guide} />
-        </Section>
       </div>
     </div>
   )
@@ -726,14 +710,6 @@ function TeamDiscs({
                   </ul>
                 </div>
               )}
-              {extra?.disagreement && (
-                <div className="space-y-1">
-                  <Badge variant="warning" className="px-1.5 text-[0.62rem]">
-                    {t('disagree')}
-                  </Badge>
-                  <p className="text-sm text-muted">{extra.disagreement[locale]}</p>
-                </div>
-              )}
               <Link
                 href={`/builds/${id}`}
                 className="min-h-10 gap-1.5 text-xs font-semibold mt-auto inline-flex items-center self-start font-mono tracking-[0.14em] text-primary uppercase focus-inset hover:text-foreground"
@@ -782,45 +758,6 @@ function TeamSkills({
         )
       })}
     </div>
-  )
-}
-
-function TeamSources({ guide }: { guide: TeamGuide }) {
-  const t = useTranslations('teams')
-  const locale = useLocale() as Locale
-  return (
-    <>
-      <p className="text-sm max-w-[60ch] text-muted">{t('sourcesBody')}</p>
-      <ul className="mt-4 space-y-3 text-sm">
-        {guide.sources.map((s) => (
-          <li key={s.id} data-testid={`source-${s.id}`}>
-            <div className="gap-2 flex flex-wrap items-center">
-              <Badge
-                variant={s.kind === 'primary' ? 'primary' : 'outline'}
-                className="px-1.5 text-[0.62rem]"
-              >
-                {t(`sourceKind.${s.kind}`)}
-              </Badge>
-              <a
-                href={s.url}
-                target="_blank"
-                rel="noreferrer"
-                className="min-h-10 gap-1 inline-flex items-center text-primary underline underline-offset-4 focus-inset hover:text-foreground"
-              >
-                {s.label}
-                <NewTab />
-              </a>
-              {s.guideVersion && (
-                <span className="text-xs font-mono text-muted">
-                  {t('guideVersion', { version: s.guideVersion })}
-                </span>
-              )}
-            </div>
-            {s.took && <p className="text-muted">{s.took[locale]}</p>}
-          </li>
-        ))}
-      </ul>
-    </>
   )
 }
 
