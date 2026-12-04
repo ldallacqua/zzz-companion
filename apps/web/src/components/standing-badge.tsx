@@ -5,7 +5,8 @@ import type { Locale, Obtain, Standing } from '@zzz/core'
 const VARIANT = {
   best: 'primary',
   alternative: 'outline',
-  free: 'accent',
+  // Free ranks below Alternative: an outline like it, in the accent colour, so only Best is solid.
+  free: 'outline',
   skip: 'default',
 } as const
 
@@ -19,7 +20,12 @@ export function StandingBadge({ standing, className }: { standing: Standing; cla
     <Badge
       variant={VARIANT[standing]}
       data-standing={standing}
-      className={cn('px-1.5 text-[0.62rem]', standing === 'skip' && 'text-danger', className)}
+      className={cn(
+        'px-1.5 text-[0.62rem]',
+        standing === 'skip' && 'text-danger',
+        standing === 'free' && 'text-accent',
+        className,
+      )}
     >
       {t(`standing.${standing}`)}
     </Badge>

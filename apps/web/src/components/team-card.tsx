@@ -41,6 +41,9 @@ export function FieldBadge({ field, className }: { field: Fieldability; classNam
   )
 }
 
+/** Fallback initials sized to the box (the tile's own are made for a large tile). */
+const INITIALS = { sm: 'text-base', md: 'text-2xl', lg: 'text-4xl' } as const
+
 /**
  * One Agent's square in a lineup. A spoiler Agent the reader hasn't revealed or owned shows as
  * classified (no name, art or colour), as in My Agents.
@@ -69,7 +72,7 @@ export function LineupIcon({
           box,
           'relative grid shrink-0 place-items-center bg-surface-3 font-mono text-muted chamfer-sm',
         )}
-        aria-label={tb('classifiedEngine')}
+        aria-label={tb('classifiedTitle')}
         role="img"
       >
         ?
@@ -91,6 +94,7 @@ export function LineupIcon({
         name={agentShortName(agent)[locale]}
         color={color}
         sizes={size === 'lg' ? '96px' : '56px'}
+        initialsClassName={INITIALS[size]}
       />
     </span>
   )
@@ -110,7 +114,7 @@ export function useAgentName(roster: RosterView | null) {
     const agent = agentsById.get(agentId)
     if (!agent) return agentId
     return isClassifiedAgent(agentId, roster)
-      ? tb('classifiedEngine')
+      ? tb('classifiedTitle')
       : agentShortName(agent)[locale]
   }
 }
@@ -123,13 +127,16 @@ export function TeamCard({
   guide,
   lineup,
   roster,
-  showAnchor = true,
+  titleBy = 'anchor',
 }: {
   guide: TeamGuide
   lineup: Lineup
   roster: RosterView | null
-  /** Show the anchor's name as the title (the index); off on the anchor's own pages. */
-  showAnchor?: boolean
+  /**
+   * What the title names: the anchor (the index, one card per guide) or the lineup (a build page,
+   * where several cards share an anchor and only the lineup tells them apart).
+   */
+  titleBy?: 'anchor' | 'lineup'
 }) {
   const t = useTranslations('teams')
   const locale = useLocale() as Locale
@@ -155,10 +162,19 @@ export function TeamCard({
           <StandingBadge standing={lineup.standing} />
           {field && <FieldBadge field={field} />}
         </div>
-        <div>
-          {showAnchor && <h3 className="text-2xl display leading-none">{title}</h3>}
-          <p className={cn('text-sm text-muted', showAnchor && 'mt-1')}>{lineup.name[locale]}</p>
-        </div>
+        {titleBy === 'anchor' ? (
+          <div>
+            <h3 className="text-2xl display leading-none">{title}</h3>
+            <p className="mt-1 text-sm text-muted">{lineup.name[locale]}</p>
+          </div>
+        ) : (
+          <div>
+            <p className="font-mono text-[0.64rem] tracking-[0.18em] text-muted uppercase">
+              {title}
+            </p>
+            <h3 className="mt-1 text-xl display leading-none">{lineup.name[locale]}</h3>
+          </div>
+        )}
         <div className="gap-2 flex" aria-label={names} role="group">
           {lineup.slots.map((s, i) => (
             <LineupIcon
@@ -172,6 +188,7 @@ export function TeamCard({
         {field && field.missing.length > 0 && (
           <p className="font-mono text-[0.64rem] tracking-[0.12em] text-muted uppercase">
             {t('missing', {
+              count: field.missing.length,
               names: new Intl.ListFormat(locale, { type: 'conjunction' }).format(
                 field.missing.map(nameOf),
               ),
@@ -179,7 +196,7 @@ export function TeamCard({
           </p>
         )}
         <span className="gap-1.5 text-xs font-semibold mt-auto inline-flex items-center font-mono tracking-[0.14em] text-primary uppercase">
-          {t('lineups', { count: guide.lineups.length })}
+          {t('openTeam')}
           <ArrowRight
             className="size-3.5 group-hover:translate-x-0.5 transition-transform"
             aria-hidden

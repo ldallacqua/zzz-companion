@@ -91,7 +91,7 @@ test.describe('Teams', () => {
   }) => {
     await seedRoster(page, { robin: 0, sunbringer: 0, nicole: 6 })
     await open(page, '/en/teams/sunbringer/')
-    await expect(page.getByTestId('answer-best')).toContainText('With a Stun Agent')
+    await expect(page.getByTestId('answer-best')).toContainText('With Roxy')
     await expect(page.getByTestId('answer-yours')).toContainText('With Nicole')
     await page.getByRole('radio', { name: 'With Nicole' }).click()
     await expect(page).toHaveURL(/#nicole$/)

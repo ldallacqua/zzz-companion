@@ -6,7 +6,7 @@ import { cn, spring } from '@zzz/ui'
 import { Link } from '@/i18n/navigation'
 
 /**
- * Builds · Teams: two pages behind one tab (docs/features/research-in-app.md §1.3). It looks like
+ * Builds · Teams: two pages behind one tab (docs/features/teams.md, Navigation). It looks like
  * `Segmented`, but it is navigation: links with `aria-current`, not a toggle.
  */
 export function HubSwitch({

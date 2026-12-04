@@ -2,7 +2,6 @@
 
 The best teams for each main DPS, ranked, and which lineup the reader can field today. Status:
 **shipped** (v1: Sunbringer and Jane, checked for 3.4). Data rules: [ADR 0016](../adr/0016-teams-data.md).
-Design: [research in the app](research-in-app.md).
 
 ## Principles
 
@@ -22,7 +21,8 @@ Design: [research in the app](research-in-app.md).
 - **`/[locale]/teams/[anchor]/`**: one static page per guide. The lineup is in the URL hash
   (`/teams/jane/#seth`); the first lineup has none.
 - **Build pages** get a "Best teams" section: the lineups the Agent plays in (their own guide's
-  first, up to four), linking to each team page, or "No team guide yet".
+  first, up to four), titled by lineup with the anchor above, linking to each team page, or "No
+  team guide yet".
 - **Navigation**: Teams shares the Builds tab. A "Builds | Teams" switch (links with
   `aria-current`) sits under the title of both index pages, and the Builds tab stays active on
   `/teams`.
@@ -32,10 +32,11 @@ Design: [research in the app](research-in-app.md).
 1. **Header**: back link, the anchor's name, when the guide was checked, for which version and how
    many sources; a warning when the guide is older than the game.
 2. **Answer cards**: "Best overall" and "Your best". Your best is the highest-ranked lineup the
-   reader can field, or the nearest one and who it still needs, or a nudge to mark Agents. Each
-   card switches the page to its lineup.
-3. **Lineup switch** (when there are several) and a **section index** that scrolls without
-   touching the hash.
+   reader can field, or the nearest one and who it still needs, or a nudge to mark Agents (in the
+   HTML from the start, so it never delays the largest paint). A card that isn't the lineup on
+   show has a "Show this lineup" button.
+3. **Lineup switch** (when there are several) and a **section index** of the sections with
+   content (one sideways-scrolling row on phones) that scrolls without touching the hash.
 4. Sections, in this order:
    1. **The team**: three slot cards in game order (role, Mindscape or "Not owned", the reason, who
       the reader would play instead, ranked alternatives behind a disclosure), the Bangboo ranked
@@ -45,9 +46,10 @@ Design: [research in the app](research-in-app.md).
       Assist") and up to three notes.
    3. **Rotation**: reserved (coming soon).
    4. **W-Engines**: for each Agent, the team's ranking with standings, reasons and where to get
-      them, or the build's list (its first pick as best). The "I have it" toggles are the build
-      page's.
-   5. **Drive Discs**: for each Agent, the build's 4- and 2-piece sets and slots 4–6, plus
+      them, or the build's list (its first pick Best, the rest Alternative). The "I have it"
+      toggles are the build page's.
+   5. **Drive Discs**: for each Agent, the build's 4-piece set, its 2-piece choice ("A or B") and
+      slots 4–6, plus
       suggested targets and where the sites disagree, with a link to the full build.
    6. **Skill priority**: the build's order, with the Core Skill first when the guide says so.
    7. **How to improve** and 8. **Do the sites agree?**: reserved (coming soon).

@@ -124,7 +124,7 @@ export function TeamLineup({ lineup, roster }: { lineup: Lineup; roster: RosterV
           <h3 className="mt-8 text-xl display">{t('whyNot')}</h3>
           <ul className="mt-3 space-y-2 text-sm" data-testid="why-not">
             {whyNot.map((w) => (
-              <li key={w.agents.join()} className="gap-x-2 flex flex-wrap">
+              <li key={w.agents.join()} className="flex flex-col">
                 <span className="font-semibold">
                   {new Intl.ListFormat(locale, { type: 'conjunction' }).format(
                     w.agents.map(nameOf),
@@ -189,7 +189,9 @@ function SlotCard({
               {status && (
                 <>
                   {' · '}
-                  <span className={owned !== undefined ? 'text-primary' : undefined}>{status}</span>
+                  <span className={cn('whitespace-nowrap', owned !== undefined && 'text-primary')}>
+                    {status}
+                  </span>
                 </>
               )}
             </p>

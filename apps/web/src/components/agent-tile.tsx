@@ -39,6 +39,7 @@ export function AgentIcon({
   sizes = TILE_SIZES,
   priority,
   className,
+  initialsClassName = 'text-5xl',
 }: {
   src: string
   name: string
@@ -46,6 +47,8 @@ export function AgentIcon({
   sizes?: string
   priority?: boolean
   className?: string
+  /** Size of the fallback initials (default: for a large tile). */
+  initialsClassName?: string
 }) {
   const [failed, setFailed] = useState(false)
   if (failed) {
@@ -55,7 +58,7 @@ export function AgentIcon({
         style={{ color }}
         data-testid="agent-icon-fallback"
       >
-        <span className="text-5xl display">
+        <span className={cn('display', initialsClassName)}>
           {name
             .split(/[\s-]+/)
             .filter(Boolean)

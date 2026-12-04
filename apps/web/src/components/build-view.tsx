@@ -516,7 +516,7 @@ function BestTeams({
         <ul className="gap-3 lg:grid-cols-2 grid">
           {teams.map(({ guide, lineup }) => (
             <li key={`${guide.anchor}-${lineup.id}`}>
-              <TeamCard guide={guide} lineup={lineup} roster={roster} />
+              <TeamCard guide={guide} lineup={lineup} roster={roster} titleBy="lineup" />
             </li>
           ))}
         </ul>

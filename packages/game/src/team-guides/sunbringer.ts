@@ -81,10 +81,7 @@ const whyNot = [
   },
   {
     agents: ['zhao', 'seth', 'ben'],
-    reason: t(
-      'Defense Agents: the same job as Robin.',
-      'Agentes Defensores: o mesmo papel da Robin.',
-    ),
+    reason: t('Same job as Robin (Defense).', 'Mesmo papel da Robin (Defensor).'),
   },
   {
     agents: [
@@ -112,7 +109,7 @@ export const sunbringerTeams: TeamGuideInput = {
   lineups: [
     {
       id: 'stun',
-      name: t('With a Stun Agent', 'Com um Atordoador'),
+      name: t('With Roxy', 'Com a Roxy'),
       standing: 'best',
       sources: ['prydwen-sunbringer', 'game8-sunbringer', 'mobalytics-sunbringer'],
       slots: [
@@ -280,7 +277,10 @@ export const sunbringerTeams: TeamGuideInput = {
         {
           id: 'half-sugar-bunny',
           standing: 'alternative',
-          why: t('Owning Zhao doesn’t give it.', 'Ter a Zhao não dá este Motor-W.'),
+          why: t(
+            'Zhao’s signature, nearly tied with the free pick; only from her banner.',
+            'Assinatura da Zhao, quase empatada com a opção grátis; só no banner dela.',
+          ),
           obtain: [{ kind: 'limited-rerun' }],
           sources: ['prydwen-robin'],
         },
@@ -400,7 +400,10 @@ export const sunbringerTeams: TeamGuideInput = {
           '2,300–2,600+ DEF and 128% CRIT Rate on the stats screen, close to 200% with team buffs',
           '2.300–2.600+ de DEF e 128% de Taxa CRIT na tela de status, perto de 200% com os buffs da equipe',
         ),
-        t('Her CRIT DMG turns into CRIT Rate.', 'No kit dela, Dano CRIT vira Taxa CRIT.'),
+        t(
+          'Build CRIT Rate, not CRIT DMG: her kit turns CRIT DMG into CRIT Rate.',
+          'Monte Taxa CRIT, não Dano CRIT: o kit dela converte Dano CRIT em Taxa CRIT.',
+        ),
       ],
     },
     {

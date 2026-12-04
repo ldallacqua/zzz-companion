@@ -51,12 +51,13 @@ export const OneAway: Story = {
   },
 }
 
-/** On an Agent's own pages the anchor's name is left out. */
-export const WithoutAnchor: Story = {
-  args: { showAnchor: false, lineup: sunbringer.lineups[1]! },
+/** On build pages several cards share an anchor: the lineup is the title. */
+export const TitledByLineup: Story = {
+  args: { titleBy: 'lineup', lineup: sunbringer.lineups[1]! },
   play: async ({ canvas }) => {
-    await expect(canvas.queryByRole('heading')).toBeNull()
-    await expect(canvas.getByText('With Nicole')).toBeVisible()
+    await expect(canvas.getByRole('heading', { name: 'With Nicole' })).toBeVisible()
+    await expect(canvas.getByText('Sunbringer')).toBeVisible()
+    await expect(canvas.getByText('See the team')).toBeVisible()
   },
 }
 

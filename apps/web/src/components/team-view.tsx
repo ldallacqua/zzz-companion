@@ -11,8 +11,10 @@ import {
 import { motion } from 'motion/react'
 import { useLocale, useTranslations } from 'next-intl'
 import {
+  ArrowDown,
   ArrowRight,
   BookMarked,
+  Check,
   Disc3,
   Route,
   Sparkles,
@@ -63,19 +65,20 @@ import {
 import { InferenceNote, TeamLineup } from './team-lineup'
 import { WEngineLadder, type LadderPick } from './w-engine-ladder'
 
-/** The page's sections, in order: their ids are the targets of the section index. */
-const SECTIONS = [
-  'team',
-  'order',
-  'rotation',
-  'wEngines',
-  'discs',
-  'skills',
-  'improve',
-  'agreement',
-  'sources',
-] as const
-const sectionId = (key: (typeof SECTIONS)[number]) => `s-${key}`
+/** The page's sections, in order (their ids are in-page anchors). */
+type SectionKey =
+  | 'team'
+  | 'order'
+  | 'rotation'
+  | 'wEngines'
+  | 'discs'
+  | 'skills'
+  | 'improve'
+  | 'agreement'
+  | 'sources'
+/** The section index lists only sections with content, not the "coming soon" ones. */
+const INDEXED: SectionKey[] = ['team', 'order', 'wEngines', 'discs', 'skills', 'sources']
+const sectionId = (key: SectionKey) => `s-${key}`
 
 /** The URL hash, as a store: the lineup lives there so each lineup has a shareable link. */
 const subscribeHash = (onChange: () => void) => {
@@ -332,11 +335,14 @@ function AnswerCards({
         onSelect={onSelect}
         testId="answer-best"
       />
-      {!roster ? (
-        <div className="min-h-40 border border-dashed border-border-strong" aria-hidden />
-      ) : !hasRoster ? (
+      {!hasRoster ? (
+        // In the HTML from the start (it's often the largest text: LCP). Readers with a saved
+        // roster never see it: it stays invisible until their own answer replaces it.
         <div
-          className="gap-3 p-4 flex flex-col justify-center border border-dashed border-border-strong"
+          className={cn(
+            'gap-3 p-4 flex flex-col justify-center border border-dashed border-border-strong',
+            !roster && 'in-data-[roster=set]:invisible',
+          )}
           data-testid="answer-hint"
         >
           <p className="font-mono text-[0.64rem] tracking-[0.18em] text-muted uppercase">
@@ -411,14 +417,7 @@ function AnswerCard({
             {field && <FieldBadge field={field} />}
           </div>
         </div>
-        <button
-          type="button"
-          onClick={() => onSelect(lineup.id)}
-          aria-pressed={current}
-          className="text-2xl cursor-pointer self-start text-left display leading-none focus-inset hover:text-primary"
-        >
-          {lineup.name[locale]}
-        </button>
+        <p className="text-2xl display leading-none">{lineup.name[locale]}</p>
         <div
           className="gap-2 flex"
           role="group"
@@ -436,6 +435,7 @@ function AnswerCard({
         {field && field.missing.length > 0 && (
           <p className="font-mono text-[0.64rem] tracking-[0.12em] text-muted uppercase">
             {t('missing', {
+              count: field.missing.length,
               names: new Intl.ListFormat(locale, { type: 'conjunction' }).format(
                 field.missing.map(nameOf),
               ),
@@ -443,38 +443,68 @@ function AnswerCard({
           </p>
         )}
         {note && <p className="text-sm text-muted">{note}</p>}
+        {current ? (
+          <p className="min-h-10 gap-1.5 text-xs font-semibold mt-auto flex items-center font-mono tracking-[0.14em] text-muted uppercase">
+            <Check className="size-3.5" aria-hidden />
+            {t('shownBelow')}
+          </p>
+        ) : (
+          <button
+            type="button"
+            onClick={() => {
+              onSelect(lineup.id)
+              // This button is replaced by "Shown below": move focus to the lineup it opened.
+              requestAnimationFrame(() => jumpTo(sectionId('team')))
+            }}
+            aria-label={t('showLineupSr', { name: lineup.name[locale] })}
+            className="min-h-10 gap-1.5 px-3 text-xs font-semibold mt-auto inline-flex cursor-pointer items-center self-start bg-surface-3 font-mono tracking-[0.14em] text-primary uppercase focus-inset transition-colors chamfer-sm hover:text-foreground"
+          >
+            <ArrowDown className="size-3.5" aria-hidden />
+            {t('showLineup')}
+          </button>
+        )}
       </div>
     </div>
   )
+}
+
+/**
+ * Scrolls to a section and moves focus to its heading, without touching the hash (it holds the
+ * lineup). Smooth only when the reader's motion setting allows it.
+ */
+function jumpTo(id: string) {
+  const target = document.getElementById(id)
+  if (!target) return
+  const still =
+    document.documentElement.dataset.motion === 'off' ||
+    document.documentElement.dataset.motion === 'reduced' ||
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  target.scrollIntoView({ behavior: still ? 'auto' : 'smooth', block: 'start' })
+  const heading = target.querySelector<HTMLElement>('h2')
+  if (heading) {
+    heading.tabIndex = -1
+    heading.focus({ preventScroll: true })
+  }
 }
 
 /** Chips that jump to each section without touching the hash (it holds the lineup). */
 function SectionIndex() {
   const t = useTranslations('teams')
   const jump = (event: MouseEvent<HTMLAnchorElement>, id: string) => {
-    const target = document.getElementById(id)
-    if (!target) return
+    if (!document.getElementById(id)) return
     event.preventDefault()
-    const still =
-      document.documentElement.dataset.motion === 'off' ||
-      document.documentElement.dataset.motion === 'reduced' ||
-      window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    target.scrollIntoView({ behavior: still ? 'auto' : 'smooth', block: 'start' })
-    const heading = target.querySelector<HTMLElement>('h2')
-    if (heading) {
-      heading.tabIndex = -1
-      heading.focus({ preventScroll: true })
-    }
+    jumpTo(id)
   }
   return (
     <nav aria-label={t('sectionsLabel')} className="mt-6">
-      <ul className="gap-2 flex flex-wrap">
-        {SECTIONS.map((key) => (
-          <li key={key}>
+      {/* One row that scrolls sideways on phones (it would wrap to five rows), wrapping above. */}
+      <ul className="-mx-4 gap-2 px-4 pb-1 sm:mx-0 sm:px-0 sm:flex-wrap flex overflow-x-auto">
+        {INDEXED.map((key) => (
+          <li key={key} className="shrink-0">
             <a
               href={`#${sectionId(key)}`}
               onClick={(e) => jump(e, sectionId(key))}
-              className="min-h-10 px-3 text-xs font-semibold inline-flex items-center bg-surface-2 font-mono tracking-[0.12em] text-muted uppercase focus-inset transition-colors chamfer-sm hover:text-foreground"
+              className="min-h-10 px-3 text-xs font-semibold inline-flex items-center bg-surface-2 font-mono tracking-[0.12em] whitespace-nowrap text-muted uppercase focus-inset transition-colors chamfer-sm hover:text-foreground"
             >
               {t(key)}
             </a>
@@ -576,7 +606,7 @@ function TeamWEngines({
           fromGuide ??
           (build?.wEngines ?? []).map((w, i) => ({
             ...w,
-            standing: i === 0 ? ('best' as const) : undefined,
+            standing: i === 0 ? ('best' as const) : ('alternative' as const),
           }))
         if (picks.length === 0) return null
         const ranked = picks
@@ -598,6 +628,7 @@ function TeamWEngines({
                 onToggle={toggleWEngine}
                 best={best}
                 isClassified={isClassified}
+                headingLevel={4}
               />
             </div>
           </div>
@@ -631,6 +662,7 @@ function TeamDiscs({
         if (!variant || !first) return null
         const extra = guide.discs.find((d) => d.agent === id)
         const four = discSetsById.get(first.four)
+        // The first 2-piece group is a choice: one set or the other, never both.
         const two = (first.two[0] ?? []).flatMap((s) => discSetsById.get(s) ?? [])
         return (
           <div key={id} className="bg-border p-px chamfer-sm" data-testid={`team-discs-${id}`}>
@@ -646,15 +678,27 @@ function TeamDiscs({
                     </span>
                   </li>
                 )}
-                {two.map((set) => (
-                  <li key={set.id} className="gap-2.5 flex items-center">
-                    <GameIcon src={set.icon} kind="disc" size={36} />
+                {two.length > 0 && (
+                  <li className="gap-2.5 flex items-center">
+                    <span className="flex shrink-0">
+                      {two.map((set, i) => (
+                        <GameIcon
+                          key={set.id}
+                          src={set.icon}
+                          kind="disc"
+                          size={36}
+                          className={i > 0 ? '-ml-3' : undefined}
+                        />
+                      ))}
+                    </span>
                     <span className="text-sm">
                       <span className="text-xs font-mono text-muted">2× </span>
-                      <span className="font-semibold">{set.name[locale]}</span>
+                      <span className="font-semibold">
+                        {two.map((set) => set.name[locale]).join(` ${tb('or')} `)}
+                      </span>
                     </span>
                   </li>
-                ))}
+                )}
               </ul>
               <dl className="gap-x-3 gap-y-1 text-sm grid grid-cols-[auto_1fr]">
                 {(['4', '5', '6'] as const).map((slot) => (

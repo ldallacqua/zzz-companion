@@ -36,7 +36,7 @@ const SECTIONS = [
 export const Guest: Story = {
   play: async ({ canvas }) => {
     await expect(canvas.getByRole('heading', { level: 1, name: 'Sunbringer' })).toBeVisible()
-    await expect(canvas.getByTestId('answer-best')).toHaveTextContent('With a Stun Agent')
+    await expect(canvas.getByTestId('answer-best')).toHaveTextContent('With Roxy')
     await expect(canvas.getByTestId('answer-hint')).toBeVisible()
     for (const name of SECTIONS)
       await expect(canvas.getByRole('heading', { level: 2, name })).toBeInTheDocument()
@@ -51,9 +51,13 @@ export const YourBest: Story = {
   parameters: { roster: { owned: { robin: 0, sunbringer: 0, nicole: 6 } } },
   play: async ({ canvas, userEvent }) => {
     await expect(canvas.getByTestId('answer-yours')).toHaveTextContent('With Nicole')
-    await expect(canvas.getByTestId('answer-yours')).toHaveTextContent('You own everyone')
-    await userEvent.click(canvas.getByRole('button', { name: 'With Nicole' }))
+    await expect(canvas.getByTestId('answer-yours')).toHaveTextContent('You can field this today')
+    await userEvent.click(canvas.getByRole('button', { name: 'Show this lineup: With Nicole' }))
     await waitFor(() => expect(window.location.hash).toBe('#nicole'))
+    // The button is gone ("Shown below"): focus moves to the lineup it opened, not the page.
+    await waitFor(() =>
+      expect(canvas.getByRole('heading', { level: 2, name: 'The team' })).toHaveFocus(),
+    )
     await expect(canvas.getByTestId('slot-nicole')).toHaveTextContent('M6')
   },
 }

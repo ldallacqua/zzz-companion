@@ -35,6 +35,8 @@ export interface WEngineLadderProps {
   best: { id: string; rank: number } | null
   /** True for a spoiler Agent's signature the reader hasn't revealed: shown as classified. */
   isClassified: (w: WEngine) => boolean
+  /** Heading level of each W-Engine's name: 4 when the ladder sits under an Agent's h3. */
+  headingLevel?: 3 | 4
 }
 
 /**
@@ -49,6 +51,7 @@ export function WEngineLadder({
   onToggle,
   best,
   isClassified,
+  headingLevel = 3,
 }: WEngineLadderProps) {
   const t = useTranslations('builds')
   const [expanded, setExpanded] = useState(false)
@@ -76,6 +79,7 @@ export function WEngineLadder({
             hydrated={hydrated}
             best={best?.id === row.id && best.rank > 1}
             classified={isClassified(row.engine)}
+            headingLevel={headingLevel}
             onToggle={() => onToggle(row.id)}
           />
         ))}
@@ -131,6 +135,7 @@ function WEngineRow({
   best,
   classified,
   onToggle,
+  headingLevel,
 }: {
   agentId: string
   engine: WEngine
@@ -144,10 +149,12 @@ function WEngineRow({
   best: boolean
   classified: boolean
   onToggle: () => void
+  headingLevel: 3 | 4
 }) {
   const t = useTranslations('builds')
   const locale = useLocale() as Locale
   const top = rank === 1
+  const Heading = headingLevel === 4 ? 'h4' : 'h3'
   const name = classified ? t('classifiedEngine') : engine.name[locale]
   const summary = classified
     ? t('classifiedEngineBody')
@@ -206,14 +213,14 @@ function WEngineRow({
               </motion.span>
             )}
           </div>
-          <h3
+          <Heading
             className={cn(
               'mt-1 display leading-none text-balance',
               top ? 'text-2xl sm:text-3xl' : 'text-lg',
             )}
           >
             {name}
-          </h3>
+          </Heading>
           {summary && (
             <p className={cn('mt-1 text-muted', top ? 'text-sm' : 'text-xs sm:text-sm')}>
               {summary}
