@@ -9,6 +9,11 @@ Mindscape Cinema level. Architecture: [ADR 0011](../adr/0011-accounts-and-roster
   short name, rank (S / A), attribute and specialty in the pt-BR client's terms.
 - **Tap a tile to mark it owned / not owned.** Owned agents get their Mindscape level (M0–M6),
   set with a stepper on the tile; new picks start at M0.
+- **Removing asks first.** Un-ticking an owned Agent (the tile, the "Remove" in its Mindscape
+  picker, or Enter on a single search match) opens a short "Remove {name}?" dialog. It names the
+  Mindscape that goes with them and, when signed in, says the account changes too. "Keep" is
+  focused first, so Enter or Escape never removes anyone by slip; focus goes back to the tile.
+  Ticking never asks. Re-ticking in the same visit brings back the Mindscape the Agent had.
 - Filters: search (full or short name, either language, accents ignored), base attribute (Frost
   counts as Ice, Auric Ink as Ether, Honed Edge as Physical), specialty, rank, and a view switch
   (All / Owned / Missing). A counter shows owned / total.

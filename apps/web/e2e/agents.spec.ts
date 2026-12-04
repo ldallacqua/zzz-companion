@@ -6,6 +6,7 @@ import { seedProgress } from './helpers'
 /** Tiles are native checkboxes (visually hidden); the label is what people tap. */
 const tile = (page: Page, id: string) => page.locator(`label[for="own-${id}"]`)
 const box = (page: Page, id: string) => page.getByTestId(`agent-${id}`)
+const NOT_OWNED = 'I don’t have this Agent'
 
 /**
  * Opens the page and waits for hydration (the grid drops `aria-busy`). Typing into the search box
@@ -46,10 +47,41 @@ test.describe('My Agents (guest)', () => {
       .click()
     await expect(page.getByRole('button', { name: 'Ellen: Mindscape M3. Change' })).toBeVisible()
 
-    await tile(page, 'ellen').click() // un-own
+    // Un-owning asks first: Keep leaves Ellen as she was, Remove takes her off.
+    await tile(page, 'ellen').click()
+    const confirm = page.getByRole('alertdialog', { name: 'Remove Ellen?' })
+    await expect(confirm).toContainText('with Mindscape M3')
+    await confirm.getByRole('button', { name: 'Keep' }).click()
+    await expect(confirm).toBeHidden()
+    await expect(box(page, 'ellen')).toBeChecked()
+
+    await tile(page, 'ellen').click()
+    await page
+      .getByRole('alertdialog', { name: 'Remove Ellen?' })
+      .getByRole('button', { name: 'Remove' })
+      .click()
     await expect(box(page, 'ellen')).not.toBeChecked()
     await tile(page, 'ellen').click() // re-own this visit → M3 again
     await expect(page.getByRole('button', { name: 'Ellen: Mindscape M3. Change' })).toBeVisible()
+  })
+
+  test('removing from the Mindscape picker asks too, and focus returns to the tile', async ({
+    page,
+  }) => {
+    await open(page, '/en/agents')
+    await tile(page, 'ellen').click()
+    await page.getByRole('button', { name: 'Ellen: Mindscape M0. Change' }).click()
+    await page
+      .getByRole('dialog', { name: 'Mindscape · Ellen' })
+      .getByRole('button', { name: NOT_OWNED })
+      .click()
+    const confirm = page.getByRole('alertdialog', { name: 'Remove Ellen?' })
+    await expect(confirm).toBeVisible()
+    // M0: no Mindscape to mention.
+    await expect(confirm).not.toContainText('Mindscape')
+    await confirm.getByRole('button', { name: 'Keep' }).click()
+    await expect(box(page, 'ellen')).toBeChecked()
+    await expect(box(page, 'ellen')).toBeFocused()
   })
 
   test('search narrows the list; Mark all and Undo', async ({ page }) => {

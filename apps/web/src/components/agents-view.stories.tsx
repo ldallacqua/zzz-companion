@@ -54,6 +54,40 @@ export const SignedIn: Story = {
   },
 }
 
+/** Un-ticking asks first: Keep leaves the Agent owned, Remove takes them off. */
+export const RemoveAsksFirst: Story = {
+  parameters: { a11y: { context: 'body' }, roster: { owned: { ellen: 2, anby: 6 } } },
+  play: async ({ canvas, userEvent }) => {
+    const ellen = canvas.getByRole('checkbox', { name: 'Ellen' })
+    await userEvent.click(ellen)
+    const dialog = await screen.findByRole('alertdialog', { name: 'Remove Ellen?' })
+    await expect(dialog).toHaveTextContent('Ellen leaves My Agents, with Mindscape M2.')
+    await userEvent.click(screen.getByRole('button', { name: 'Keep' }))
+    await waitFor(() => expect(screen.queryByRole('alertdialog')).not.toBeInTheDocument())
+    await expect(ellen).toBeChecked()
+    await expect(useRoster.getState().owned).toEqual({ ellen: 2, anby: 6 })
+
+    await userEvent.click(ellen)
+    await userEvent.click(await screen.findByRole('button', { name: 'Remove' }))
+    await waitFor(() => expect(ellen).not.toBeChecked())
+    await expect(useRoster.getState().owned).toEqual({ anby: 6 })
+  },
+}
+
+/** Signed in: the dialog says the account changes too. */
+export const RemoveSignedIn: Story = {
+  parameters: {
+    a11y: { context: 'body' },
+    account: { user: { id: 'u1', name: 'Wise', email: 'wise@example.com' } },
+    roster: { owned: { anby: 6 }, sync: 'saved' },
+  },
+  play: async ({ canvas, userEvent }) => {
+    await userEvent.click(canvas.getByRole('checkbox', { name: 'Anby' }))
+    const dialog = await screen.findByRole('alertdialog', { name: 'Remove Anby?' })
+    await expect(dialog).toHaveTextContent('Your account updates too.')
+  },
+}
+
 /** Narrowed by a search: Mark all, then Undo in the same place. */
 export const MarkAllAndUndo: Story = {
   play: async ({ canvas, userEvent }) => {
