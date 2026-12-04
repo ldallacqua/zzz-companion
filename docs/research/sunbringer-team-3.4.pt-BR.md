@@ -1,12 +1,12 @@
-# ZZZ — Time da Sunbringer e W-Engines
+# ZZZ — Time da Sunbringer
 
 Pesquisa de 3 de dezembro de 2026, versão 3.4 do jogo. [English version](sunbringer-team-3.4.en.md).
 
 > Notas de pesquisa para a conta do dono do repositório, não dados do app. Os números citados são dos guias de cada fonte; não copie percentagens nem cálculos para `packages/game` (ADR 0015). Como pesquisar e atualizar: [AGENTS.md desta pasta](AGENTS.md).
 
-## Resumo
+Notas da 3.4: [Resumo](overview-3.4.pt-BR.md) · **Time da Sunbringer** · [Time da Jane Doe](jane-team-3.4.pt-BR.md) · [Banners e eventos](banners-3.4.pt-BR.md).
 
-Seu melhor time hoje é **Sunbringer + Robin + Nicole**. Ele é um dos 4 times que o Prydwen lista para a Sunbringer na revisão da 3.4, feita em 2 de dezembro de 2026. A Sunbringer já está com a arma ideal, a Dragonfire Mirage. Falta arma para a Robin e para a Nicole:
+Com a Sunbringer, o melhor time é **Sunbringer + Robin + Nicole**. Ele é um dos 4 times que o Prydwen lista para a Sunbringer na revisão da 3.4, feita em 2 de dezembro de 2026. A Sunbringer já está com a arma ideal, a Dragonfire Mirage. Falta arma para a Robin e para a Nicole:
 
 - **Robin:** a melhor é a Iridescent Starsong, no banner até 12/jan/2027. A grátis é a Original Transmorpher, que dá para comprar na loja Box Galaxy.
 - **Nicole:** a melhor é a The Vault, que é a arma dela e é A-Rank. A grátis é a Slice of Time, também vendida na Box Galaxy.
@@ -15,14 +15,7 @@ Comparei com Game8, Mobalytics e a wiki do Fandom (veja “Comparação com outr
 
 Se ainda não pegou a Robin, ela é grátis: basta entrar no jogo até 23/fev/2027, às 18:59 (horário de Brasília). Ela vem com materiais para o nível 40 e com os discos certos.
 
-**Vale puxar alguém?** Para este time, não. A Alice, que volta em 1º de janeiro, completa um segundo time com a Remielle e a Jane Doe. Veja “Vale puxar alguém agora?” e “Como melhorar o time”, mais abaixo.
-
-Dois ajustes em relação à primeira versão desta pesquisa:
-
-- **Armas da Nicole:** Kaboom the Cannon e \[Reverb\] Mark II não servem neste time. A primeira aumenta ATK, mas o dano da Sunbringer usa DEF. A segunda aumenta atributos de Anomalia, que ela não usa.
-- **Robin:** ela é Defense, não Armorer. Ela ativa a habilidade da Sunbringer, mas o bônus de +25% de Laceration vai só para a Sunbringer.
-
-## Time da Sunbringer
+## O time
 
 O time é Sunbringer + Robin + Nicole, o time 2 do [Prydwen](https://www.prydwen.gg/zenless/characters/sunbringer). Ele não tem Stun, mas a Dracaene, que faz parte do kit da Sunbringer, causa mais Daze que um DPS comum.
 
@@ -31,6 +24,17 @@ O time é Sunbringer + Robin + Nicole, o time 2 do [Prydwen](https://www.prydwen
 | [Sunbringer](https://www.prydwen.gg/zenless/characters/sunbringer)     | DPS principal (Armorer, Fogo) | Fica quase o tempo todo em campo. A habilidade adicional dela ativa com a Robin no time, porque a Robin é Defense. Com isso, ela ganha +25% de dano de Laceration por 45 s.                                                                                               |
 | [Robin](https://www.prydwen.gg/zenless/characters/robin)               | Suporte (Defense, Ether)      | Fica fora de campo dando escudo, +10% de dano e um buff de DEF para o time. DEF é o atributo que a Sunbringer usa para causar dano. A habilidade adicional dela ativa com a Sunbringer, porque a Sunbringer é Armorer. Com isso, o time começa a luta com 3.000 decibéis. |
 | [Nicole](https://www.prydwen.gg/zenless/characters/nicole-demara) (M6) | Debuff (Support, Ether)       | Reduz a DEF do inimigo. Pelas contas do Prydwen, isso faz a Sunbringer ignorar 80% da DEF do alvo. Na M6, a Nicole também dá até +15% de CRIT Rate ao time, e a Sunbringer transforma CRIT em dano.                                                                       |
+
+**Bangboo:** o melhor é o Sleepwalkerboo, segundo o Game8: ele foi feito para a Sunbringer. Entre os grátis, o Booressure combina com a Nicole.
+
+| Bangboo            | Por que                                                                                                                                                                                              | Como pegar                                              |
+| ------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------- |
+| Sleepwalkerboo (S) | Com a Sunbringer no time, ele dá +2,5% de dano a ela, e o golpe dele causa +30% de dano. É o Bangboo do time premium do Game8.                                                                       | Banner de Bangboo (An Outstanding Partner), novo na 3.4 |
+| Booressure (A)     | Com um agente Support no time (a Nicole), as bolhas dele dão energia extra a quem está fora de campo, e a Nicole usa mais EX Special. É o Bangboo do time grátis do Game8, que também leva a Nicole. | Grátis: recompensa de nível da Withered Domain          |
+| Sumoboo (A)        | Alternativa do Game8 nos dois times da Sunbringer                                                                                                                                                    | Banner de Bangboo                                       |
+| Pom-Pom (A)        | Com a Robin no time, dá +1% de dano a ela. O ganho é pequeno, mas ele é grátis.                                                                                                                      | Grátis: evento “Lost in the Theatrical Dream”, da 3.4   |
+
+Em português: Sonamboola, Pressboo, Sumôboo e Pom-Pom. Na minha avaliação, entre os grátis, o Booressure rende mais neste time que o Pom-Pom: energia para a Nicole pesa mais que 1% de dano para a Robin.
 
 **Como jogar:** veja “Rotação passo a passo”, logo abaixo.
 
@@ -48,6 +52,16 @@ O time é Sunbringer + Robin + Nicole, o time 2 do [Prydwen](https://www.prydwen
 - **Rina** no lugar da Nicole (time 2). Ela é S-Rank do banner permanente, então pode sair em qualquer tiragem com Master Tape. O Mobalytics discorda: o buff de PEN Ratio dela atrapalha a DEF ignorada da Sunbringer.
 - **Um Stun** no lugar da Nicole: Roxy, Norma, Trigger ou Koleda (time 1). A Koleda também é do banner permanente.
 - **Claret** no lugar da Nicole (time 3).
+
+## Ordem do time
+
+Monte nesta ordem: **1ª Robin, 2ª Sunbringer, 3ª Nicole.**
+
+- A primeira do time começa a luta em campo. A Robin entra primeiro para usar a Ultimate logo de cara (veja “Começo da luta”).
+- A troca rápida (Quick Assist) chama quem vem **depois** na ordem. Com a Sunbringer logo depois da Robin, é ela que entra quando a Robin sai.
+- A Nicole fica por último: você a chama com o botão de troca só antes do Stun.
+
+Tirei essa ordem das regras que o Prydwen descreve; é dedução minha, como no time da Jane. Para conferir no jogo: depois da Ultimate da Robin, o aviso de Quick Assist deve mostrar a Sunbringer.
 
 ## Rotação passo a passo
 
@@ -200,24 +214,13 @@ São os conjuntos que o Prydwen recomenda. A Robin grátis já vem com o conjunt
 
 O Monument of the Star é o melhor conjunto para a Sunbringer porque dá 20% de DEF ignorada, que soma com a redução de DEF da Nicole. Os discos da Nicole são da revisão do patch 2.2. A Swing Jazz de 4 peças também serve para ela.
 
-## Vale puxar alguém agora?
+## Prioridade de habilidades
 
-Para o time da Sunbringer, não: ele já está completo com o que você tem. A personagem que mais vale nos banners atuais é a Alice, que volta em 1º de janeiro e completa um segundo time com a Remielle e a Jane Doe. Conferido em 3/dez/2026 no Prydwen e no Game8.
+- **Sunbringer:** Core Skill primeiro. Depois Chain Attack, Special Attack e Basic Attack. Assist e Dodge por último. O Prydwen e o Game8 concordam nessa ordem.
+- **Robin:** Special Attack, Assist e Chain Attack, nessa ordem (Prydwen).
+- **Nicole:** Chain Attack, Special Attack, Basic Attack, Assist e Dodge (Prydwen, revisão do patch 2.2).
 
-| Opção             | Quando                 | Encaixa em algum time seu?                                                                                                                                                                          | Vale a pena?                                                                    |
-| ----------------- | ---------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------- |
-| Sunbringer        | Banner até 12/jan/2027 | Você já tem                                                                                                                                                                                         | Só para Mindscape (veja “Como melhorar o time”)                                 |
-| Robin             | Banner até 12/jan/2027 | Você já tem (grátis)                                                                                                                                                                                | Só para Mindscape (veja “Como melhorar o time”)                                 |
-| Alice (reprise)   | 1º a 12/jan/2027       | Sim. Remielle + Jane Doe + Alice é o time 3 do Prydwen para a Remielle, e o Prydwen diz que a Alice se destaca com ela. A Alice também combina com a Yuzuha.                                        | Sim, se você quer um segundo time para o Shiyu Defense. Veja a ressalva abaixo. |
-| Kafka (nova)      | 1º a 21/jan/2027       | Não no time da Sunbringer: ela é Anomaly de Electric. O Prydwen ainda não publicou o kit nem os times dela.                                                                                         | Espere a análise. O banner dela vai até 21/jan, então dá tempo.                 |
-| Banner permanente | Sempre                 | Depois de 300 tiragens nele, você escolhe 1 S-Rank, uma única vez. Koleda é Stun da Sunbringer (time 1 do Prydwen). Lycaon é Stun da Ellen. Rina é discutível (veja “Comparação com outros sites”). | Sim, se você ainda não usou essa escolha                                        |
-| Eventos da 3.4    | Até o fim da versão    | O único agente grátis é a Robin, que você já pegou. O evento “Lost in the Theatrical Dream” dá o Bangboo Pom-Pom.                                                                                   | Não há outro agente grátis                                                      |
-
-**Ressalva da Alice:** segundo o Prydwen, a Jane Doe e a Remielle só combinam bem com a Jane M2 ou mais. A sua está M0, então o time funciona, mas não é dos mais fortes. Os times de Alice mais usados no Shiyu Defense levam Velina, Burnice ou Vivian, que você não tem.
-
-**Se for puxar em um banner limitado:** o Game8 diz que, nos banners da 3.4, a função Custom Search deixa você escolher quais S-Rank podem vir quando você perde os 50%. Se essa opção aparecer para você, inclua Koleda, Lycaon e Rina (para seus times) e Grace e Yanagi (combinam com a Alice e a Remielle). A garantia do banner limitado também passa de um banner para o outro, então tiragens no banner da Robin ou da Sunbringer contam para a Alice.
-
-## Como melhorar o time
+## Como melhorar o time da Sunbringer
 
 Comece pelo que é grátis. As porcentagens pagas são contas do Prydwen para o time Sunbringer + Robin + Roxy, numa luta de 3 minutos contra 1 alvo. Com a Nicole no lugar da Roxy, os números mudam, mas a ordem deve ser parecida.
 
@@ -225,10 +228,11 @@ Comece pelo que é grátis. As porcentagens pagas são contas do Prydwen para o 
 
 1. **Discos:** bata as metas da tabela de Drive Discs: 128% de CRIT Rate e 2.300 a 2.600 de DEF na Sunbringer, 26.000 de HP na Robin e Energy Regen na Nicole.
 2. **Níveis:** agentes e W-Engines no nível 60.
-3. **Skills da Sunbringer:** Core Skill no máximo primeiro. Depois Chain Attack, Special Attack e Basic Attack. Assist e Dodge por último. O Prydwen e o Game8 concordam nessa ordem.
-4. **Skills da Robin:** Special Attack, Assist e Chain Attack, nessa ordem (Prydwen).
+3. **Skills:** Core Skill da Sunbringer primeiro. Depois, siga a seção “Prioridade de habilidades”.
+4. **Potential:** a Sunbringer, a Robin e a Nicole não têm Potential, então este time não tem nada para comprar no Potential Archive (Fandom). A Ju Fufu ganhou Potential na 3.4: se você pegar ela no evento, confira no jogo se a silhueta dela está à venda.
 5. **Armas grátis:** Original Transmorpher para a Robin e Slice of Time para a Nicole, na Box Galaxy, se você ainda não tem armas melhores para elas.
-6. **Escolha do banner permanente:** se você já tem perto de 300 tiragens nele, veja a seção anterior.
+6. **Bangboo grátis:** o Booressure, da Withered Domain, se você não tiver o Sleepwalkerboo.
+7. **Escolha do banner permanente:** se você já tem perto de 300 tiragens nele, veja a nota [Banners e eventos](banners-3.4.pt-BR.md).
 
 ### Com Polychrome, do mais para o menos vantajoso
 
@@ -242,14 +246,7 @@ Comece pelo que é grátis. As porcentagens pagas são contas do Prydwen para o 
 
 A arma da Robin rende quase o mesmo que o M1 dela e custa menos: no pior caso são 160 tiragens, contra 180. Por isso ela vem primeiro.
 
-### O maior salto: um segundo time
-
-O Shiyu Defense pede dois times, e hoje você tem um completo. Na minha avaliação, um segundo time melhora mais a sua conta do que qualquer Mindscape. Há dois caminhos:
-
-- **Alice**, de 1º a 12/jan: Remielle + Jane Doe + Alice, com a ressalva sobre a Jane M0.
-- **Lycaon**, pela escolha do banner permanente: Ellen + Lycaon + Yuzuha. O Prydwen lista o Lycaon entre os Stuns da Ellen e a Yuzuha entre os suportes dela.
-
-Os três times não dividem ninguém: Sunbringer + Robin + Nicole, Remielle + Jane Doe + Alice e Ellen + Lycaon + Yuzuha.
+**Ju Fufu, pelo evento de recarga:** ela é uma Stun recente. A habilidade adicional dela não ativa com a Sunbringer (que é Armorer), mas o Prydwen diz que, sem uma Stun mais adequada na conta, ela é uma das melhores alternativas para a Sunbringer. Com ela, o time fica Sunbringer + Robin + Ju Fufu, no formato do time 1 do Prydwen, e a Nicole fica livre. Veja a nota [Banners e eventos](banners-3.4.pt-BR.md).
 
 ## Comparação com outros sites
 
@@ -272,31 +269,10 @@ As armas e os discos do Prydwen batem com Game8, Mobalytics e a wiki do Fandom. 
 
 O Prydwen é o único dos três que calcula porcentagens de dano. Game8 e Mobalytics dão listas e explicações, sem números.
 
-## Seus agentes
+**Correções em relação à primeira conversa:**
 
-Os 19 agentes da conta em 3/dez/2026, copiados da planilha do dono. Os nomes de atributo e especialidade estão em inglês, como na planilha.
-
-| Agente     | Rank | Atributo | Especialidade | Facção                        | Mindscape | Obs.                     |
-| ---------- | ---- | -------- | ------------- | ----------------------------- | --------- | ------------------------ |
-| Anby       | A    | Electric | Stun          | Cunning Hares                 | M6        | Grátis no início do jogo |
-| Anton      | A    | Electric | Attack        | Belobog Heavy Industries      | M3        |                          |
-| Ben        | A    | Fire     | Defense       | Belobog Heavy Industries      | M1        |                          |
-| Billy      | A    | Physical | Attack        | Cunning Hares                 | M3        | Grátis no início do jogo |
-| Corin      | A    | Physical | Attack        | Victoria Housekeeping         | M4        |                          |
-| Ellen      | S    | Ice      | Attack        | Victoria Housekeeping         | M0        |                          |
-| Harumasa   | S    | Electric | Attack        | Section 6                     | M0        |                          |
-| Jane Doe   | S    | Physical | Anomaly       | Criminal Investigation (NEPS) | M0        |                          |
-| Lucy       | A    | Fire     | Support       | Sons of Calydon               | M6        |                          |
-| Nekomata   | S    | Physical | Attack        | Cunning Hares                 | M1        |                          |
-| Nicole     | A    | Ether    | Support       | Cunning Hares                 | M6        | Grátis no início do jogo |
-| Piper      | A    | Physical | Anomaly       | Sons of Calydon               | M1        |                          |
-| Remielle   | S    | Lumiflux | Anomaly       | Covenant of Dayat             | M0        |                          |
-| Robin      | S    | Ether    | Defense       | Unknown Realm (HSR)           | M0        | Grátis por login na 3.4  |
-| Seth       | A    | Electric | Defense       | Criminal Investigation (NEPS) | M0        |                          |
-| Soukaku    | A    | Ice      | Support       | Section 6                     | M1        |                          |
-| Sunbringer | S    | Fire     | Armorer       | Roscaelifer                   | M0        | Com a Dragonfire Mirage  |
-| Yuzuha     | S    | Physical | Support       | Spook Shack                   | M0        |                          |
-| Zhao       | S    | Ice      | Defense       | Krampus Compliance Authority  | M0        | Grátis na 2.5            |
+- **Armas da Nicole:** Kaboom the Cannon e \[Reverb\] Mark II não servem neste time. A primeira aumenta ATK, mas o dano da Sunbringer usa DEF. A segunda aumenta atributos de Anomalia, que ela não usa.
+- **Robin:** ela é Defense, não Armorer. Ela ativa a habilidade da Sunbringer, mas o bônus de +25% de Laceration vai só para a Sunbringer.
 
 ## Fontes
 
@@ -318,14 +294,9 @@ Todas as páginas foram abertas em 3/dez/2026.
 - [GachaFans: Robin grátis na 3.4](https://gachafans.com/zzz/news/version-3-4-free-robin-claim-and-radiant-timbre): prazo e o que vem junto
 - [ONE Esports: banner permanente](https://www.oneesports.gg/zenless-zone-zero/standard-banner-characters-zzz/): agentes e W-Engines S-Rank fixos
 - [All Things How: Zhao grátis](https://allthings.how/how-to-claim-free-zhao-in-zenless-zone-zero-v2-5-2-6/): versões 2.5 e 2.6
-
-Para as seções sobre banners e melhorias:
-
-- [Prydwen: Alice](https://www.prydwen.gg/zenless/characters/alice): parceiros e times no Shiyu Defense
-- [Prydwen: Remielle](https://www.prydwen.gg/zenless/characters/remielle): times e parceiros, incluindo Jane Doe e Alice
-- [Prydwen: Ellen](https://www.prydwen.gg/zenless/characters/ellen): Stuns e suportes
-- [Prydwen: Kafka](https://www.prydwen.gg/zenless/characters/kafka): página ainda sem kit nem times
-- [Prydwen: sistema de gacha](https://www.prydwen.gg/zenless/guides/gacha-system): escolha após 300 tiragens e garantias
-- [Game8: banner da Sunbringer](https://game8.co/games/Zenless-Zone-Zero/archives/639133): taxas e Custom Search
-- [Game8: banners atuais e próximos](https://game8.co/games/Zenless-Zone-Zero/archives/435687): datas e escolha do banner permanente
-- [Game8: guia da 3.4](https://game8.co/games/Zenless-Zone-Zero/archives/633149): eventos e recompensas da versão
+- [Game8: Sleepwalkerboo](https://game8.co/games/Zenless-Zone-Zero/archives/639108)
+- [Game8: Booressure](https://game8.co/games/Zenless-Zone-Zero/archives/451820)
+- [Game8: Sumoboo](https://game8.co/games/Zenless-Zone-Zero/archives/451816)
+- [Game8: Pom-Pom](https://game8.co/games/Zenless-Zone-Zero/archives/639131)
+- [Prydwen: Ju Fufu](https://www.prydwen.gg/zenless/characters/ju-fufu)
+- [Fandom: Potential Vision](https://zenless-zone-zero.fandom.com/wiki/Potential_Vision) (quais agentes têm Potential)

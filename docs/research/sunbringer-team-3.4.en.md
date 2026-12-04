@@ -1,12 +1,12 @@
-# ZZZ — Sunbringer team and W-Engines
+# ZZZ — Sunbringer's team
 
 Research from December 3, 2026, game version 3.4. [Versão em português](sunbringer-team-3.4.pt-BR.md).
 
 > Research notes for the repository owner's account, not app data. The numbers quoted come from each source's guides; never copy percentages or calculations into `packages/game` (ADR 0015). How to research and update: [this folder's AGENTS.md](AGENTS.md).
 
-## Summary
+3.4 notes: [Summary](overview-3.4.en.md) · **Sunbringer's team** · [Jane Doe's team](jane-team-3.4.en.md) · [Banners and events](banners-3.4.en.md).
 
-Your best team today is **Sunbringer + Robin + Nicole**. It is one of the 4 teams Prydwen lists for Sunbringer in its 3.4 review, published on December 2, 2026. Sunbringer already has her best W-Engine, Dragonfire Mirage. Robin and Nicole still need W-Engines:
+With Sunbringer, the best team is **Sunbringer + Robin + Nicole**. It is one of the 4 teams Prydwen lists for Sunbringer in its 3.4 review, published on December 2, 2026. Sunbringer already has her best W-Engine, Dragonfire Mirage. Robin and Nicole still need W-Engines:
 
 - **Robin:** the best is Iridescent Starsong, on its banner until Jan 12, 2027. The free one is Original Transmorpher, which you can buy at the Box Galaxy shop.
 - **Nicole:** the best is The Vault, her own W-Engine, which is A-Rank. The free one is Slice of Time, also sold at Box Galaxy.
@@ -15,39 +15,53 @@ I checked against Game8, Mobalytics and the Fandom wiki (see “Comparison with 
 
 If you haven't claimed Robin yet, she is free: log in before Feb 23, 2027, 18:59 (Brasília time). She comes with materials for level 40 and the right Drive Discs.
 
-**Worth pulling for anyone?** Not for this team. Alice, who returns on January 1, completes a second team with Remielle and Jane Doe. See “Worth pulling for anyone now?” and “How to improve the team” below.
+## The team
 
-Two corrections to the first version of this research:
+The team is Sunbringer + Robin + Nicole, team 2 on [Prydwen](https://www.prydwen.gg/zenless/characters/sunbringer). It has no Stun Agent, but Dracaene, part of Sunbringer's kit, deals more Daze than a typical DPS.
 
-- **Nicole's W-Engines:** Kaboom the Cannon and \[Reverb\] Mark II don't fit this team. The first raises ATK, but Sunbringer's damage scales with DEF. The second raises Anomaly stats, which she doesn't use.
-- **Robin:** she is Defense, not Armorer. She enables Sunbringer's Additional Ability, but the +25% Laceration bonus goes to Sunbringer only.
+| Agent                                                                  | Role                      | Why she's in                                                                                                                                                                                                                                                        |
+| ---------------------------------------------------------------------- | ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [Sunbringer](https://www.prydwen.gg/zenless/characters/sunbringer)     | Main DPS (Armorer, Fire)  | Stays on the field almost all the time. Her Additional Ability activates with Robin on the team, because Robin is Defense. It gives her +25% Laceration DMG for 45 s.                                                                                               |
+| [Robin](https://www.prydwen.gg/zenless/characters/robin)               | Support (Defense, Ether)  | Stays off the field giving a shield, +10% DMG and a DEF buff to the team. DEF is the stat Sunbringer's damage scales with. Her Additional Ability activates with Sunbringer, because Sunbringer is Armorer. With it, the team starts the fight with 3,000 Decibels. |
+| [Nicole](https://www.prydwen.gg/zenless/characters/nicole-demara) (M6) | Debuffer (Support, Ether) | Lowers the enemy's DEF. By Prydwen's numbers, this lets Sunbringer ignore 80% of the target's DEF. At M6, Nicole also gives the team up to +15% CRIT Rate, and Sunbringer turns CRIT into damage.                                                                   |
 
-## Sunbringer's team
+**Bangboo:** the best is Sleepwalkerboo, per Game8: it was made for Sunbringer. Among the free ones, Booressure pairs with Nicole.
 
-The team is Sunbringer + Robin + Nicole, Prydwen's team 2 for [Sunbringer](https://www.prydwen.gg/zenless/characters/sunbringer). It has no Stun Agent, but Dracaene, part of Sunbringer's kit, deals more Daze than a typical DPS.
+| Bangboo            | Why                                                                                                                                                                                           | How to get it                                       |
+| ------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------- |
+| Sleepwalkerboo (S) | With Sunbringer on the team, it gives her +2.5% DMG, and its skill deals +30% DMG. It's the Bangboo of Game8's premium team.                                                                  | Bangboo banner (An Outstanding Partner), new in 3.4 |
+| Booressure (A)     | With a Support Agent on the team (Nicole), its bubbles give extra energy to off-field Agents, so Nicole uses more EX Specials. It's the Bangboo of Game8's free team, which also runs Nicole. | Free: Withered Domain level reward                  |
+| Sumoboo (A)        | Game8's alternative in both Sunbringer teams                                                                                                                                                  | Bangboo banner                                      |
+| Pom-Pom (A)        | With Robin on the team, it gives her +1% DMG. The gain is small, but it's free.                                                                                                               | Free: the 3.4 event “Lost in the Theatrical Dream”  |
 
-| Agent                                                                  | Role                      | Why she's here                                                                                                                                                                                                                                        |
-| ---------------------------------------------------------------------- | ------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [Sunbringer](https://www.prydwen.gg/zenless/characters/sunbringer)     | Main DPS (Armorer, Fire)  | Stays on the field almost all the time. Her Additional Ability activates with Robin in the team, because Robin is Defense. That gives her +25% Laceration DMG for 45 s.                                                                               |
-| [Robin](https://www.prydwen.gg/zenless/characters/robin)               | Support (Defense, Ether)  | Stays off-field giving a shield, +10% DMG and a DEF buff to the team. DEF is the stat Sunbringer's damage scales with. Her Additional Ability activates with Sunbringer, because Sunbringer is an Armorer. That starts the fight with 3,000 Decibels. |
-| [Nicole](https://www.prydwen.gg/zenless/characters/nicole-demara) (M6) | Debuffer (Support, Ether) | Lowers the enemy's DEF. By Prydwen's math, this lets Sunbringer ignore 80% of the target's DEF. At M6, Nicole also gives the team up to +15% CRIT Rate, which Sunbringer turns into damage.                                                           |
+In Portuguese: Sonamboola, Pressboo, Sumôboo and Pom-Pom. In my assessment, among the free ones, Booressure does more in this team than Pom-Pom: energy for Nicole matters more than 1% DMG for Robin.
 
 **How to play:** see “Step-by-step rotation” below.
 
-**Alternative: Sunbringer + Robin + Anby (M6).** Game8 and Mobalytics prefer a Stun Agent in the third slot, and Anby is your only Stun Agent. Game8 also uses Anby in its free-to-play Sunbringer team. Prydwen, the only one of the three that runs calculations, lists Nicole and not Anby, so it's worth trying both. Robin gives Stun Agents up to +800 ATK, so Anby gets that buff too.
+**Alternative: Sunbringer + Robin + Anby (M6).** Game8 and Mobalytics prefer a Stun Agent in the third slot, and Anby is your only Stun Agent. Game8 also uses Anby in Sunbringer's free team. Prydwen, the only one of the three that runs numbers, lists Nicole and not Anby, so it's worth testing both. Robin gives Stun Agents up to +800 ATK, and Anby gets that buff too.
 
-**I checked your 19 Agents:** none of them replaces Nicole with an advantage.
+**I checked your 19 Agents:** none replaces Nicole with an advantage.
 
 - **Yuzuha:** gives the team +15% DMG, but the rest of her buff is ATK. Her Additional Ability doesn't activate in this team either.
-- **Lucy and Soukaku:** they only give ATK, which Sunbringer doesn't use.
-- **Zhao, Seth and Ben:** they are Defense, the same role as Robin.
-- **Ellen, Harumasa, Jane Doe, Nekomata and Remielle**, plus the A-Ranks Anton, Billy, Corin and Piper: they are DPS and would fight Sunbringer for field time.
+- **Lucy and Soukaku:** only give ATK, which Sunbringer doesn't use.
+- **Zhao, Seth and Ben:** they're Defense, the same role as Robin.
+- **Ellen, Harumasa, Jane Doe, Nekomata and Remielle**, plus the A-Ranks Anton, Billy, Corin and Piper: they're DPS and would compete with Sunbringer for field time.
 
-**Who's worth pulling later**, based on Prydwen's other teams:
+**Who's worth pulling later**, from Prydwen's other teams:
 
-- **Rina** instead of Nicole (team 2). She is an S-Rank on the standard banner, so she can drop from any Master Tape pull. Mobalytics disagrees: her PEN Ratio buff clashes with Sunbringer's DEF ignore.
+- **Rina** instead of Nicole (team 2). She's an S-Rank on the standard banner, so she can drop on any Master Tape pull. Mobalytics disagrees: her PEN Ratio buff gets in the way of Sunbringer's DEF ignore.
 - **A Stun Agent** instead of Nicole: Roxy, Norma, Trigger or Koleda (team 1). Koleda is also on the standard banner.
 - **Claret** instead of Nicole (team 3).
+
+## Team order
+
+Set them in this order: **1st Robin, 2nd Sunbringer, 3rd Nicole.**
+
+- The first Agent on the team starts the fight on the field. Robin goes first so she can use her Ultimate right away (see “Start of the fight”).
+- The Quick Assist calls the Agent who comes **after** in the order. With Sunbringer right after Robin, she is the one who comes in when Robin leaves.
+- Nicole goes last: you call her with the switch button only before the Stun.
+
+I took this order from the rules Prydwen describes; it's my deduction, as with Jane's team. To check in the game: after Robin's Ultimate, the Quick Assist prompt should show Sunbringer.
 
 ## Step-by-step rotation
 
@@ -192,24 +206,13 @@ These are the sets Prydwen recommends. The free Robin already comes with her set
 
 Monument of the Star is Sunbringer's best set because it gives 20% DEF ignore, which stacks with Nicole's DEF reduction. Nicole's Drive Discs come from the patch 2.2 review. The 4-piece Swing Jazz also works for her.
 
-## Worth pulling for anyone now?
+## Skill priority
 
-Not for Sunbringer's team: it's already complete with what you own. The character most worth it on the current banners is Alice, who returns on January 1 and completes a second team with Remielle and Jane Doe. Checked on December 3, 2026, on Prydwen and Game8.
+- **Sunbringer:** Core Skill first. Then Chain Attack, Special Attack and Basic Attack. Assist and Dodge last. Prydwen and Game8 agree on this order.
+- **Robin:** Special Attack, Assist and Chain Attack, in that order (Prydwen).
+- **Nicole:** Chain Attack, Special Attack, Basic Attack, Assist and Dodge (Prydwen, patch 2.2 review).
 
-| Option          | When                         | Fits one of your teams?                                                                                                                                                                           | Worth it?                                                               |
-| --------------- | ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------- |
-| Sunbringer      | Banner until Jan 12, 2027    | You already have her                                                                                                                                                                              | Only for Mindscapes (see “How to improve the team”)                     |
-| Robin           | Banner until Jan 12, 2027    | You already have her (free)                                                                                                                                                                       | Only for Mindscapes (see “How to improve the team”)                     |
-| Alice (rerun)   | Jan 1 to 12, 2027            | Yes. Remielle + Jane Doe + Alice is Prydwen's team 3 for Remielle, and Prydwen says Alice stands out with her. Alice also pairs well with Yuzuha.                                                 | Yes, if you want a second team for Shiyu Defense. See the caveat below. |
-| Kafka (new)     | Jan 1 to 21, 2027            | Not in Sunbringer's team: she is an Electric Anomaly. Prydwen hasn't published her kit or teams yet.                                                                                              | Wait for the review. Her banner runs until Jan 21, so there's time.     |
-| Standard banner | Always                       | After 300 pulls on it, you pick 1 S-Rank, once. Koleda is a Stun Agent for Sunbringer (Prydwen's team 1). Lycaon is a Stun Agent for Ellen. Rina is disputed (see “Comparison with other sites”). | Yes, if you haven't used that pick yet                                  |
-| 3.4 events      | Until the end of the version | The only free Agent is Robin, whom you already claimed. The “Lost in the Theatrical Dream” event gives the Pom-Pom Bangboo.                                                                       | No other free Agent                                                     |
-
-**Alice caveat:** according to Prydwen, Jane Doe and Remielle only work well together with Jane at M2 or higher. Yours is M0, so the team works but isn't among the strongest. The Alice teams most used in Shiyu Defense run Velina, Burnice or Vivian, which you don't have.
-
-**If you pull on a limited banner:** Game8 says that on the 3.4 banners, the Custom Search feature lets you choose which S-Ranks can drop when you lose the 50/50. If you see that option, include Koleda, Lycaon and Rina (for your teams) and Grace and Yanagi (they pair with Alice and Remielle). The limited banner's guarantee also carries over between banners, so pulls on Robin's or Sunbringer's banner count toward Alice.
-
-## How to improve the team
+## How to improve Sunbringer's team
 
 Start with what's free. The paid percentages are Prydwen's calculations for the Sunbringer + Robin + Roxy team, in a 3-minute fight against 1 target. With Nicole instead of Roxy the numbers change, but the order should be similar.
 
@@ -217,10 +220,11 @@ Start with what's free. The paid percentages are Prydwen's calculations for the 
 
 1. **Drive Discs:** hit the targets in the Drive Discs table: 128% CRIT Rate and 2,300 to 2,600 DEF on Sunbringer, 26,000 HP on Robin and Energy Regen on Nicole.
 2. **Levels:** Agents and W-Engines at level 60.
-3. **Sunbringer's skills:** max her Core Skill first. Then Chain Attack, Special Attack and Basic Attack. Assist and Dodge last. Prydwen and Game8 agree on this order.
-4. **Robin's skills:** Special Attack, Assist and Chain Attack, in that order (Prydwen).
+3. **Skills:** Sunbringer's Core Skill first. Then follow the “Skill priority” section.
+4. **Potential:** Sunbringer, Robin and Nicole have no Potential, so this team has nothing to buy in the Potential Archive (Fandom). Ju Fufu got Potential in 3.4: if you get her from the event, check in the game whether her Silhouette is for sale.
 5. **Free W-Engines:** Original Transmorpher for Robin and Slice of Time for Nicole, from Box Galaxy, if you don't have better ones for them yet.
-6. **Standard banner pick:** if you're close to 300 pulls on it, see the previous section.
+6. **Free Bangboo:** Booressure, from the Withered Domain, if you don't have Sleepwalkerboo.
+7. **Standard banner pick:** if you're close to 300 pulls on it, see the [Banners and events](banners-3.4.en.md) note.
 
 ### With Polychromes, from most to least worthwhile
 
@@ -234,14 +238,7 @@ Start with what's free. The paid percentages are Prydwen's calculations for the 
 
 Robin's W-Engine gives almost as much as her M1 and costs less: 160 pulls in the worst case, against 180. That's why it comes first.
 
-### The biggest jump: a second team
-
-Shiyu Defense asks for two teams, and today you have one complete team. In my assessment, a second team improves your account more than any Mindscape. There are two paths:
-
-- **Alice**, Jan 1 to 12: Remielle + Jane Doe + Alice, with the caveat about Jane at M0.
-- **Lycaon**, through the standard banner pick: Ellen + Lycaon + Yuzuha. Prydwen lists Lycaon among Ellen's Stun options and Yuzuha among her Supports.
-
-The three teams share no one: Sunbringer + Robin + Nicole, Remielle + Jane Doe + Alice, and Ellen + Lycaon + Yuzuha.
+**Ju Fufu, from the top-up event:** she's a recent Stun Agent. Her Additional Ability doesn't activate with Sunbringer (who is Armorer), but Prydwen says that, without a better-suited Stun on the account, she's one of the best alternatives for Sunbringer. With her, the team becomes Sunbringer + Robin + Ju Fufu, in the shape of Prydwen's team 1, and Nicole is freed up. See the [Banners and events](banners-3.4.en.md) note.
 
 ## Comparison with other sites
 
@@ -264,31 +261,10 @@ Prydwen's W-Engines and Drive Discs match Game8, Mobalytics and the Fandom wiki.
 
 Prydwen is the only one of the three that calculates damage percentages. Game8 and Mobalytics give lists and explanations, without numbers.
 
-## Your Agents
+**Corrections to the first conversation:**
 
-The account's 19 Agents on December 3, 2026, copied from the owner's spreadsheet.
-
-| Agent      | Rank | Attribute | Specialty | Faction                       | Mindscape | Notes                         |
-| ---------- | ---- | --------- | --------- | ----------------------------- | --------- | ----------------------------- |
-| Anby       | A    | Electric  | Stun      | Cunning Hares                 | M6        | Free at the start of the game |
-| Anton      | A    | Electric  | Attack    | Belobog Heavy Industries      | M3        |                               |
-| Ben        | A    | Fire      | Defense   | Belobog Heavy Industries      | M1        |                               |
-| Billy      | A    | Physical  | Attack    | Cunning Hares                 | M3        | Free at the start of the game |
-| Corin      | A    | Physical  | Attack    | Victoria Housekeeping         | M4        |                               |
-| Ellen      | S    | Ice       | Attack    | Victoria Housekeeping         | M0        |                               |
-| Harumasa   | S    | Electric  | Attack    | Section 6                     | M0        |                               |
-| Jane Doe   | S    | Physical  | Anomaly   | Criminal Investigation (NEPS) | M0        |                               |
-| Lucy       | A    | Fire      | Support   | Sons of Calydon               | M6        |                               |
-| Nekomata   | S    | Physical  | Attack    | Cunning Hares                 | M1        |                               |
-| Nicole     | A    | Ether     | Support   | Cunning Hares                 | M6        | Free at the start of the game |
-| Piper      | A    | Physical  | Anomaly   | Sons of Calydon               | M1        |                               |
-| Remielle   | S    | Lumiflux  | Anomaly   | Covenant of Dayat             | M0        |                               |
-| Robin      | S    | Ether     | Defense   | Unknown Realm (HSR)           | M0        | Free on login in 3.4          |
-| Seth       | A    | Electric  | Defense   | Criminal Investigation (NEPS) | M0        |                               |
-| Soukaku    | A    | Ice       | Support   | Section 6                     | M1        |                               |
-| Sunbringer | S    | Fire      | Armorer   | Roscaelifer                   | M0        | With Dragonfire Mirage        |
-| Yuzuha     | S    | Physical  | Support   | Spook Shack                   | M0        |                               |
-| Zhao       | S    | Ice       | Defense   | Krampus Compliance Authority  | M0        | Free in 2.5                   |
+- **Nicole's W-Engines:** Kaboom the Cannon and \[Reverb\] Mark II don't fit this team. The first raises ATK, but Sunbringer's damage scales with DEF. The second raises Anomaly stats, which she doesn't use.
+- **Robin:** she is Defense, not Armorer. She enables Sunbringer's Additional Ability, but the +25% Laceration bonus goes to Sunbringer only.
 
 ## Sources
 
@@ -310,14 +286,9 @@ All pages were opened on December 3, 2026.
 - [GachaFans: free Robin in 3.4](https://gachafans.com/zzz/news/version-3-4-free-robin-claim-and-radiant-timbre): deadline and what comes with her
 - [ONE Esports: standard banner](https://www.oneesports.gg/zenless-zone-zero/standard-banner-characters-zzz/): permanent S-Rank Agents and W-Engines
 - [All Things How: free Zhao](https://allthings.how/how-to-claim-free-zhao-in-zenless-zone-zero-v2-5-2-6/): versions 2.5 and 2.6
-
-For the banner and improvement sections:
-
-- [Prydwen: Alice](https://www.prydwen.gg/zenless/characters/alice): partners and Shiyu Defense teams
-- [Prydwen: Remielle](https://www.prydwen.gg/zenless/characters/remielle): teams and partners, including Jane Doe and Alice
-- [Prydwen: Ellen](https://www.prydwen.gg/zenless/characters/ellen): Stun Agents and Supports
-- [Prydwen: Kafka](https://www.prydwen.gg/zenless/characters/kafka): page without kit or teams yet
-- [Prydwen: gacha system](https://www.prydwen.gg/zenless/guides/gacha-system): the 300-pull pick and guarantees
-- [Game8: Sunbringer banner](https://game8.co/games/Zenless-Zone-Zero/archives/639133): rates and Custom Search
-- [Game8: current and upcoming banners](https://game8.co/games/Zenless-Zone-Zero/archives/435687): dates and the standard banner pick
-- [Game8: 3.4 guide](https://game8.co/games/Zenless-Zone-Zero/archives/633149): the version's events and rewards
+- [Game8: Sleepwalkerboo](https://game8.co/games/Zenless-Zone-Zero/archives/639108)
+- [Game8: Booressure](https://game8.co/games/Zenless-Zone-Zero/archives/451820)
+- [Game8: Sumoboo](https://game8.co/games/Zenless-Zone-Zero/archives/451816)
+- [Game8: Pom-Pom](https://game8.co/games/Zenless-Zone-Zero/archives/639131)
+- [Prydwen: Ju Fufu](https://www.prydwen.gg/zenless/characters/ju-fufu)
+- [Fandom: Potential Vision](https://zenless-zone-zero.fandom.com/wiki/Potential_Vision) (which Agents have Potential)
