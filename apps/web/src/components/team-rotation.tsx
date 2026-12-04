@@ -20,7 +20,8 @@ function Label({ children }: { children: ReactNode }) {
 /**
  * How a lineup plays (ADR 0019): a setting to change first, the loop at a glance, then each phase
  * step by step (with the other ways it can go), the usual mistakes and the kit's terms. Steps name
- * the Agent on the field and the inputs as icon keycaps of our own (named in a legend); texts are ours, without percentages.
+ * the Agent on the field and the inputs, as keycaps with the game's skill icons (named in legends).
+ * Texts are ours, without percentages.
  */
 export function TeamRotation({ lineup, roster }: { lineup: Lineup; roster: RosterView | null }) {
   const t = useTranslations('teams')
@@ -56,7 +57,7 @@ export function TeamRotation({ lineup, roster }: { lineup: Lineup; roster: Roste
       {/* Our own call is said before the loop, not after the reader has played it. */}
       <InferenceNote inferred={rotation.inferred} confirmInGame={rotation.confirmInGame} />
 
-      {/* Before the first icon, so a first read can open it; one folded line after that. */}
+      {/* Before the first icon, so a first read can open it; each phase repeats its own below. */}
       <InputLegend
         keys={[...rotation.summary, ...rotationSteps(rotation)].flatMap((s) =>
           s.combo.map((c) => c.key),
@@ -189,6 +190,13 @@ function PhaseCard({ phase, roster }: { phase: RotationPhase; roster: RosterView
                 </ul>
               </div>
             )}
+            {/* Mid-fight the reader is here, screens below the top legend: this phase's icons. */}
+            <InputLegend
+              keys={[...phase.steps, ...phase.branches.flatMap((b) => b.steps)].flatMap((s) =>
+                s.combo.map((c) => c.key),
+              )}
+              className="mt-4"
+            />
           </div>
         </div>
       </div>

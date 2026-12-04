@@ -125,10 +125,13 @@ test.describe('Teams', () => {
     await expect(rotation.getByRole('heading', { name: 'O ciclo em resumo' })).toBeVisible()
     // Icons, named in the legend (and as each keycap's text for screen readers).
     await expect(rotation.locator('kbd', { hasText: 'Segurar Básico' }).first()).toBeVisible()
-    await rotation.getByText('O que significam os ícones').click()
+    const legend = rotation.getByTestId('input-legend').first()
+    await legend.getByText('O que significam os ícones').click()
+    await expect(legend.getByText('Segurar Básico', { exact: true })).toBeVisible()
+    // Each phase card repeats its own icons, where the reader is mid-fight.
     await expect(
-      rotation.getByTestId('input-legend').getByText('Segurar Básico', { exact: true }),
-    ).toBeVisible()
+      rotation.getByTestId('rotation-phase-stun').getByTestId('input-legend'),
+    ).toHaveCount(1)
     await rotation.getByText('O que significam os termos').click()
     await expect(rotation.getByText('Salchow Jump', { exact: true })).toBeVisible()
   })

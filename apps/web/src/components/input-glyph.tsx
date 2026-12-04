@@ -56,7 +56,7 @@ function SkillIcon({
 }) {
   const [failed, setFailed] = useState(false)
   const size = small ? 18 : 22
-  if (failed) return <Own className={cn('shrink-0', small ? 'size-3.5' : 'size-4')} />
+  if (failed) return <Own className={cn('shrink-0', small ? 'size-4' : 'size-5')} />
   return (
     // Plain <img>: the CDN serves pre-sized copies and rejects image proxies (see GameIcon).
     // eslint-disable-next-line @next/next/no-img-element
@@ -88,18 +88,25 @@ const MASH = new Set<Key>(['basic-mash'])
  */
 const tone = (key: Key) =>
   key === 'ultimate'
-    ? 'border-accent/60 text-accent'
+    ? 'border-accent/60 bg-accent/15 text-accent'
     : key === 'ex' || key === 'ex-hold'
-      ? 'border-primary/60 text-primary'
+      ? 'border-primary/60 bg-primary/10 text-primary'
       : 'border-border-strong text-foreground'
 
 /** Not a button press (wait a beat, let a Chain prompt pass): dashed, so it never reads as a key. */
 const NOT_A_PRESS = new Set<Key>(['wait', 'chain-skip'])
 
-/** Hold: a charge bar after the icon. Mash: three quick taps. */
+/** Hold: a half-charged meter (not a minus sign). Mash: three quick taps. */
 function Mark({ input }: { input: Key }) {
   if (HOLD.has(input))
-    return <span aria-hidden className="h-1 w-3 shrink-0 rounded-full bg-current" />
+    return (
+      <span
+        aria-hidden
+        className="h-2 w-4 flex shrink-0 overflow-hidden rounded-full border border-current p-px"
+      >
+        <span className="w-1/2 rounded-full bg-current" />
+      </span>
+    )
   if (MASH.has(input))
     return (
       <span aria-hidden className="gap-0.5 flex items-center">
@@ -122,7 +129,7 @@ function InputSymbol({ input }: { input: Key }) {
             <SkillIcon key={i} src={src} fallback={own[i] ?? own[0]!} small={i > 0} />
           ))
         : own.map((Icon, i) => (
-            <Icon key={i} className={cn('shrink-0', i === 0 ? 'size-4' : 'size-3.5')} />
+            <Icon key={i} className={cn('shrink-0', i === 0 ? 'size-5' : 'size-4')} />
           ))}
       {/* Skipping a Chain: the Chain icon, struck through. */}
       {input === 'chain-skip' && (
@@ -211,8 +218,9 @@ export function InputLegend({ keys, className }: { keys: Iterable<Key>; classNam
     <details className={cn('group bg-surface-2 chamfer-sm', className)} data-testid="input-legend">
       <summary className="min-h-11 gap-2 px-4 text-sm font-semibold flex cursor-pointer list-none items-center focus-inset chamfer-sm [&::-webkit-details-marker]:hidden">
         <span aria-hidden className="gap-1 flex items-center">
-          <InputSymbol input="basic" />
-          <InputSymbol input="ex" />
+          {shown.slice(0, 2).map((key) => (
+            <InputSymbol key={key} input={key} />
+          ))}
         </span>
         {t('rotationLegend')}
         <ChevronDown

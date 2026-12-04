@@ -37,8 +37,10 @@ Agent's build: the same Sunbringer burst follows a different setup with Roxy, Ni
    for any icon the CDN can't serve. The game draws the Ultimate and the Chain Attack with the same
    icon, so the Ultimate uses its coloured version. EX and the Ultimate keycaps are tinted, since
    they spend energy and Decibels. The action's name in each locale is each keycap's text for
-   screen readers and its tooltip, and a folded legend above the loop names every icon the rotation
-   uses. (Shipped first as written names, then as generic icons of our own; the owner asked for the
+   screen readers and its tooltip, and folded legends name the icons: one above the loop for the whole rotation, and one at the
+   foot of each phase card for that phase (where the reader is mid-fight), since tooltips don't
+   show on touch screens. Hold is a half-charged meter, so it never reads as a minus sign; EX and
+   the Ultimate also get a tinted fill, a cue beyond the border colour. (Shipped first as written names, then as generic icons of our own; the owner asked for the
    icons players already know from the game.)
 4. **Same rules as the rest of the guide**: our words, no "%" (kit thresholds such as 120 Wishfire
    or 40 s are fine), each line ≤ `ROTATION_LINE_MAX` (140) and each term ≤ `TERM_MAX` (180),
