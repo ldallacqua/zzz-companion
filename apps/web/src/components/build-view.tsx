@@ -162,7 +162,7 @@ export function Section({
   reveal?: boolean
 }) {
   const section = (
-    <section id={id} className={cn('scroll-mt-28', !first && 'mt-14')} data-testid={testId}>
+    <section id={id} className={cn('scroll-mt-6', !first && 'mt-14')} data-testid={testId}>
       <h2 className="gap-2.5 text-3xl flex items-center display">
         <Icon className="size-6 shrink-0 text-(--agent)" aria-hidden />
         {title}

@@ -160,11 +160,13 @@ test.describe('Teams', () => {
     await page.getByTestId('best-teams').getByTestId('team-card-sunbringer-nicole').click()
     await expect(page).toHaveURL(/\/en\/teams\/sunbringer\/#nicole$/)
     await expect(page.getByRole('heading', { name: 'Rotation', level: 2 })).toBeFocused()
-    await expect(page.getByTestId('team-rotation')).toContainText('Nicole')
+    await expect(page.getByTestId('team-rotation').getByTestId('lineup-label')).toHaveText(
+      /With Nicole/,
+    )
 
     await open(page, '/en/builds/billy/')
     await expect(page.getByTestId('best-teams')).toContainText(
-      'No team guide for Billy yet. Rotations come with each team guide.',
+      'No team guide for Billy yet, so no rotation either.',
     )
   })
 

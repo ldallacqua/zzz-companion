@@ -214,10 +214,7 @@ function OpenTeam({
           lede={t('teamLede')}
           testId="team"
         >
-          <p className="mb-4 gap-2 flex flex-wrap items-center">
-            <StandingBadge standing={lineup.standing} />
-            <span className="font-semibold">{lineup.name[locale]}</span>
-          </p>
+          <LineupLabel lineup={lineup} />
           <TeamLineup lineup={lineup} roster={roster} />
         </Section>
 
@@ -239,6 +236,7 @@ function OpenTeam({
           testId="team-rotation"
           reveal={false}
         >
+          <LineupLabel lineup={lineup} />
           <TeamRotation lineup={lineup} roster={roster} />
         </Section>
 
@@ -502,6 +500,20 @@ function AgentHeading({ agentId, roster }: { agentId: string; roster: RosterView
       <LineupIcon agentId={agentId} roster={roster} size="sm" />
       {nameOf(agentId)}
     </h3>
+  )
+}
+
+/**
+ * Which lineup a section is about ("Alternative · With Nicole"). The rotation repeats it: a reader
+ * who lands there from a build page, or scrolls down after switching, is far from the switch.
+ */
+function LineupLabel({ lineup }: { lineup: Lineup }) {
+  const locale = useLocale() as Locale
+  return (
+    <p className="mb-4 gap-2 flex flex-wrap items-center" data-testid="lineup-label">
+      <StandingBadge standing={lineup.standing} />
+      <span className="font-semibold">{lineup.name[locale]}</span>
+    </p>
   )
 }
 

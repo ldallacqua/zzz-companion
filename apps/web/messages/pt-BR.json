@@ -371,7 +371,7 @@
     "hubTeams": "Equipes",
     "bestTeams": "Melhores equipes",
     "bestTeamsLede": "Equipes em que {name} joga, a melhor primeiro. Toque em uma para ver a rotação.",
-    "noTeams": "Ainda não há guia de equipe para {name}. As rotações vêm com cada guia de equipe.",
+    "noTeams": "Ainda não há guia de equipe para {name}, então ainda não há rotação.",
     "allTeams": "Todas as equipes",
     "targets": "Metas sugeridas",
     "coreSkill": "Habilidade Principal"

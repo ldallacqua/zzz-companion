@@ -371,7 +371,7 @@
     "hubTeams": "Teams",
     "bestTeams": "Best teams",
     "bestTeamsLede": "Teams {name} plays in, best first. Tap one for its rotation.",
-    "noTeams": "No team guide for {name} yet. Rotations come with each team guide.",
+    "noTeams": "No team guide for {name} yet, so no rotation either.",
     "allTeams": "All teams",
     "targets": "Suggested targets",
     "coreSkill": "Core Skill"
