@@ -442,7 +442,11 @@ export const wEngines: WEngineInput[] = [
     signature: 'grace',
     released: '2024-07-04',
     icon: 'https://static.wikia.nocookie.net/zenless-zone-zero/images/f/f0/W-Engine_Fusion_Compiler.png/revision/latest?cb=20250426034241',
-    obtain: [{ kind: 'standard-banner' }, { kind: 'shop', shop: 'residual-signal' }],
+    obtain: [
+      { kind: 'standard-banner' },
+      { kind: 'shop', shop: 'residual-signal' },
+      { kind: 'collectible-exchange' },
+    ],
   },
   {
     id: 'gilded-blossom',
@@ -501,7 +505,11 @@ export const wEngines: WEngineInput[] = [
     signature: 'koleda',
     released: '2024-07-04',
     icon: 'https://static.wikia.nocookie.net/zenless-zone-zero/images/c/c8/W-Engine_Hellfire_Gears.png/revision/latest?cb=20250426034302',
-    obtain: [{ kind: 'standard-banner' }],
+    obtain: [
+      { kind: 'standard-banner' },
+      { kind: 'shop', shop: 'residual-signal' },
+      { kind: 'collectible-exchange' },
+    ],
   },
   {
     id: 'housekeeper',
@@ -678,7 +686,7 @@ export const wEngines: WEngineInput[] = [
     specialty: 'stun',
     released: '2024-07-04',
     icon: 'https://static.wikia.nocookie.net/zenless-zone-zero/images/5/5e/W-Engine_Precious_Fossilized_Core.png/revision/latest?cb=20250426035158',
-    obtain: [{ kind: 'shop', shop: 'box-galaxy' }],
+    obtain: [{ kind: 'shop', shop: 'box-galaxy' }, { kind: 'any-banner' }],
   },
   {
     id: 'puzzle-sphere',
@@ -1001,7 +1009,11 @@ export const wEngines: WEngineInput[] = [
     signature: 'rina',
     released: '2024-07-04',
     icon: 'https://static.wikia.nocookie.net/zenless-zone-zero/images/3/31/W-Engine_Weeping_Cradle.png/revision/latest?cb=20250426034218',
-    obtain: [{ kind: 'standard-banner' }, { kind: 'shop', shop: 'residual-signal' }],
+    obtain: [
+      { kind: 'standard-banner' },
+      { kind: 'shop', shop: 'residual-signal' },
+      { kind: 'collectible-exchange' },
+    ],
   },
   {
     id: 'weeping-gemini',
