@@ -33,15 +33,16 @@ first).
 - **The team page shows the team.** Sections: the team (who plays and why), team order, rotation
   (reserved), **Builds for this team**, Bangboo, how to improve (reserved). The W-Engines, Drive
   Discs and Skill priority sections are gone.
-- **"Builds for this team" shows only what the team changes.** One card per Agent: the team's
-  W-Engine notes (a standing and why, e.g. "Not worth it: Kaboom the Cannon"), the team's
-  suggested targets, or "Nothing changes in this team", and a link to the full build.
+- **"Builds for this team" shows only what the team changes.** A card for each Agent the team
+  changes: the team's W-Engine notes (a standing and why, e.g. "Not worth it: Kaboom the
+  Cannon"), the team's suggested targets, and a link to the full build. The other Agents share
+  one line ("Nothing changes for Sunbringer and Roxy in this team") with their full-build links.
 - **Builds own the gear.** On the build page every W-Engine has a standing (the first is Best;
   below it, one that can be had without pulls is Free, the rest Alternative), where to get it when
   researched, and the build's own reason, under the W-Engine's summary, when it has one. Free comes
   from the W-Engine's `obtain` (`canGetWithoutPulls`: Box Galaxy shop, free battle pass, free
-  rewards), so the same W-Engine is Free on every build that ranks it below the top. The build page also shows suggested targets and the Core Skill first
-  when the Agent's kit calls for it.
+  rewards), so the same W-Engine is Free on every build that ranks it below the top. The build
+  page also shows suggested targets and the Core Skill first when the Agent's kit calls for it.
 - **The data follows the page.**
   - `WEngineSchema.obtain` holds where to get a W-Engine (was on each team pick).
   - `BuildVariant` gains `why` per W-Engine, `targets` and `coreFirst`.

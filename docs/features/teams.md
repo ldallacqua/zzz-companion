@@ -47,9 +47,10 @@ what the page shows: [ADR 0018](../adr/0018-team-pages-show-the-team.md).
       Assist") and up to three notes.
    3. **Rotation**: reserved (coming soon).
    4. **Builds for this team**: each Agent plays their own build, so the page doesn't repeat it.
-      One card per Agent with only what this team changes: a W-Engine that does more here or isn't
-      worth it here (standing and why), suggested targets for the role, or "Nothing changes in this
-      team"; then "Full build: {name}".
+      A card for each Agent the team changes: a W-Engine that does more here or isn't worth it here
+      (standing and why, "Not worth it" greyed), suggested targets for the role, then "Full build:
+      {name}". The other Agents share one line ("Nothing changes for Sunbringer and Roxy in this
+      team") with their "Full build" links.
    5. **Bangboo**: ranked for this lineup, with "Bonus on/off" and where to get each. The least
       important pick in a team, so it comes last.
    6. **How to improve**: reserved (coming soon).
