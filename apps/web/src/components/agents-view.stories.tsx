@@ -61,7 +61,7 @@ export const RemoveAsksFirst: Story = {
     const ellen = canvas.getByRole('checkbox', { name: 'Ellen' })
     await userEvent.click(ellen)
     const dialog = await screen.findByRole('alertdialog', { name: 'Remove Ellen?' })
-    await expect(dialog).toHaveTextContent('Ellen (M2)')
+    await expect(dialog).toHaveTextContent('Ellen leaves My Agents, with Mindscape M2.')
     await userEvent.click(screen.getByRole('button', { name: 'Keep' }))
     await waitFor(() => expect(screen.queryByRole('alertdialog')).not.toBeInTheDocument())
     await expect(ellen).toBeChecked()

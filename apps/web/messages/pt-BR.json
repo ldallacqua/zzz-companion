@@ -257,7 +257,7 @@
     "ownedLive": "{name}: você tem.",
     "notOwnedLive": "{name}: você não tem.",
     "removeTitle": "Remover {name}?",
-    "removeBody": "{name} (M{level}) sai de Meus Agentes, e builds e equipes deixam de contar com esse Agente.{synced, select, yes { A sua conta também é atualizada.} other {}}",
+    "removeBody": "{name} sai de Meus Agentes{level, plural, =0 {} other {, com o Mindscape M#}}. Builds e equipes deixam de tratar esse Agente como seu.{synced, select, yes { A sua conta também é atualizada.} other {}}",
     "removeConfirm": "Remover",
     "removeCancel": "Manter",
     "mindscape": "Mindscape",

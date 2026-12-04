@@ -15,13 +15,22 @@ export interface ConfirmDialogProps {
   onConfirm: () => void
   /** `danger` for removing something; `primary` otherwise. */
   tone?: 'danger' | 'primary'
+  /**
+   * Where focus goes on close, tried first: the thing the answer was about (an Agent's tile), when
+   * what opened the dialog may be gone by then (a popover's button) or never took focus (Safari).
+   */
+  returnFocus?: () => HTMLElement | null
 }
 
 /**
  * A short "are you sure?" before an action the reader may not mean (removing an Agent from their
  * list). Centred on every screen, with the safe choice focused first, so Enter or Escape never
- * removes anything by accident. Opened from app state: on close, focus returns to what opened it
- * (or to `<main tabindex="-1">` if that is gone), like the Sheet.
+ * removes anything by accident. Opened from app state: on close, focus goes to `returnFocus()`,
+ * else back to what opened it, else to `<main tabindex="-1">`.
+ *
+ * Use it for one yes/no question about one item, answered in place. A decision that needs more
+ * than two sentences, a form or several choices (signing out with unsaved changes, deleting the
+ * account) belongs in a `Sheet`.
  */
 export function ConfirmDialog({
   open,
@@ -32,6 +41,7 @@ export function ConfirmDialog({
   cancelLabel,
   onConfirm,
   tone = 'danger',
+  returnFocus,
 }: ConfirmDialogProps) {
   const opener = React.useRef<HTMLElement | null>(null)
   return (
@@ -50,9 +60,12 @@ export function ConfirmDialog({
               active instanceof HTMLElement && active !== document.body ? active : null
           }}
           onCloseAutoFocus={(event) => {
-            const target = opener.current?.isConnected
-              ? opener.current
-              : document.querySelector<HTMLElement>('main[tabindex]')
+            const preferred = returnFocus?.()
+            const target = preferred?.isConnected
+              ? preferred
+              : opener.current?.isConnected
+                ? opener.current
+                : document.querySelector<HTMLElement>('main[tabindex]')
             if (target) {
               event.preventDefault()
               target.focus({ preventScroll: true })

@@ -27,7 +27,8 @@ const meta = {
     open: false,
     onOpenChange: fn(),
     heading: 'Remove Ellen?',
-    description: 'Ellen (M2) leaves My Agents, and builds and teams stop counting this Agent.',
+    description:
+      'Ellen leaves My Agents, with Mindscape M2. Builds and teams stop treating this Agent as yours.',
     confirmLabel: 'Remove',
     cancelLabel: 'Keep',
     onConfirm: fn(),

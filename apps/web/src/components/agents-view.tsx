@@ -76,7 +76,8 @@ export function AgentsView() {
   const [sheetOpen, setSheetOpen] = useState(false)
   const [announcement, setAnnouncement] = useState('')
   /** The Agent waiting for "Remove?" to be confirmed (removing is never a single slip of a tap). */
-  const [removing, setRemoving] = useState<string | null>(null)
+  // With the level it had, so the text doesn't change while the dialog fades out.
+  const [removing, setRemoving] = useState<{ id: string; level: number } | null>(null)
   // Kept apart from `removing` so the dialog keeps its text while it fades out.
   const [removeOpen, setRemoveOpen] = useState(false)
   /** Mindscape of agents un-ticked this visit, restored if they're ticked again. */
@@ -153,7 +154,7 @@ export function AgentsView() {
   const onToggle = (id: string): boolean | null => {
     const wasOwned = id in owned
     if (wasOwned) {
-      setRemoving(id)
+      setRemoving({ id, level: owned[id] ?? 0 })
       setRemoveOpen(true)
       return null
     } else {
@@ -167,7 +168,7 @@ export function AgentsView() {
     return true
   }
   const confirmRemove = () => {
-    const id = removing
+    const id = removing?.id
     setRemoveOpen(false)
     if (!id || !(id in owned)) return
     lastLevel.current[id] = owned[id] ?? 0
@@ -177,7 +178,7 @@ export function AgentsView() {
     const agent = agentsById.get(id)
     if (agent) setAnnouncement(t('notOwnedLive', { name: agentShortName(agent)[locale] }))
   }
-  const removingAgent = removing ? agentsById.get(removing) : undefined
+  const removingAgent = removing ? agentsById.get(removing.id) : undefined
 
   const onMarkAll = () => {
     const ids = markableIds
@@ -429,12 +430,14 @@ export function AgentsView() {
         })}
         description={t('removeBody', {
           name: removingAgent ? agentShortName(removingAgent)[locale] : '',
-          level: removing ? (owned[removing] ?? 0) : 0,
+          level: removing?.level ?? 0,
           synced: enabled && token ? 'yes' : 'no',
         })}
         confirmLabel={t('removeConfirm')}
         cancelLabel={t('removeCancel')}
         onConfirm={confirmRemove}
+        // Back to the Agent's tile, whichever way the dialog was opened.
+        returnFocus={() => (removing ? document.getElementById(`own-${removing.id}`) : null)}
       />
 
       <p role="status" aria-live="polite" className="sr-only">
