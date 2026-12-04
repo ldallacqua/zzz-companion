@@ -41,7 +41,7 @@ export function SiteFooter() {
   return (
     <footer className="mt-24 pb-24 lg:pb-0">
       <Marquee items={['Zenless Zone Zero', 'Companion', 'Fan made']} tone="dark" duration={40} />
-      <div className="max-w-6xl space-y-2 px-4 py-8 text-xs leading-relaxed sm:px-6 mx-auto text-muted">
+      <div className="max-w-6xl space-y-3 px-4 py-8 text-xs leading-relaxed sm:px-6 mx-auto text-muted">
         <p>{t('disclaimer')}</p>
         <p>{t('legal')}</p>
         <p>
