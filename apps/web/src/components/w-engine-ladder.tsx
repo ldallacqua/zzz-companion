@@ -5,16 +5,27 @@ import { motion } from 'motion/react'
 import { useLocale, useTranslations } from 'next-intl'
 import { Check, ChevronDown } from 'lucide-react'
 import { Badge, cn, stampIn } from '@zzz/ui'
-import type { BuildVariant, Locale, WEngine } from '@zzz/core'
+import type { LocalizedText, Locale, Obtain, Standing, WEngine } from '@zzz/core'
 import { wEnginesById } from '@zzz/game'
 import { GameIcon } from './game-icon'
+import { ObtainLine, StandingBadge } from './standing-badge'
 
 /** Rows shown before "Show n more". */
 const VISIBLE = 4
 
+/** A ranked pick. Team pages add a standing, a reason and where to get it. */
+export interface LadderPick {
+  id: string
+  phase: number
+  standing?: Standing
+  /** Why it ranks here for this team; shown instead of the item's summary. */
+  why?: LocalizedText
+  obtain?: readonly Obtain[]
+}
+
 export interface WEngineLadderProps {
   agentId: string
-  variant: Pick<BuildVariant, 'wEngines'>
+  variant: { wEngines: readonly LadderPick[] }
   /** W-Engine ids the player marked as owned. */
   owned: readonly string[]
   /** False until the player's W-Engines load: the toggles wait, so a tap is never lost. */
@@ -58,6 +69,9 @@ export function WEngineLadder({
             engine={row.engine}
             rank={row.rank}
             phase={row.phase}
+            standing={row.standing}
+            why={row.why}
+            obtain={row.obtain}
             owned={owned.includes(row.id)}
             hydrated={hydrated}
             best={best?.id === row.id && best.rank > 1}
@@ -109,6 +123,9 @@ function WEngineRow({
   engine,
   rank,
   phase,
+  standing,
+  why,
+  obtain,
   owned,
   hydrated,
   best,
@@ -119,6 +136,9 @@ function WEngineRow({
   engine: WEngine
   rank: number
   phase: number
+  standing?: Standing
+  why?: LocalizedText
+  obtain?: readonly Obtain[]
   owned: boolean
   hydrated: boolean
   best: boolean
@@ -129,7 +149,9 @@ function WEngineRow({
   const locale = useLocale() as Locale
   const top = rank === 1
   const name = classified ? t('classifiedEngine') : engine.name[locale]
-  const summary = classified ? t('classifiedEngineBody') : engine.summary?.[locale]
+  const summary = classified
+    ? t('classifiedEngineBody')
+    : (why?.[locale] ?? engine.summary?.[locale])
   // Only the reader's own taps stamp the check, never the first paint.
   const [stamp, setStamp] = useState(false)
 
@@ -163,6 +185,7 @@ function WEngineRow({
         />
         <div className="min-w-0 flex-1">
           <div className="gap-1.5 flex flex-wrap items-center">
+            {standing && <StandingBadge standing={standing} />}
             {!classified && <RankBadge rank={engine.rank} />}
             {!classified && engine.signature === agentId && (
               <Badge variant="outline" className="px-1.5 text-[0.62rem]">
@@ -196,6 +219,7 @@ function WEngineRow({
               {summary}
             </p>
           )}
+          {!classified && obtain && <ObtainLine obtain={obtain} className="mt-1.5" />}
         </div>
         {!classified && (
           <button

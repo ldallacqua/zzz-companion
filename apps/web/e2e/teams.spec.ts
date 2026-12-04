@@ -1,0 +1,172 @@
+import { expect, test, type Page } from '@playwright/test'
+import AxeBuilder from '@axe-core/playwright'
+import { agents, teamGuides } from '@zzz/game'
+import { seedProgress } from './helpers'
+
+/** A guest roster on this device, as My Agents would have saved it. */
+async function seedRoster(page: Page, owned: Record<string, number>) {
+  await page.addInitScript((o) => {
+    if (localStorage.getItem('zzz-roster') === null) {
+      const state = { owned: o, owner: null, dirty: false, revealed: [], nudgeDismissed: true }
+      localStorage.setItem('zzz-roster', JSON.stringify({ state, version: 1 }))
+    }
+  }, owned)
+}
+
+/** Opens the page and waits for the roster to hydrate (nothing is aria-busy any more). */
+async function open(page: Page, path: string) {
+  await page.goto(path)
+  await expect(page.locator('[aria-busy]')).toHaveCount(0)
+}
+
+async function expectNoSeriousA11yIssues(page: Page) {
+  const results = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa']).analyze()
+  const serious = results.violations.filter((v) => ['serious', 'critical'].includes(v.impact ?? ''))
+  expect(serious).toEqual([])
+}
+
+const overflow = (page: Page) =>
+  page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)
+
+const SECTIONS = {
+  en: [
+    'The team',
+    'Team order',
+    'Rotation',
+    'W-Engines',
+    'Drive Discs',
+    'Skill priority',
+    'How to improve',
+    'Do the sites agree?',
+    'Sources',
+  ],
+  'pt-BR': [
+    'A equipe',
+    'Ordem da equipe',
+    'Rotação',
+    'Motores-W',
+    'Discos',
+    'Prioridade de habilidades',
+    'Como melhorar',
+    'Os sites concordam?',
+    'Fontes',
+  ],
+}
+
+test.describe('Teams', () => {
+  test.beforeEach(async ({ page }) => {
+    await seedProgress(page, null)
+  })
+
+  test('the index shows every guide, with a nudge to mark Agents', async ({ page }) => {
+    await open(page, '/en/teams/')
+    await expect(page.getByRole('heading', { level: 1, name: 'Teams' })).toBeVisible()
+    await expect(page.getByTestId('teams-hint')).toBeVisible()
+    await expect(page.getByTestId('teams-ready')).toHaveCount(0)
+    for (const g of teamGuides)
+      await expect(page.getByTestId(`team-card-${g.anchor}-${g.lineups[0]!.id}`)).toBeVisible()
+  })
+
+  test('with a roster, what the reader can field comes first', async ({ page }) => {
+    await seedRoster(page, { jane: 0, anby: 0, nicole: 1 })
+    await open(page, '/en/teams/')
+    await expect(page.getByTestId('teams-hint')).toHaveCount(0)
+    const card = page.getByTestId('teams-ready').getByTestId('team-card-jane-free')
+    await expect(card).toContainText('Ready')
+    await card.click()
+    await expect(page).toHaveURL(/\/en\/teams\/jane\/#free$/)
+    await expect(page.getByRole('radio', { name: 'With Anby and Nicole (free)' })).toBeChecked()
+  })
+
+  for (const locale of ['en', 'pt-BR'] as const) {
+    test(`a team page has all nine sections (${locale})`, async ({ page }) => {
+      await open(page, `/${locale}/teams/sunbringer/`)
+      for (const name of SECTIONS[locale])
+        await expect(page.getByRole('heading', { level: 2, name, exact: true })).toBeAttached()
+    })
+  }
+
+  test('“Your best” is the best lineup the reader can field; switching keeps a link', async ({
+    page,
+  }) => {
+    await seedRoster(page, { robin: 0, sunbringer: 0, nicole: 6 })
+    await open(page, '/en/teams/sunbringer/')
+    await expect(page.getByTestId('answer-best')).toContainText('With a Stun Agent')
+    await expect(page.getByTestId('answer-yours')).toContainText('With Nicole')
+    await page.getByRole('radio', { name: 'With Nicole' }).click()
+    await expect(page).toHaveURL(/#nicole$/)
+    await expect(page.getByTestId('slot-nicole')).toContainText('M6')
+    await page.reload()
+    await expect(page.getByRole('radio', { name: 'With Nicole' })).toBeChecked()
+  })
+
+  test('the section index scrolls without losing the lineup', async ({ page }) => {
+    await open(page, '/en/teams/jane/#seth')
+    await page
+      .getByRole('navigation', { name: 'Sections' })
+      .getByRole('link', { name: 'Sources' })
+      .click()
+    await expect(page.getByRole('heading', { level: 2, name: 'Sources' })).toBeInViewport()
+    await expect(page).toHaveURL(/#seth$/)
+  })
+
+  test('Builds and Teams share a tab, with a switch between them', async ({ page }) => {
+    await open(page, '/en/builds/')
+    const hub = page.getByRole('navigation', { name: 'Builds and teams' })
+    await expect(hub.getByRole('link', { name: 'Builds' })).toHaveAttribute('aria-current', 'page')
+    await hub.getByRole('link', { name: 'Teams' }).click()
+    await expect(page).toHaveURL(/\/en\/teams\/$/)
+    await expect(
+      page
+        .getByRole('navigation', { name: 'Builds and teams' })
+        .getByRole('link', { name: 'Teams' }),
+    ).toHaveAttribute('aria-current', 'page')
+  })
+
+  test('a build page lists the teams the Agent plays in', async ({ page }) => {
+    await open(page, '/en/builds/robin/')
+    const panel = page.getByTestId('best-teams')
+    await expect(panel.getByTestId('team-card-sunbringer-stun')).toBeVisible()
+    await panel.getByTestId('team-card-sunbringer-stun').click()
+    await expect(page).toHaveURL(/\/en\/teams\/sunbringer\/$/)
+
+    await open(page, '/en/builds/billy/')
+    await expect(page.getByTestId('best-teams')).toContainText('No team guide for Billy yet.')
+  })
+
+  test('no spoiler Agent is in the HTML of the team pages', async ({ request }) => {
+    const spoilers = agents.filter((a) => a.spoiler)
+    const needles = spoilers.flatMap((a) => [a.name.en, a.icon.split('/revision')[0]!])
+    for (const locale of ['en', 'pt-BR']) {
+      for (const path of ['teams/', ...teamGuides.map((g) => `teams/${g.anchor}/`)]) {
+        const html = await (await request.get(`/${locale}/${path}`)).text()
+        expect(
+          needles.filter((n) => html.includes(n)),
+          `${locale}/${path}`,
+        ).toEqual([])
+      }
+    }
+  })
+
+  test('fits a 360px screen in pt-BR, with no axe violations', async ({ page }, testInfo) => {
+    test.skip(testInfo.project.name !== 'mobile', 'one phone viewport is enough')
+    await page.setViewportSize({ width: 360, height: 780 })
+    await seedRoster(page, { jane: 1, seth: 0 })
+    for (const path of ['/pt-BR/teams/', '/pt-BR/teams/jane/', '/pt-BR/teams/sunbringer/#nicole']) {
+      await open(page, path)
+      await page.waitForLoadState('networkidle')
+      expect(await overflow(page), path).toBeLessThanOrEqual(0)
+      await expectNoSeriousA11yIssues(page)
+    }
+  })
+
+  test('has no horizontal overflow and no axe violations', async ({ page }) => {
+    await seedRoster(page, { robin: 0, sunbringer: 2 })
+    for (const path of ['/en/teams/', '/en/teams/sunbringer/']) {
+      await open(page, path)
+      await page.waitForLoadState('networkidle')
+      expect(await overflow(page), path).toBeLessThanOrEqual(0)
+      await expectNoSeriousA11yIssues(page)
+    }
+  })
+})

@@ -31,8 +31,15 @@ const NAV = [
   { href: '/builds', key: 'builds', icon: Swords, mobile: true },
 ] as const
 
+/** Pages that live under another tab: Teams shares the Builds tab (the Builds · Teams hub). */
+const SECTION_OF: Record<string, string> = { '/teams': '/builds' }
+
 function isActive(pathname: string, href: string) {
-  return href === '/' ? pathname === '/' : pathname.startsWith(href)
+  if (href === '/') return pathname === '/'
+  return (
+    pathname.startsWith(href) ||
+    Object.entries(SECTION_OF).some(([page, tab]) => tab === href && pathname.startsWith(page))
+  )
 }
 
 /** `page` on the page itself; `true` on its section when a sub-page (a character file) is open. */

@@ -1,0 +1,81 @@
+import type { Meta, StoryObj } from '@storybook/nextjs-vite'
+import { expect, waitFor } from 'storybook/test'
+import { TeamView } from './team-view'
+
+const meta = {
+  title: 'Screens/Team',
+  component: TeamView,
+  tags: ['autodocs'],
+  parameters: { nextjs: { navigation: { pathname: '/en/teams/sunbringer' } } },
+  decorators: [
+    (Story) => (
+      <main className="max-w-6xl mx-auto">
+        <Story />
+      </main>
+    ),
+  ],
+  args: { anchorId: 'sunbringer' },
+} satisfies Meta<typeof TeamView>
+
+export default meta
+type Story = StoryObj<typeof meta>
+
+const SECTIONS = [
+  'The team',
+  'Team order',
+  'Rotation',
+  'W-Engines',
+  'Drive Discs',
+  'Skill priority',
+  'How to improve',
+  'Do the sites agree?',
+  'Sources',
+]
+
+/** No roster: the best lineup first, a nudge to mark Agents, and all nine sections. */
+export const Guest: Story = {
+  play: async ({ canvas }) => {
+    await expect(canvas.getByRole('heading', { level: 1, name: 'Sunbringer' })).toBeVisible()
+    await expect(canvas.getByTestId('answer-best')).toHaveTextContent('With a Stun Agent')
+    await expect(canvas.getByTestId('answer-hint')).toBeVisible()
+    for (const name of SECTIONS)
+      await expect(canvas.getByRole('heading', { level: 2, name })).toBeInTheDocument()
+    await expect(canvas.getByTestId('order-edges')).toHaveTextContent(
+      'Robin → Sunbringer: Quick Assist',
+    )
+  },
+}
+
+/** The reader can field the Nicole lineup but not the best one: "Your best" says so. */
+export const YourBest: Story = {
+  parameters: { roster: { owned: { robin: 0, sunbringer: 0, nicole: 6 } } },
+  play: async ({ canvas, userEvent }) => {
+    await expect(canvas.getByTestId('answer-yours')).toHaveTextContent('With Nicole')
+    await expect(canvas.getByTestId('answer-yours')).toHaveTextContent('You own everyone')
+    await userEvent.click(canvas.getByRole('button', { name: 'With Nicole' }))
+    await waitFor(() => expect(window.location.hash).toBe('#nicole'))
+    await expect(canvas.getByTestId('slot-nicole')).toHaveTextContent('M6')
+  },
+}
+
+/** Nothing fieldable yet: the nearest lineup and who it still needs. */
+export const NoneReady: Story = {
+  parameters: { roster: { owned: { sunbringer: 0 } } },
+  play: async ({ canvas }) => {
+    await expect(canvas.getByTestId('answer-yours')).toHaveTextContent('can’t field any')
+  },
+}
+
+/** Switching lineups changes the whole page and the URL hash (a shareable link). */
+export const SwitchLineup: Story = {
+  args: { anchorId: 'jane' },
+  parameters: { nextjs: { navigation: { pathname: '/en/teams/jane' } } },
+  play: async ({ canvas, userEvent }) => {
+    await userEvent.click(canvas.getByRole('radio', { name: 'With Seth and Yuzuha' }))
+    await waitFor(() => expect(window.location.hash).toBe('#seth'))
+    await expect(canvas.getByTestId('slot-seth')).toBeVisible()
+    await expect(canvas.getByTestId('order-edges')).toHaveTextContent('Seth → Jane: Held Basic')
+    await userEvent.click(canvas.getByRole('radio', { name: 'With Velina and Remielle' }))
+    await waitFor(() => expect(window.location.hash).toBe(''))
+  },
+}

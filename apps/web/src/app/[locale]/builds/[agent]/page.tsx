@@ -44,9 +44,10 @@ export default async function Page({ params }: PageProps<'/[locale]/builds/[agen
   const { locale, agent } = await params
   setRequestLocale(locale as Locale)
   // Only the id crosses to the client component (a spoiler Agent's name must not be serialised).
-  const { builds } = await getMessages()
+  // `teams` for the "Best teams" panel.
+  const { builds, teams } = await getMessages()
   return (
-    <RouteMessages messages={{ builds }}>
+    <RouteMessages messages={{ builds, teams }}>
       <BuildView agentId={agent} />
     </RouteMessages>
   )
