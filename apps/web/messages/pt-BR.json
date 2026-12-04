@@ -165,6 +165,7 @@
     "legal": "© All rights reserved by HoYoverse. Outras propriedades e quaisquer direitos sobre elas (incluindo propriedade intelectual) que não derivam de Zenless Zone Zero pertencem aos seus respectivos donos.",
     "sources": "Recaps e dados do jogo pesquisados na Zenless Zone Zero Wiki (CC BY-SA).",
     "guides": "Builds e times são escolhas nossas, a partir de guias da comunidade:",
+    "newTab": "abre em uma nova aba",
     "repo": "Código aberto"
   },
   "notFound": {
@@ -429,7 +430,7 @@
     "notOwned": "Não tenho",
     "playing": "Você jogaria com {name}",
     "bangboo": "Bangboo",
-    "bangbooLede": "Em ordem para esta formação, com o bônus ativo ou não e onde conseguir cada um.",
+    "bangbooLede": "Em ordem para esta formação: se o bônus de cada um ativa e onde conseguir.",
     "bonusOn": "Bônus ativo",
     "bonusOff": "Bônus inativo",
     "whyNot": "Por que não…",

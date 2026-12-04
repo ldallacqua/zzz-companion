@@ -17,9 +17,9 @@ const jane = {
   sources: ['prydwen-jane'],
 }
 const janeFirst = t('Jane starts on the field.', 'A Jane começa em campo.')
-const game8Order = t(
-  'This is the order Game8 shows the team in; swap the other two if your rotation flows better.',
-  'É a ordem em que o Game8 mostra a equipe; troque as outras duas se a rotação fluir melhor.',
+const suggestedOrder = t(
+  'A suggested order; swap the other two if your rotation flows better.',
+  'Uma ordem sugerida; troque as outras duas se a rotação fluir melhor.',
 )
 const magnetiboo = {
   id: 'magnetiboo',
@@ -80,7 +80,7 @@ export const janeTeams: TeamGuideInput = {
         },
       ],
       order: {
-        notes: [janeFirst, game8Order],
+        notes: [janeFirst, suggestedOrder],
         inferred: true,
         sources: ['game8-jane'],
       },
@@ -89,8 +89,8 @@ export const janeTeams: TeamGuideInput = {
           id: 'ariel',
           standing: 'best',
           why: t(
-            'Remielle’s own Bangboo, in Game8’s team.',
-            'O Bangboo da Remielle, na equipe do Game8.',
+            'Remielle’s own Bangboo: with her here, its buffs always land.',
+            'O Bangboo da Remielle: com ela aqui, os buffs sempre funcionam.',
           ),
           sources: ['game8-jane'],
         },
@@ -127,8 +127,8 @@ export const janeTeams: TeamGuideInput = {
               agent: 'remielle',
               standing: 'alternative',
               why: t(
-                'Strong buffs, but Prydwen says she pairs well with Jane from M2.',
-                'Buffs fortes, mas o Prydwen diz que ela combina com a Jane a partir do M2.',
+                'Strong buffs, but she pairs best with Jane from M2.',
+                'Buffs fortes, mas ela combina melhor com a Jane a partir do M2.',
               ),
               sources: ['prydwen-remielle'],
             },
@@ -138,8 +138,8 @@ export const janeTeams: TeamGuideInput = {
           agent: 'yuzuha',
           role: 'support',
           why: t(
-            'Jane’s best Support on Prydwen; she only comes in every 40 s.',
-            'A melhor Suporte da Jane no Prydwen; só precisa entrar a cada 40 s.',
+            'Jane’s best Support; she only needs to come in every 40 s.',
+            'A melhor Suporte da Jane; só precisa entrar a cada 40 s.',
           ),
           sources: ['prydwen-jane', 'prydwen-yuzuha'],
           alternatives: [
@@ -147,8 +147,8 @@ export const janeTeams: TeamGuideInput = {
               agent: 'lucy',
               standing: 'alternative',
               why: t(
-                'Gives ATK, but Prydwen considers her weak for Jane.',
-                'Dá ATQ, mas o Prydwen a considera fraca para a Jane.',
+                'Gives ATK, but other Supports do much more for Jane.',
+                'Dá ATQ, mas outros Suportes fazem bem mais pela Jane.',
               ),
               sources: ['prydwen-jane', 'mobalytics-jane'],
             },
@@ -183,8 +183,8 @@ export const janeTeams: TeamGuideInput = {
           id: 'bangvolver',
           standing: 'best',
           why: t(
-            'Game8’s pick: Jane and Yuzuha are both Physical.',
-            'A escolha do Game8: Jane e Yuzuha são Físicas.',
+            'Jane and Yuzuha are both Physical, so its bonus turns on.',
+            'Jane e Yuzuha são Físicas, então o bônus ativa.',
           ),
           sources: ['game8-jane', 'game8-bangvolver'],
         },
@@ -230,7 +230,7 @@ export const janeTeams: TeamGuideInput = {
         },
       ],
       order: {
-        notes: [janeFirst, game8Order],
+        notes: [janeFirst, suggestedOrder],
         inferred: true,
         sources: ['game8-jane'],
       },
@@ -238,7 +238,10 @@ export const janeTeams: TeamGuideInput = {
         {
           id: 'magnetiboo',
           standing: 'best',
-          why: t('Game8’s pick for this team.', 'A escolha do Game8 para esta equipe.'),
+          why: t(
+            'Jane is an Anomaly Agent, so its skill covers more and hits harder.',
+            'A Jane é Anômala, então a habilidade cobre mais e bate mais forte.',
+          ),
           sources: ['game8-jane'],
         },
         {

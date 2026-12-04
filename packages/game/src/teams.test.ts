@@ -8,6 +8,7 @@ import {
   buildsByAgent,
   GAME_VERSION,
   gameFactionsById,
+  GUIDE_SITES,
   roles,
   rolesById,
   specialtiesById,
@@ -49,6 +50,22 @@ const texts = (value: unknown, key = ''): string[] => {
     if (LOCALES.every((l) => typeof (value as Record<string, unknown>)[l] === 'string'))
       return LOCALES.map((l) => (value as Record<string, string>)[l]!)
     return entries.flatMap(([k, v]) => texts(v, k))
+  }
+  return []
+}
+
+/**
+ * The localized text a team page can show: everything but the maintainers' notes on sources and
+ * where the guides disagree, which never render (ADR 0017).
+ */
+const shownTexts = (value: unknown, key = ''): string[] => {
+  if (key === 'sources' || key === 'disagreement') return []
+  if (typeof value === 'string') return []
+  if (Array.isArray(value)) return value.flatMap((v) => shownTexts(v))
+  if (value && typeof value === 'object') {
+    if (LOCALES.every((l) => typeof (value as Record<string, unknown>)[l] === 'string'))
+      return LOCALES.map((l) => (value as Record<string, string>)[l]!)
+    return Object.entries(value).flatMap(([k, v]) => shownTexts(v, k))
   }
   return []
 }
@@ -214,6 +231,12 @@ describe('team guides', () => {
   it('ranks, never quantifies: no "%" outside suggested targets (ADR 0016)', () => {
     for (const g of teamGuides)
       for (const text of texts(g)) expect(text, g.anchor).not.toContain('%')
+  })
+
+  it('gives our own reasons: no guide site is named in what the page shows (ADR 0017)', () => {
+    for (const g of teamGuides)
+      for (const text of shownTexts(g))
+        for (const site of GUIDE_SITES) expect(text, g.anchor).not.toContain(site.name)
   })
 
   it('banner deadlines are on or after the day the guide was checked', () => {

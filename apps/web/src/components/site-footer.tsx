@@ -1,6 +1,8 @@
 'use client'
 
+import type { ReactNode } from 'react'
 import { useLocale, useTranslations } from 'next-intl'
+import { ArrowUpRight } from 'lucide-react'
 import { GUIDE_SITES } from '@zzz/game'
 import { Marquee } from '@zzz/ui'
 
@@ -8,8 +10,22 @@ const siteByName = new Map<string, (typeof GUIDE_SITES)[number]>(
   GUIDE_SITES.map((s) => [s.name, s]),
 )
 
-const linkClass =
-  'text-foreground underline decoration-primary underline-offset-4 hover:text-primary'
+/** An outside link that says it opens a new tab. The padding makes it a 40px tap target in the line. */
+function ExternalLink({ href, children }: { href: string; children: ReactNode }) {
+  const t = useTranslations('footer')
+  return (
+    <a
+      className="py-3 text-foreground underline decoration-primary underline-offset-4 hover:text-primary"
+      href={href}
+      target="_blank"
+      rel="noreferrer"
+    >
+      {children}
+      <ArrowUpRight className="ml-0.5 size-3 inline align-[-0.1em]" aria-hidden />
+      <span className="sr-only">{` (${t('newTab')})`}</span>
+    </a>
+  )
+}
 
 /**
  * Every page's footer. It is also where the community guides behind builds and teams are
@@ -30,14 +46,9 @@ export function SiteFooter() {
         <p>{t('legal')}</p>
         <p>
           {t('sources')}{' '}
-          <a
-            className={linkClass}
-            href="https://zenless-zone-zero.fandom.com/wiki/Phaethon%27s_Story"
-            target="_blank"
-            rel="noreferrer"
-          >
+          <ExternalLink href="https://zenless-zone-zero.fandom.com/wiki/Phaethon%27s_Story">
             zenless-zone-zero.fandom.com
-          </a>
+          </ExternalLink>
         </p>
         <p data-testid="guide-credits">
           {t('guides')}{' '}
@@ -46,9 +57,9 @@ export function SiteFooter() {
             const s = siteByName.get(part.value)
             if (!s) return <span key={i}>{part.value}</span>
             return (
-              <a key={s.host} className={linkClass} href={s.url} target="_blank" rel="noreferrer">
+              <ExternalLink key={s.host} href={s.url}>
                 {s.name}
-              </a>
+              </ExternalLink>
             )
           })}
           .

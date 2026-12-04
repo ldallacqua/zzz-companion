@@ -165,6 +165,7 @@
     "legal": "© All rights reserved by HoYoverse. Other properties and any right, title and interest thereof (intellectual property rights included) not derived from Zenless Zone Zero belong to their respective owners.",
     "sources": "Recaps and game data researched from the Zenless Zone Zero Wiki (CC BY-SA).",
     "guides": "Builds and teams are our own picks, drawn from community guides:",
+    "newTab": "opens in a new tab",
     "repo": "Open source"
   },
   "notFound": {
@@ -429,7 +430,7 @@
     "notOwned": "Not owned",
     "playing": "You’d play {name}",
     "bangboo": "Bangboo",
-    "bangbooLede": "Ranked for this lineup, with whether its bonus turns on and where to get it.",
+    "bangbooLede": "Ranked for this lineup: whether each one’s bonus turns on, and where to get it.",
     "bonusOn": "Bonus on",
     "bonusOff": "Bonus off",
     "whyNot": "Why not…",
