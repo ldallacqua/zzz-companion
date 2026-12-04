@@ -45,6 +45,35 @@ export const MarkAWEngine: Story = {
   },
 }
 
+/**
+ * The build owns the gear (ADR 0018): each W-Engine's standing, where to get it, the free pick,
+ * suggested targets and the Core Skill first.
+ */
+export const Researched: Story = {
+  args: { agentId: 'sunbringer' },
+  parameters: { roster: { owned: { sunbringer: 0 } } },
+  play: async ({ canvas }) => {
+    const engines = canvas.getByTestId('w-engines')
+    await expect(engines.querySelector('[data-standing="best"]')).not.toBeNull()
+    await expect(engines.querySelector('[data-standing="free"]')).not.toBeNull()
+    await expect(engines).toHaveTextContent('Paid battle pass')
+    await expect(canvas.getByTestId('targets')).toHaveTextContent('CRIT Rate')
+    await expect(canvas.getByRole('list', { name: 'Skill priority' })).toHaveTextContent(
+      /^Core Skill/,
+    )
+  },
+}
+
+/** Free comes from the W-Engine, not the build: Steam Oven is Free on Koleda's page too. */
+export const FreeFromTheItem: Story = {
+  args: { agentId: 'koleda' },
+  play: async ({ canvas }) => {
+    const row = canvas.getByTestId('w-engine-steam-oven')
+    await expect(row.querySelector('[data-standing="free"]')).not.toBeNull()
+    await expect(row).toHaveTextContent('Box Galaxy shop')
+  },
+}
+
 /** Two variants: switching changes only the slots that differ, and the URL hash. */
 export const Variants: Story = {
   args: { agentId: 'caesar' },

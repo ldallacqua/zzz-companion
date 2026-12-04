@@ -1,6 +1,6 @@
 import { z } from 'zod'
 import type { Agent, Attribute } from './game'
-import { SkillKindSchema } from './game'
+import { ObtainSchema } from './game'
 import type { RosterMap } from './roster'
 import { IdSchema, LocalizedTextSchema, sameOrLocalized, SourceSchema } from './schema'
 
@@ -39,26 +39,6 @@ const backed = {
   /** What to look for in the game to confirm an inference. */
   confirmInGame: LocalizedTextSchema.optional(),
 }
-
-/** How to get an Agent, W-Engine or Bangboo. Deadlines are dates (YYYY-MM-DD). */
-export const ObtainSchema = z.discriminatedUnion('kind', [
-  /** A limited banner running now, with its last day. */
-  z.object({ kind: z.literal('limited-banner'), until: z.iso.date() }),
-  /** Its limited banner isn't running: wait for a rerun. */
-  z.object({ kind: z.literal('limited-rerun') }),
-  z.object({ kind: z.literal('standard-banner') }),
-  /** A regular A-Rank: drops on any banner. */
-  z.object({ kind: z.literal('any-banner') }),
-  z.object({ kind: z.literal('bangboo-banner') }),
-  z.object({
-    kind: z.literal('shop'),
-    shop: z.enum(['box-galaxy', 'residual-signal', 'logistics-shop']),
-  }),
-  z.object({ kind: z.literal('collectible-exchange') }),
-  z.object({ kind: z.literal('battle-pass'), tier: z.enum(['free', 'paid']) }),
-  z.object({ kind: z.literal('free'), how: LocalizedTextSchema }),
-])
-export type Obtain = z.infer<typeof ObtainSchema>
 
 /** A Bangboo's bonus condition, structured so a lineup can be checked against it. */
 export const BangbooConditionSchema = z.object({
@@ -148,8 +128,9 @@ export const TeamGuideSchema = z.object({
   /** Ranked: the first `best` lineup is "best overall". */
   lineups: z.array(LineupSchema).min(1),
   /**
-   * Team-specific W-Engine rankings. An Agent without one shows their build's list (the first
-   * pick as best).
+   * Only what this team changes in an Agent's build (ADR 0018): W-Engines that rank differently
+   * here, each with why. Everything else (the ranking, where to get each, the free pick) is the
+   * build's.
    */
   wEngines: z
     .array(
@@ -159,10 +140,8 @@ export const TeamGuideSchema = z.object({
           .array(
             z.object({
               id: IdSchema,
-              phase: z.number().int().min(1).max(5).default(1),
               standing: StandingSchema,
-              why: LocalizedTextSchema.optional(),
-              obtain: z.array(ObtainSchema).default([]),
+              why: LocalizedTextSchema,
               ...backed,
             }),
           )
@@ -170,25 +149,15 @@ export const TeamGuideSchema = z.object({
       }),
     )
     .default([]),
-  /** Drive Discs come from each Agent's build; this adds kit facts and suggested targets. */
+  /** Drive Discs and stat targets are the build's; this adds what changes in this team. */
   discs: z
     .array(
       z.object({
         agent: IdSchema,
-        /** Suggested stat targets (game values or the guides' targets, labelled as suggestions). */
+        /** What to build differently here (labelled as suggestions; may contain "%"). */
         targets: z.array(LocalizedTextSchema).default([]),
-        /** When the sources disagree, in one line. */
+        /** Maintainers' note when the sources disagree; never shown (ADR 0017). */
         disagreement: LocalizedTextSchema.optional(),
-      }),
-    )
-    .default([]),
-  /** Skill order comes from each Agent's build; `coreFirst` puts the Core Skill ahead of it. */
-  skills: z
-    .array(
-      z.object({
-        agent: IdSchema,
-        coreFirst: z.boolean().default(false),
-        order: z.array(SkillKindSchema).length(5).optional(),
       }),
     )
     .default([]),

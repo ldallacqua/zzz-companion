@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { compareVersions, LOCALES, MAIN_STAT_SLOTS } from '@zzz/core'
+import { canGetWithoutPulls, compareVersions, LOCALES, MAIN_STAT_SLOTS, WHY_MAX } from '@zzz/core'
 import {
   agents,
   agentsById,
@@ -122,5 +122,37 @@ describe('builds', () => {
           }
         }
       }
+  })
+
+  it('reasons stay one line, without numbers from the guides (ADR 0016)', () => {
+    for (const b of builds)
+      for (const v of b.variants)
+        for (const w of v.wEngines)
+          if (w.why)
+            for (const locale of LOCALES) {
+              expect(w.why[locale].length, `${b.agent}: ${w.id}`).toBeLessThanOrEqual(WHY_MAX)
+              expect(w.why[locale], `${b.agent}: ${w.id}`).not.toContain('%')
+            }
+  })
+
+  it('the researched free W-Engines say where to get them without pulls (ADR 0018)', () => {
+    // Free is worked out from `obtain`, so it reads the same on every build that ranks them.
+    for (const id of [
+      'catty-luck',
+      'original-transmorpher',
+      'precious-fossilized-core',
+      'slice-of-time',
+      'steam-oven',
+      'weeping-gemini',
+    ])
+      expect(canGetWithoutPulls(wEnginesById.get(id)?.obtain ?? []), id).toBe(true)
+  })
+})
+
+describe('where to get W-Engines', () => {
+  it('a limited banner ends after the W-Engine came out', () => {
+    for (const w of wEngines)
+      for (const o of w.obtain)
+        if (o.kind === 'limited-banner') expect(o.until > w.released, w.id).toBe(true)
   })
 })

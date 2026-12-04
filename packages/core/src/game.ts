@@ -71,6 +71,38 @@ export const agentShortName = (agent: Agent) => agent.short ?? agent.name
 
 // --- Gear and builds (ADR 0015) -------------------------------------------------------------
 
+/** How to get an Agent, W-Engine or Bangboo. Deadlines are dates (YYYY-MM-DD). */
+export const ObtainSchema = z.discriminatedUnion('kind', [
+  /** A limited banner running now, with its last day. */
+  z.object({ kind: z.literal('limited-banner'), until: z.iso.date() }),
+  /** Its limited banner isn't running: wait for a rerun. */
+  z.object({ kind: z.literal('limited-rerun') }),
+  z.object({ kind: z.literal('standard-banner') }),
+  /** A regular A-Rank: drops on any banner. */
+  z.object({ kind: z.literal('any-banner') }),
+  z.object({ kind: z.literal('bangboo-banner') }),
+  z.object({
+    kind: z.literal('shop'),
+    shop: z.enum(['box-galaxy', 'residual-signal', 'logistics-shop']),
+  }),
+  z.object({ kind: z.literal('collectible-exchange') }),
+  z.object({ kind: z.literal('battle-pass'), tier: z.enum(['free', 'paid']) }),
+  z.object({ kind: z.literal('free'), how: LocalizedTextSchema }),
+])
+export type Obtain = z.infer<typeof ObtainSchema>
+
+/**
+ * Can be had without pulls: a free reward, the Box Galaxy shop or the free battle pass. A W-Engine
+ * that can is "Free" on every build that ranks it below the top (ADR 0018).
+ */
+export const canGetWithoutPulls = (obtain: readonly Obtain[]) =>
+  obtain.some(
+    (o) =>
+      o.kind === 'free' ||
+      (o.kind === 'shop' && o.shop === 'box-galaxy') ||
+      (o.kind === 'battle-pass' && o.tier === 'free'),
+  )
+
 export const WEngineRankSchema = z.enum(['S', 'A', 'B'])
 export type WEngineRank = z.infer<typeof WEngineRankSchema>
 
@@ -86,6 +118,8 @@ export const WEngineSchema = z.object({
   icon: z.url(),
   /** What it does, in a few words (our wording of the game's effect text). */
   summary: LocalizedTextSchema.optional(),
+  /** Where to get it, when researched (the build page shows it under the W-Engine). */
+  obtain: z.array(ObtainSchema).default([]),
 })
 export type WEngine = z.infer<typeof WEngineSchema>
 export type WEngineInput = z.input<typeof WEngineSchema>
@@ -128,9 +162,19 @@ export const BuildVariantSchema = z.object({
   id: IdSchema,
   /** Required when the Agent has several variants (the tab labels). */
   name: LocalizedTextSchema.optional(),
-  /** Best first. `phase` = the W-Engine's Overclock phase the ranking assumes (1–5). */
+  /**
+   * Best first. `phase` = the W-Engine's Overclock phase the ranking assumes (1–5); `why` is a
+   * one-line reason for this Agent, shown under the W-Engine's summary. Whether a pick is Free
+   * comes from the W-Engine's `obtain` (`canGetWithoutPulls`), the same on every build.
+   */
   wEngines: z
-    .array(z.object({ id: IdSchema, phase: z.number().int().min(1).max(5).default(1) }))
+    .array(
+      z.object({
+        id: IdSchema,
+        phase: z.number().int().min(1).max(5).default(1),
+        why: LocalizedTextSchema.optional(),
+      }),
+    )
     .min(1),
   /** 4-piece sets, best first, each with its 2-piece options (best first; inner = interchangeable). */
   discs: z
@@ -143,6 +187,13 @@ export const BuildVariantSchema = z.object({
     .array(SkillKindSchema)
     .length(SKILL_KINDS.length)
     .refine((s) => new Set(s).size === s.length, 'each skill kind once'),
+  /** Level the Core Skill before the rest (the Agent's kit depends on it). */
+  coreFirst: z.boolean().default(false),
+  /**
+   * Suggested stat targets for this Agent, game values the page labels as suggestions ("CRIT
+   * Rate near 200% with team buffs"). The only build text that may contain "%".
+   */
+  targets: z.array(LocalizedTextSchema).default([]),
 })
 export type BuildVariant = z.infer<typeof BuildVariantSchema>
 

@@ -253,128 +253,15 @@ export const janeTeams: TeamGuideInput = {
       ],
     },
   ],
-  wEngines: [
-    {
-      agent: 'jane',
-      picks: [
-        {
-          id: 'sharpened-stinger',
-          standing: 'best',
-          obtain: [{ kind: 'limited-rerun' }, { kind: 'collectible-exchange' }],
-          sources: ['prydwen-jane', 'fandom'],
-        },
-        {
-          id: 'practiced-perfection',
-          standing: 'alternative',
-          why: t(
-            'About as good as her own; not worth buying if you have hers. On Alice’s banner from Jan 1, 2027.',
-            'Quase igual ao dela; não vale comprar se já tem o dela. No banner da Alice a partir de 1/1/2027.',
-          ),
-          obtain: [{ kind: 'limited-rerun' }],
-          sources: ['prydwen-jane'],
-        },
-        {
-          id: 'fusion-compiler',
-          standing: 'alternative',
-          obtain: [{ kind: 'standard-banner' }, { kind: 'shop', shop: 'residual-signal' }],
-          sources: ['prydwen-jane'],
-        },
-        {
-          id: 'weeping-gemini',
-          phase: 5,
-          standing: 'free',
-          obtain: [{ kind: 'shop', shop: 'box-galaxy' }, { kind: 'any-banner' }],
-          sources: ['prydwen-jane', 'fandom'],
-        },
-      ],
-    },
-    {
-      agent: 'yuzuha',
-      picks: [
-        {
-          id: 'metanukimorphosis',
-          standing: 'best',
-          obtain: [{ kind: 'limited-rerun' }],
-          sources: ['prydwen-yuzuha'],
-        },
-        {
-          id: 'thoughtbop',
-          standing: 'alternative',
-          obtain: [{ kind: 'limited-rerun' }],
-          sources: ['prydwen-yuzuha'],
-        },
-        {
-          id: 'weeping-cradle',
-          standing: 'alternative',
-          obtain: [{ kind: 'standard-banner' }, { kind: 'shop', shop: 'residual-signal' }],
-          sources: ['prydwen-yuzuha'],
-        },
-        {
-          id: 'kaboom-the-cannon',
-          phase: 5,
-          standing: 'alternative',
-          obtain: [{ kind: 'any-banner' }],
-          sources: ['prydwen-yuzuha'],
-        },
-      ],
-    },
-    {
-      agent: 'seth',
-      picks: [
-        {
-          id: 'peacekeeper-specialized',
-          standing: 'best',
-          obtain: [{ kind: 'any-banner' }],
-          sources: ['prydwen-seth'],
-        },
-        {
-          id: 'spring-embrace',
-          standing: 'alternative',
-          obtain: [{ kind: 'battle-pass', tier: 'paid' }],
-          sources: ['prydwen-seth'],
-        },
-        {
-          id: 'original-transmorpher',
-          standing: 'free',
-          obtain: [{ kind: 'shop', shop: 'box-galaxy' }, { kind: 'any-banner' }],
-          sources: ['prydwen-seth', 'fandom'],
-        },
-      ],
-    },
-  ],
+  // Nothing in Jane's teams changes a build (ADR 0018): each Agent's build page has their gear.
   discs: [
     {
       agent: 'jane',
-      targets: [
-        t(
-          '375–420+ Anomaly Proficiency in combat (Seth’s shield bonus counts), 2,300–2,800+ ATK',
-          '375–420+ de Proficiência de Anomalia em combate (o bônus do escudo do Seth conta), 2.300–2.800+ de ATQ',
-        ),
-      ],
       disagreement: t(
         'Prydwen pairs Fanged Metal with Puffer Electro; Game8 with Freedom Blues.',
         'O Prydwen combina Fanged Metal com Puffer Electro; o Game8, com Freedom Blues.',
       ),
     },
-    {
-      agent: 'yuzuha',
-      targets: [
-        t('3,000+ ATK, then Anomaly Proficiency', '3.000+ de ATQ, depois Proficiência de Anomalia'),
-      ],
-    },
-    {
-      agent: 'seth',
-      targets: [
-        t(
-          '2,600–3,200+ ATK on the Agent screen: his shield uses it, not in-combat buffs',
-          '2.600–3.200+ de ATQ na tela do Agente: o escudo usa esse valor, não os buffs de combate',
-        ),
-      ],
-    },
-  ],
-  skills: [
-    { agent: 'jane', coreFirst: true },
-    { agent: 'seth', coreFirst: true },
   ],
   sources: [
     {

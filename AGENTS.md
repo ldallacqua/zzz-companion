@@ -219,9 +219,13 @@ a suspect is cleared, a company is exposed. Glossary and character texts are the
 2. **Researched and cited like builds**: Prydwen first, Game8 and Mobalytics as cross-checks, the
    wiki for game facts; every item cites source ids. Mark our own deductions `inferred` (with
    `confirmInGame` when the game can confirm them).
-3. **Drive Discs and skills come from the builds**; a team guide only adds targets, disagreements
-   (maintainer notes, never shown) and order tweaks. Bangboo (`bangboo.ts`) are wiki data: names from "Other Languages", icons
-   hotlinked, bonus conditions structured.
+3. **Team pages show the team; builds own the gear** ([ADR 0018](docs/adr/0018-team-pages-show-the-team.md)).
+   What holds for an Agent in any team goes in their build: reasons, stat targets, Core Skill
+   first. Where to get a W-Engine goes in `w-engines.ts` (`obtain`), and decides if it's Free. A
+   team guide keeps only what the team changes: W-Engine notes with a `why` (one that does more
+   here, or `skip`), role targets and maintainers' `disagreement` notes (never shown). Bangboo
+   (`bangboo.ts`) are wiki data: names from "Other Languages", icons hotlinked, bonus conditions
+   structured.
 4. **Sources stay backstage** ([ADR 0017](docs/adr/0017-sources-backstage.md)): build and team
    pages never show sources, source counts or where the guides disagree. When guides split, decide
    with what you know of the game and give one ranked answer with a one-line reason. The footer

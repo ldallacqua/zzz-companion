@@ -24,14 +24,15 @@ const SECTIONS = [
   'The team',
   'Team order',
   'Rotation',
-  'W-Engines',
-  'Drive Discs',
-  'Skill priority',
+  'Builds for this team',
   'Bangboo',
   'How to improve',
 ]
 
-/** No roster: the best lineup first, a nudge to mark Agents, and every section in order, Bangboo near the end. */
+/**
+ * No roster: the best lineup first, a nudge to mark Agents, and every section in order. The gear
+ * itself is on the build pages: here, only what this team changes (ADR 0018).
+ */
 export const Guest: Story = {
   play: async ({ canvas }) => {
     await expect(canvas.getByRole('heading', { level: 1, name: 'Sunbringer' })).toBeVisible()
@@ -45,6 +46,15 @@ export const Guest: Story = {
     await expect(canvas.getByTestId('order-edges')).toHaveTextContent(
       'Robin → Sunbringer: Quick Assist',
     )
+    // Robin's W-Engine does more in this team; Sunbringer's and Roxy's builds don't change here,
+    // so they share one line instead of two empty cards.
+    await expect(canvas.getByTestId('team-build-robin')).toHaveTextContent('Laceration')
+    await expect(canvas.queryByTestId('team-build-roxy')).toBeNull()
+    await expect(canvas.getByTestId('team-builds-unchanged')).toHaveTextContent(
+      'Nothing changes for Sunbringer and Roxy in this team: use their full builds.',
+    )
+    await expect(canvas.getByRole('link', { name: /Full build: Roxy/ })).toBeVisible()
+    await expect(canvas.queryByRole('button', { name: /I have it/ })).toBeNull()
   },
 }
 

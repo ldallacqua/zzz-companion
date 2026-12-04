@@ -254,6 +254,7 @@ export const sunbringerTeams: TeamGuideInput = {
       whyNot,
     },
   ],
+  // Only what this team changes in each build (ADR 0018); the rest is on the build pages.
   wEngines: [
     {
       agent: 'robin',
@@ -265,60 +266,13 @@ export const sunbringerTeams: TeamGuideInput = {
             'Also gives the squad Laceration DMG, Sunbringer’s damage type.',
             'Também dá dano de Laceration à equipe, o tipo de dano da Alvorada.',
           ),
-          obtain: [{ kind: 'limited-banner', until: '2027-01-12' }],
           sources: ['prydwen-robin'],
-        },
-        {
-          id: 'tusks-of-fury',
-          standing: 'alternative',
-          obtain: [{ kind: 'limited-rerun' }],
-          sources: ['prydwen-robin', 'game8-robin'],
-        },
-        {
-          id: 'half-sugar-bunny',
-          standing: 'alternative',
-          why: t(
-            'Zhao’s signature, nearly tied with the free pick; only from her banner.',
-            'Assinatura da Zhao, quase empatada com a opção grátis; só no banner dela.',
-          ),
-          obtain: [{ kind: 'limited-rerun' }],
-          sources: ['prydwen-robin'],
-        },
-        {
-          id: 'original-transmorpher',
-          phase: 5,
-          standing: 'free',
-          why: t('Extra copies only add HP.', 'Cópias extras só somam PV.'),
-          obtain: [{ kind: 'shop', shop: 'box-galaxy' }, { kind: 'any-banner' }],
-          sources: ['prydwen-robin', 'fandom'],
         },
       ],
     },
     {
       agent: 'nicole',
       picks: [
-        {
-          id: 'the-vault',
-          standing: 'best',
-          why: t(
-            'Squad DMG and Energy Regen when Nicole uses her EX Special.',
-            'Dano da equipe e Recuperação de Energia quando a Nicole usa o Especial EX.',
-          ),
-          obtain: [{ kind: 'any-banner' }],
-          sources: ['prydwen-nicole', 'game8-nicole'],
-        },
-        {
-          id: 'weeping-cradle',
-          standing: 'alternative',
-          obtain: [{ kind: 'standard-banner' }],
-          sources: ['prydwen-nicole'],
-        },
-        {
-          id: 'slice-of-time',
-          standing: 'free',
-          obtain: [{ kind: 'shop', shop: 'box-galaxy' }, { kind: 'any-banner' }],
-          sources: ['prydwen-nicole', 'fandom'],
-        },
         {
           id: 'kaboom-the-cannon',
           standing: 'skip',
@@ -332,54 +286,8 @@ export const sunbringerTeams: TeamGuideInput = {
       ],
     },
     {
-      agent: 'sunbringer',
-      picks: [
-        { id: 'dragonfire-mirage', standing: 'best', sources: ['prydwen-sunbringer'] },
-        {
-          id: 'crimson-thirst',
-          standing: 'alternative',
-          obtain: [{ kind: 'limited-rerun' }],
-          sources: ['prydwen-sunbringer'],
-        },
-        {
-          id: 'bloodmarrow-coffer',
-          phase: 5,
-          standing: 'alternative',
-          obtain: [{ kind: 'battle-pass', tier: 'paid' }],
-          sources: ['prydwen-sunbringer'],
-        },
-        {
-          id: 'catty-luck',
-          phase: 5,
-          standing: 'free',
-          obtain: [{ kind: 'shop', shop: 'box-galaxy' }, { kind: 'any-banner' }],
-          sources: ['prydwen-sunbringer', 'fandom'],
-        },
-      ],
-    },
-    {
       agent: 'anby',
       picks: [
-        {
-          id: 'hellfire-gears',
-          standing: 'best',
-          obtain: [{ kind: 'standard-banner' }],
-          sources: ['prydwen-anby'],
-        },
-        {
-          id: 'steam-oven',
-          phase: 5,
-          standing: 'free',
-          obtain: [{ kind: 'shop', shop: 'box-galaxy' }, { kind: 'any-banner' }],
-          sources: ['prydwen-anby'],
-        },
-        {
-          id: 'precious-fossilized-core',
-          phase: 5,
-          standing: 'free',
-          obtain: [{ kind: 'shop', shop: 'box-galaxy' }],
-          sources: ['prydwen-anby'],
-        },
         {
           id: 'demara-battery-mark-ii',
           standing: 'skip',
@@ -394,28 +302,6 @@ export const sunbringerTeams: TeamGuideInput = {
   ],
   discs: [
     {
-      agent: 'sunbringer',
-      targets: [
-        t(
-          '2,300–2,600+ DEF and 128% CRIT Rate on the stats screen, close to 200% with team buffs',
-          '2.300–2.600+ de DEF e 128% de Taxa CRIT na tela de status, perto de 200% com os buffs da equipe',
-        ),
-        t(
-          'Build CRIT Rate, not CRIT DMG: her kit turns CRIT DMG into CRIT Rate.',
-          'Monte Taxa CRIT, não Dano CRIT: o kit dela converte Dano CRIT em Taxa CRIT.',
-        ),
-      ],
-    },
-    {
-      agent: 'robin',
-      targets: [
-        t(
-          '26,000 HP: her DEF buff peaks there.',
-          '26.000 de PV: o buff de DEF dela chega ao máximo aí.',
-        ),
-      ],
-    },
-    {
       agent: 'nicole',
       targets: [
         t(
@@ -429,7 +315,6 @@ export const sunbringerTeams: TeamGuideInput = {
       ),
     },
   ],
-  skills: [{ agent: 'sunbringer', coreFirst: true }],
   sources: [
     {
       id: 'prydwen-sunbringer',

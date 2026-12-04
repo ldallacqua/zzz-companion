@@ -34,6 +34,7 @@ import {
 import {
   agentShortName,
   bestOwnedWEngine,
+  canGetWithoutPulls,
   compareVersions,
   teamsForAgent,
   type Agent,
@@ -51,6 +52,7 @@ import {
   GAME_VERSION,
   specialtiesById,
   teamGuides,
+  wEnginesById,
 } from '@zzz/game'
 import { Link } from '@/i18n/navigation'
 import { isHidden } from '@/lib/agent-filters'
@@ -65,7 +67,7 @@ import { DiscSetCard } from './disc-set-card'
 import { LoadoutBoard } from './loadout-board'
 import { PriorityChain } from './priority-chain'
 import { TeamCard } from './team-card'
-import { WEngineLadder } from './w-engine-ladder'
+import { WEngineLadder, type LadderPick } from './w-engine-ladder'
 
 const GRID =
   'mt-4 grid gap-8 md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] md:grid-rows-[auto_1fr] md:gap-x-8 md:gap-y-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-x-14 md:[grid-template-areas:"board_identity"_"board_details"]'
@@ -242,6 +244,17 @@ function OpenBuild({
   const roster = rosterReady ? { owned: rosterOwned, revealed } : null
   const isClassified = (w: WEngine) => isClassifiedWEngine(w, roster)
   const best = arsenalReady ? bestOwnedWEngine(variant, ownedEngines) : null
+  // Every pick gets a standing: the first is the best; below it, one to get without pulls is Free,
+  // worked out from the W-Engine itself so it reads the same on every build (ADR 0018).
+  const ladder: LadderPick[] = variant.wEngines.map((w, i) => ({
+    ...w,
+    standing:
+      i === 0
+        ? 'best'
+        : canGetWithoutPulls(wEnginesById.get(w.id)?.obtain ?? [])
+          ? 'free'
+          : 'alternative',
+  }))
   const level = rosterReady && agent.id in rosterOwned ? (rosterOwned[agent.id] ?? 0) : null
   const stale = compareVersions(BUILDS_REVIEWED_FOR, GAME_VERSION) < 0
 
@@ -395,7 +408,7 @@ function OpenBuild({
           >
             <WEngineLadder
               agentId={agent.id}
-              variant={variant}
+              variant={{ wEngines: ladder }}
               owned={arsenalReady ? ownedEngines : []}
               hydrated={arsenalReady}
               onToggle={toggleWEngine}
@@ -436,11 +449,26 @@ function OpenBuild({
               groups={priorityLabels(variant.substats, locale, statShort)}
               label={t('substats')}
             />
+            {variant.targets.length > 0 && (
+              <div className="mt-5" data-testid="targets">
+                <p className="font-mono text-[0.64rem] tracking-[0.14em] text-muted uppercase">
+                  {t('targets')}
+                </p>
+                <ul className="mt-1 space-y-1 text-sm pl-5 max-w-[60ch] list-disc">
+                  {variant.targets.map((target) => (
+                    <li key={target.en}>{target[locale]}</li>
+                  ))}
+                </ul>
+              </div>
+            )}
           </Section>
 
           <Section title={t('skills')} icon={Sparkles} lede={t('skillsLede')}>
             <PriorityChain
-              groups={variant.skills.map((k) => [t(`skill.${k}`)])}
+              groups={[
+                ...(variant.coreFirst ? [[t('coreSkill')]] : []),
+                ...variant.skills.map((k) => [t(`skill.${k}`)]),
+              ]}
               label={t('skills')}
             />
           </Section>

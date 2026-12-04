@@ -13,13 +13,14 @@ import { ObtainLine, StandingBadge } from './standing-badge'
 /** Rows shown before "Show n more". */
 const VISIBLE = 4
 
-/** A ranked pick. Team pages add a standing, a reason and where to get it. */
+/** A ranked pick, with its standing and, when there is one, why it ranks here. */
 export interface LadderPick {
   id: string
   phase: number
   standing?: Standing
-  /** Why it ranks here for this team; shown instead of the item's summary. */
+  /** Why it ranks here for this Agent; shown under the item's summary. */
   why?: LocalizedText
+  /** Where to get it; defaults to the W-Engine's own data. */
   obtain?: readonly Obtain[]
 }
 
@@ -74,7 +75,7 @@ export function WEngineLadder({
             phase={row.phase}
             standing={row.standing}
             why={row.why}
-            obtain={row.obtain}
+            obtain={row.obtain ?? row.engine.obtain}
             owned={owned.includes(row.id)}
             hydrated={hydrated}
             best={best?.id === row.id && best.rank > 1}
@@ -156,9 +157,8 @@ function WEngineRow({
   const top = rank === 1
   const Heading = headingLevel === 4 ? 'h4' : 'h3'
   const name = classified ? t('classifiedEngine') : engine.name[locale]
-  const summary = classified
-    ? t('classifiedEngineBody')
-    : (why?.[locale] ?? engine.summary?.[locale])
+  const summary = classified ? t('classifiedEngineBody') : engine.summary?.[locale]
+  const reason = classified ? undefined : why?.[locale]
   // Only the reader's own taps stamp the check, never the first paint.
   const [stamp, setStamp] = useState(false)
 
@@ -224,6 +224,11 @@ function WEngineRow({
           {summary && (
             <p className={cn('mt-1 text-muted', top ? 'text-sm' : 'text-xs sm:text-sm')}>
               {summary}
+            </p>
+          )}
+          {reason && (
+            <p className={cn('mt-1 text-foreground', top ? 'text-sm' : 'text-xs sm:text-sm')}>
+              {reason}
             </p>
           )}
           {!classified && obtain && <ObtainLine obtain={obtain} className="mt-1.5" />}

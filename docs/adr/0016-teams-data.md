@@ -1,7 +1,9 @@
 # ADR 0016 — Teams as researched data that rank, never quantify
 
 - Status: accepted · the page's sources, source count and "do the sites agree?" are superseded by
-  [ADR 0017](0017-sources-backstage.md); Bangboo moved to their own section near the end
+  [ADR 0017](0017-sources-backstage.md); Bangboo moved to their own section near the end; the
+  W-Engine, Drive Disc and skill sections are replaced by "Builds for this team"
+  ([ADR 0018](0018-team-pages-show-the-team.md))
 - Date: 2026-12-04
 - Builds on [ADR 0015](0015-builds-data.md) (builds as researched data) and
   [ADR 0010](0010-character-file-pages.md) (generic shells for spoiler entities).
