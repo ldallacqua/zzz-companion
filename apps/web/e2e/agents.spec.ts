@@ -46,7 +46,19 @@ test.describe('My Agents (guest)', () => {
       .click()
     await expect(page.getByRole('button', { name: 'Ellen: Mindscape M3. Change' })).toBeVisible()
 
-    await tile(page, 'ellen').click() // un-own
+    // Un-owning asks first: Keep leaves Ellen as she was, Remove takes her off.
+    await tile(page, 'ellen').click()
+    const confirm = page.getByRole('alertdialog', { name: 'Remove Ellen?' })
+    await expect(confirm).toContainText('Ellen (M3)')
+    await confirm.getByRole('button', { name: 'Keep' }).click()
+    await expect(confirm).toBeHidden()
+    await expect(box(page, 'ellen')).toBeChecked()
+
+    await tile(page, 'ellen').click()
+    await page
+      .getByRole('alertdialog', { name: 'Remove Ellen?' })
+      .getByRole('button', { name: 'Remove' })
+      .click()
     await expect(box(page, 'ellen')).not.toBeChecked()
     await tile(page, 'ellen').click() // re-own this visit → M3 again
     await expect(page.getByRole('button', { name: 'Ellen: Mindscape M3. Change' })).toBeVisible()
