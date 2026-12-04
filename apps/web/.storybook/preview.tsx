@@ -10,6 +10,7 @@ import { useUi } from '@/lib/ui-store'
 import { useAccount } from '@/lib/account-store'
 import { useRoster, type SyncStatus } from '@/lib/roster-store'
 import { useArsenal } from '@/lib/arsenal-store'
+import { usePotential } from '@/lib/potential-store'
 import type { AccountUser } from '@/lib/api'
 import en from '../messages/en.json'
 import ptBR from '../messages/pt-BR.json'
@@ -40,6 +41,8 @@ declare module '@storybook/nextjs-vite' {
     roster?: { owned?: Record<string, number>; sync?: SyncStatus; revealed?: string[] }
     /** W-Engines the player marked as owned (default: none). */
     arsenal?: { wEngines?: string[] }
+    /** Potential levels on this device (default: none). */
+    potential?: Record<string, number>
   }
 }
 
@@ -118,6 +121,7 @@ const preview: Preview = {
       hydrated: true,
     })
     useArsenal.setState({ wEngines: parameters.arsenal?.wEngines ?? [], hydrated: true })
+    usePotential.setState({ levels: parameters.potential ?? {}, hydrated: true })
   },
   decorators: [
     (Story, { globals }) => {

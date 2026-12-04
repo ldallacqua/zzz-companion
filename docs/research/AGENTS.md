@@ -145,7 +145,7 @@ The owner reads these notes to play better, and asked for explanations a beginne
   order, Step-by-step rotation, W-Engines: which to use and how to get them, Drive Discs, Skill
   priority, How to improve (a "Free" list, then a "With Polychromes" table), Comparison with other
   sites, Sources. The owner asked for this consistency: when a topic doesn't apply to a team, keep
-  the item and say so (Sunbringer's team has no Agent with Potential).
+  the item and say so (a team with no Agent with Potential still has that item, saying so).
 - **Plain language.** Short sentences. Explain every game term the first time, or in a glossary
   table (the Sunbringer note has one).
 - **Rotations step by step.** Numbered steps, what to press, when, and why. Add a list of common
@@ -185,8 +185,9 @@ Open questions from the 3.4 research (December 3, 2026):
 - Box Galaxy: Game8 lists 10 Reinforced components on top of 18,000 Dennies and 6 W-Engine Chips;
   Fandom doesn't.
 - Nicole's Drive Discs: Prydwen (Moonlight Lullaby) and Game8 (Swing Jazz) disagree.
-- Potential levels: the roster doesn't record them. Ask the owner for Jane's, Ellen's, Harumasa's
-  and Nekomata's current Potential level.
+- Potential levels: My Agents records them per device since ADR 0020 (not in the synced roster
+  yet). Ask the owner for Jane's, Ellen's, Harumasa's and Nekomata's current level if a note
+  depends on it.
 - Ju Fufu's Potential: resolved on December 4, 2026. Fandom's Logistics Shop page now lists her
   Silhouette in the Potential Archive (1,000 Daily Performance, 6 levels).
 - Ju Fufu for Ellen: her Additional Ability activates with Attack Agents. Research whether she

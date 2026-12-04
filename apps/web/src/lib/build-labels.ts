@@ -1,5 +1,6 @@
 import type { Locale, Priority, WEngine } from '@zzz/core'
-import { agentsById, isSpoilerWEngine, statsById } from '@zzz/game'
+import { agentsById } from '@zzz/game/agents'
+import { isSpoilerWEngine, statsById } from '@zzz/game/gear'
 import { isHidden } from './agent-filters'
 
 /** A stat's full name in this locale ("Taxa CRIT"); unknown ids fall back to the id. */

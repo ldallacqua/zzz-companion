@@ -1,7 +1,7 @@
 # My Agents + accounts
 
-The roster every future recommendation starts from: which Agents the player owns, and at what
-Mindscape Cinema level. Architecture: [ADR 0011](../adr/0011-accounts-and-roster-sync.md).
+The roster every future recommendation starts from: which Agents the player owns, at what
+Mindscape Cinema level and, for the Agents that have it, at what Potential. Architecture: [ADR 0011](../adr/0011-accounts-and-roster-sync.md).
 
 ## My Agents (`/[locale]/agents/`)
 
@@ -14,6 +14,14 @@ Mindscape Cinema level. Architecture: [ADR 0011](../adr/0011-accounts-and-roster
   Mindscape that goes with them and, when signed in, says the account changes too. "Keep" is
   focused first, so Enter or Escape never removes anyone by slip; focus goes back to the tile.
   Ticking never asks. Re-ticking in the same visit brings back the Mindscape the Agent had.
+- **Potential** ([ADR 0020](../adr/0020-potential.md)). The 13 Agents that have it get a "P0–P6"
+  button beside the Mindscape strip on their owned tile; its popover says level 1 reworks the kit
+  and levels 2–6 only add stats (1,000 per level in the Potential Archive). Saved on this device
+  only for now (`zzz-potential`), and kept if the Agent is removed.
+- **"Potential: what to buy first"**, folded at the top when the reader owns an Agent with
+  Potential: one line names the next buy; unfolded, the whole order with a reason and price each.
+  A level that lets them field a better team comes first, then level 1 for the others (Agents
+  already in a team they field first), then stats-only levels.
 - Filters: search (full or short name, either language, accents ignored), base attribute (Frost
   counts as Ice, Auric Ink as Ether, Honed Edge as Physical), specialty, rank, and a view switch
   (All / Owned / Missing). A counter shows owned / total.

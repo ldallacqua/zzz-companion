@@ -17,7 +17,7 @@ import {
   Zap,
   type LucideIcon,
 } from 'lucide-react'
-import { attributesById } from '@zzz/game'
+import { attributesById } from '@zzz/game/agents'
 
 /*
  * Icons for Agent traits. No 'use client' and no hooks, so server components (the landing page's

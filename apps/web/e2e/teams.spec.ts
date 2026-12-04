@@ -96,6 +96,39 @@ test.describe('Teams', () => {
     await expect(page.getByRole('radio', { name: 'With Nicole' })).toBeChecked()
   })
 
+  test('Potential decides a lineup: set it in My Agents and the team page follows (ADR 0020)', async ({
+    page,
+  }) => {
+    await seedRoster(page, { robin: 0, sunbringer: 0, nicole: 6, 'ju-fufu': 0, jane: 0 })
+    await open(page, '/en/teams/sunbringer/#ju-fufu')
+    await expect(page.getByTestId('answer-yours')).toContainText('With Nicole')
+    const need = page.getByTestId('slot-ju-fufu').getByTestId('slot-potential')
+    await expect(need).toContainText('Needs Potential 1 · you have 0')
+    // The lineup on show says what's missing, even when the answer cards name other lineups.
+    await expect(page.getByTestId('team').getByTestId('lineup-label')).toContainText(
+      'Ju Fufu needs Potential 1',
+    )
+    await need.getByRole('link', { name: 'Set it in My Agents' }).click()
+    await expect(page).toHaveURL(/\/en\/agents\/?$/) // the ?agent= parameter is dropped
+    await expect(page.locator('[aria-busy]')).toHaveCount(0)
+    await expect(page.getByRole('searchbox', { name: 'Search Agents' })).toHaveValue('Ju Fufu')
+
+    // The plan names the next buy: the level that unlocks a better team.
+    await expect(page.getByTestId('potential-next')).toHaveText('Next: Ju Fufu, Potential 1')
+    await page.getByRole('button', { name: 'Ju Fufu: Potential P0. Change' }).click()
+    await page
+      .getByRole('dialog', { name: 'Potential · Ju Fufu' })
+      .getByRole('radio', { name: 'P1' })
+      .click()
+    await expect(page.getByRole('button', { name: 'Ju Fufu: Potential P1. Change' })).toBeVisible()
+    await expect(page.getByTestId('potential-next')).toHaveText('Next: Jane, Potential 1')
+
+    await open(page, '/en/teams/sunbringer/')
+    await expect(page.getByTestId('answer-yours')).toContainText('With Ju Fufu')
+    await page.reload() // kept on this device
+    await expect(page.getByTestId('answer-yours')).toContainText('With Ju Fufu')
+  })
+
   test('the section index scrolls without losing the lineup', async ({ page }) => {
     await open(page, '/en/teams/jane/#seth')
     await page

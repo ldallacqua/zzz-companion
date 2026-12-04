@@ -17,7 +17,7 @@ const meta = {
       </div>
     ),
   ],
-  args: { lineup: sunbringer.lineups[0]!, roster: { owned: {}, revealed: [] } },
+  args: { lineup: sunbringer.lineups[0]!, roster: { owned: {}, revealed: [], potential: {} } },
 } satisfies Meta<typeof TeamLineup>
 
 export default meta
@@ -40,12 +40,52 @@ export const Guest: Story = {
 
 /** With a roster: Mindscapes, who'd take a missing slot, and why owned Agents don't fit. */
 export const WithRoster: Story = {
-  args: { roster: { owned: { robin: 0, sunbringer: 1, norma: 0, yuzuha: 2 }, revealed: [] } },
+  args: {
+    roster: {
+      owned: { robin: 0, sunbringer: 1, norma: 0, yuzuha: 2 },
+      revealed: [],
+      potential: {},
+    },
+  },
   play: async ({ canvas }) => {
     await expect(canvas.getByTestId('slot-sunbringer')).toHaveTextContent('M1')
     await expect(canvas.getByTestId('slot-roxy')).toHaveTextContent('Not owned')
     await expect(canvas.getByTestId('playing')).toHaveTextContent('You’d play Norma')
     await expect(canvas.getByTestId('why-not')).toHaveTextContent('Yuzuha')
+  },
+}
+
+const juFufu = sunbringer.lineups.find((l) => l.id === 'ju-fufu')!
+
+/** A slot that needs Potential (ADR 0020): the requirement, the reader's level, and where to set it. */
+export const NeedsPotential: Story = {
+  args: {
+    lineup: juFufu,
+    roster: { owned: { robin: 0, sunbringer: 0, 'ju-fufu': 0 }, revealed: [], potential: {} },
+  },
+  play: async ({ canvas }) => {
+    const need = within(canvas.getByTestId('slot-ju-fufu')).getByTestId('slot-potential')
+    await expect(need).toHaveTextContent('Needs Potential 1 · you have 0')
+    await expect(need).toHaveAttribute('data-met', 'false')
+    await expect(within(need).getByRole('link', { name: 'Set it in My Agents' })).toBeVisible()
+  },
+}
+
+/** Met: the same line, ticked, with no link. */
+export const PotentialMet: Story = {
+  args: {
+    lineup: juFufu,
+    roster: {
+      owned: { robin: 0, sunbringer: 0, 'ju-fufu': 0 },
+      revealed: [],
+      potential: { 'ju-fufu': 2 },
+    },
+  },
+  play: async ({ canvas }) => {
+    const need = canvas.getByTestId('slot-potential')
+    await expect(need).toHaveTextContent('You have Potential 2 (this team needs 1)')
+    await expect(need).toHaveAttribute('data-met', 'true')
+    await expect(within(need).queryByRole('link')).toBeNull()
   },
 }
 

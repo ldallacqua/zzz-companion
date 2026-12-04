@@ -14,7 +14,7 @@ import {
   Sheet,
   SheetContent,
 } from '@zzz/ui'
-import { agents } from '@zzz/game'
+import { agents } from '@zzz/game/agents'
 import { Link, useRouter } from '@/i18n/navigation'
 import { api, ApiError, type AccountUser } from '@/lib/api'
 import { useAccount } from '@/lib/account-store'

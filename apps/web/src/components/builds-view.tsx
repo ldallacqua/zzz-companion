@@ -5,7 +5,8 @@ import { useLocale, useTranslations } from 'next-intl'
 import { ArrowRight, Search, SlidersHorizontal, X } from 'lucide-react'
 import { Button, cn, Input } from '@zzz/ui'
 import type { Agent, Locale, RosterMap } from '@zzz/core'
-import { agents, builds, buildsByAgent, GAME_VERSION } from '@zzz/game'
+import { agents, GAME_VERSION } from '@zzz/game/agents'
+import { builds, buildsByAgent } from '@zzz/game/gear'
 import { Link } from '@/i18n/navigation'
 import {
   EMPTY_FILTERS,

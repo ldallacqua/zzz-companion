@@ -28,12 +28,15 @@ import {
   bestOverallLineup,
   compareVersions,
   fieldable,
+  fieldGaps,
   type Agent,
   type Lineup,
   type Locale,
   type TeamGuide,
 } from '@zzz/core'
-import { agentsById, GAME_VERSION, teamGuidesByAnchor, wEnginesById } from '@zzz/game'
+import { agentsById, GAME_VERSION } from '@zzz/game/agents'
+import { wEnginesById } from '@zzz/game/gear'
+import { teamGuidesByAnchor } from '@zzz/game/teams'
 import { Link } from '@/i18n/navigation'
 import { isHidden } from '@/lib/agent-filters'
 import { isClassifiedWEngine } from '@/lib/build-labels'
@@ -46,9 +49,11 @@ import { GameIcon } from './game-icon'
 import { StandingBadge } from './standing-badge'
 import {
   FieldBadge,
+  FieldGaps,
   isClassifiedAgent,
   LineupIcon,
   useAgentName,
+  useRosterView,
   type RosterView,
 } from './team-card'
 import { TeamBangboo } from './team-bangboo'
@@ -131,10 +136,7 @@ function OpenTeam({
   const short = agentShortName(agent)[locale]
   const titleRef = useRef<HTMLHeadingElement>(null)
 
-  const rosterReady = useRoster((s) => s.hydrated)
-  const owned = useRoster((s) => s.owned)
-  const revealed = useRoster((s) => s.revealed)
-  const roster: RosterView | null = rosterReady ? { owned, revealed } : null
+  const roster = useRosterView()
 
   useEffect(() => {
     if (focusTitle) titleRef.current?.focus()
@@ -214,7 +216,7 @@ function OpenTeam({
           lede={t('teamLede')}
           testId="team"
         >
-          <LineupLabel lineup={lineup} />
+          <LineupLabel lineup={lineup} roster={roster} />
           <TeamLineup lineup={lineup} roster={roster} />
         </Section>
 
@@ -288,16 +290,11 @@ function AnswerCards({
   const t = useTranslations('teams')
   const best = bestOverallLineup(guide)
   const hasRoster = roster !== null && Object.keys(roster.owned).length > 0
-  const yours = hasRoster ? bestFieldableLineup(guide, roster.owned) : null
-  // Nobody fieldable: the lineup that needs the fewest Agents (ties keep the guide's order).
+  const yours = hasRoster ? bestFieldableLineup(guide, roster.owned, roster.potential) : null
+  // Nobody fieldable: the lineup with the fewest gaps (Agents or Potential; ties keep the order).
+  const gaps = (l: Lineup) => fieldGaps(fieldable(l, roster!.owned, roster!.potential))
   const nearest =
-    hasRoster && !yours
-      ? guide.lineups.reduce((a, b) =>
-          fieldable(b, roster.owned).missing.length < fieldable(a, roster.owned).missing.length
-            ? b
-            : a,
-        )
-      : null
+    hasRoster && !yours ? guide.lineups.reduce((a, b) => (gaps(b) < gaps(a) ? b : a)) : null
 
   return (
     <div className="mt-6 gap-3 md:grid-cols-2 grid" data-testid="answer">
@@ -377,7 +374,7 @@ function AnswerCard({
   const locale = useLocale() as Locale
   const nameOf = useAgentName(roster)
   const hasRoster = roster !== null && Object.keys(roster.owned).length > 0
-  const field = hasRoster ? fieldable(lineup, roster.owned) : null
+  const field = hasRoster ? fieldable(lineup, roster.owned, roster.potential) : null
   return (
     <div
       className={cn('p-px chamfer-sm', current ? 'bg-(--agent)' : 'bg-border')}
@@ -406,16 +403,7 @@ function AnswerCard({
             />
           ))}
         </div>
-        {field && field.missing.length > 0 && (
-          <p className="font-mono text-[0.64rem] tracking-[0.12em] text-muted uppercase">
-            {t('missing', {
-              count: field.missing.length,
-              names: new Intl.ListFormat(locale, { type: 'conjunction' }).format(
-                field.missing.map(nameOf),
-              ),
-            })}
-          </p>
-        )}
+        {field && <FieldGaps field={field} roster={roster} />}
         {note && <p className="text-sm text-muted">{note}</p>}
         {current ? (
           <p className="min-h-10 gap-1.5 text-xs font-semibold mt-auto flex items-center font-mono tracking-[0.14em] text-muted uppercase">
@@ -507,13 +495,25 @@ function AgentHeading({ agentId, roster }: { agentId: string; roster: RosterView
  * Which lineup a section is about ("Alternative · With Nicole"). The rotation repeats it: a reader
  * who lands there from a build page, or scrolls down after switching, is far from the switch.
  */
-function LineupLabel({ lineup }: { lineup: Lineup }) {
+/**
+ * The lineup on show, by name and standing. In The Team section it also says whether the reader
+ * can field it and what's missing (Agents or Potential), since the answer cards may name others.
+ */
+function LineupLabel({ lineup, roster }: { lineup: Lineup; roster?: RosterView | null }) {
   const locale = useLocale() as Locale
+  const field =
+    roster && Object.keys(roster.owned).length > 0
+      ? fieldable(lineup, roster.owned, roster.potential)
+      : null
   return (
-    <p className="mb-4 gap-2 flex flex-wrap items-center" data-testid="lineup-label">
-      <StandingBadge standing={lineup.standing} />
-      <span className="font-semibold">{lineup.name[locale]}</span>
-    </p>
+    <div className="mb-4 space-y-2" data-testid="lineup-label">
+      <p className="gap-2 flex flex-wrap items-center">
+        <StandingBadge standing={lineup.standing} />
+        {field && <FieldBadge field={field} />}
+        <span className="font-semibold">{lineup.name[locale]}</span>
+      </p>
+      {field && <FieldGaps field={field} roster={roster ?? null} />}
+    </div>
   )
 }
 

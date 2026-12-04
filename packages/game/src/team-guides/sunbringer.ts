@@ -493,7 +493,7 @@ const juFufuRotation = {
     manualChain,
     t(
       'Unlock Ju Fufu’s Potential (level 1, Potential Archive in the Logistics Shop): her play here assumes it.',
-      'Desbloqueie o Potential da Ju Fufu (nível 1, Potential Archive na Logistics Shop): este ciclo conta com ele.',
+      'Desbloqueie o Potencial da Ju Fufu (nível 1, Potential Archive na Logistics Shop): este ciclo conta com ele.',
     ),
   ],
   summary: [
@@ -685,6 +685,8 @@ export const sunbringerTeams: TeamGuideInput = {
             'Lots of Daze from off the field; her Tiger’s Roar boosts both of Sunbringer’s Ultimates.',
             'Muito Atordoamento fora de campo; o Tiger’s Roar dela fortalece as duas Ultimates da Alvorada.',
           ),
+          // Her play here (and Prydwen's ranking of it) assumes the reworked kit.
+          potential: 1,
           sources: ['prydwen-sunbringer', 'prydwen-ju-fufu', 'mobalytics-sunbringer'],
         },
       ],

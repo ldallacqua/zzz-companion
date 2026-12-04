@@ -1,10 +1,11 @@
 'use client'
 
 import { useLocale, useTranslations } from 'next-intl'
-import { ChevronDown, Lightbulb, ScanSearch } from 'lucide-react'
+import { ArrowRight, Check, ChevronDown, Lightbulb, ScanSearch, TriangleAlert } from 'lucide-react'
 import { Badge, cn } from '@zzz/ui'
 import { fieldable, type LocalizedText, type Lineup, type Locale, type Slot } from '@zzz/core'
-import { rolesById } from '@zzz/game'
+import { rolesById } from '@zzz/game/teams'
+import { Link } from '@/i18n/navigation'
 import { StandingBadge } from './standing-badge'
 import { isClassifiedAgent, LineupIcon, useAgentName, type RosterView } from './team-card'
 
@@ -48,7 +49,7 @@ export function TeamLineup({ lineup, roster }: { lineup: Lineup; roster: RosterV
   const locale = useLocale() as Locale
   const nameOf = useAgentName(roster)
   const hasRoster = roster !== null && Object.keys(roster.owned).length > 0
-  const field = hasRoster ? fieldable(lineup, roster.owned) : null
+  const field = hasRoster ? fieldable(lineup, roster.owned, roster.potential) : null
   const whyNot = hasRoster
     ? lineup.whyNot
         .map((w) => ({ ...w, agents: w.agents.filter((a) => a in roster.owned) }))
@@ -153,6 +154,13 @@ function SlotCard({
           </div>
         </div>
         {!classified && <p className="text-sm text-muted">{slot.why[locale]}</p>}
+        {slot.potential !== undefined && !classified && (
+          <SlotPotential
+            agent={slot.agent}
+            need={slot.potential}
+            have={owned !== undefined ? (roster?.potential[slot.agent] ?? 0) : undefined}
+          />
+        )}
         {pick && pick !== slot.agent && (
           <p className="text-sm font-semibold text-primary" data-testid="playing">
             {t('playing', { name: nameOf(pick) })}
@@ -205,5 +213,54 @@ function SlotCard({
         )}
       </div>
     </li>
+  )
+}
+
+/**
+ * The Potential a slot needs (ADR 0020) and, for an Agent the reader has, whether theirs is
+ * enough. Short of it, a link to set it in My Agents.
+ */
+function SlotPotential({
+  agent,
+  need,
+  have,
+}: {
+  agent: string
+  need: number
+  have: number | undefined
+}) {
+  const t = useTranslations('teams')
+  const met = have !== undefined && have >= need
+  const short = have !== undefined && have < need
+  return (
+    <div
+      className={cn('text-sm', met ? 'text-primary' : short ? 'text-warning' : 'text-muted')}
+      data-testid="slot-potential"
+      data-met={have === undefined ? undefined : met}
+    >
+      <p className="gap-1.5 font-semibold flex items-start">
+        {met ? (
+          <Check className="size-4 mt-0.5 shrink-0" aria-hidden />
+        ) : (
+          <TriangleAlert className="size-4 mt-0.5 shrink-0" aria-hidden />
+        )}
+        <span>
+          {met
+            ? t('slotPotentialMet', { level: need, have })
+            : have !== undefined
+              ? `${t('slotPotential', { level: need })} · ${t('slotPotentialYours', { level: have })}`
+              : t('slotPotential', { level: need })}
+        </span>
+      </p>
+      {short && (
+        <Link
+          href={`/agents?agent=${agent}`}
+          className="min-h-10 gap-1.5 text-xs font-semibold inline-flex items-center font-mono tracking-[0.14em] text-primary uppercase focus-inset hover:text-foreground"
+        >
+          {t('slotPotentialSet')}
+          <ArrowRight className="size-3.5" aria-hidden />
+        </Link>
+      )}
+    </div>
   )
 }

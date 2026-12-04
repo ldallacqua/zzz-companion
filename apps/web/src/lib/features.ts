@@ -113,9 +113,9 @@ export const features: Feature[] = [
     act: 'roster',
     title: { en: 'My Agents roster', 'pt-BR': 'Meus Agentes' },
     description: {
-      en: 'Tick the Agents you own and their Mindscape: fast enough for the whole roster, and the base for builds, teams, rotations and pull advice.',
+      en: 'Tick the Agents you own, their Mindscape and their Potential: fast enough for the whole roster, and the base for builds, teams, rotations and pull advice.',
       'pt-BR':
-        'Marque os Agentes que você tem e o Mindscape de cada um: rápido mesmo com todos os Agentes, e a base das builds, das equipes, das rotações e dos conselhos de pulls.',
+        'Marque os Agentes que você tem, o Mindscape e o Potencial de cada um: rápido mesmo com todos os Agentes, e a base das builds, das equipes, das rotações e dos conselhos de pulls.',
     },
   },
   {

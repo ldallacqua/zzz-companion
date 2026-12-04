@@ -239,11 +239,21 @@ a suspect is cleared, a company is exposed. Glossary and character texts are the
    in `InputLegend`), never committed. Generic moves use the pt-BR client's
    words (Básico, Ataque em Cadeia, Assistência Rápida); kit names (Wishfire, Passion State) stay as
    the guides write them until their pt-BR names are checked on the wiki.
+7. **Potential** ([ADR 0020](docs/adr/0020-potential.md)): `Agent.potential` marks the 13 Agents
+   the Potential Archive sells levels for (`content.test.ts` pins the list; update it when the
+   Archive adds one). A slot gets `potential: 1` only when the guide's play assumes the reworked
+   kit (Ju Fufu with Sunbringer); `fieldable` then needs that level. Levels are stored per device
+   (`zzz-potential`), not synced yet: syncing needs a production migration, which waits for the
+   owner's go-ahead.
 
 ## Conventions
 
 - TypeScript strict; ids are kebab-case; prefer data over enums for game concepts (the game keeps
   adding factions, specialties, etc.).
+- The web app imports game data by subpath (`@zzz/game/agents`, `/gear`, `/teams`, `/credits`,
+  `/input-icons`), never the `@zzz/game` index (lint rule): what a page imports ships in its first
+  load, and the index builds every catalogue. A page that needs a catalogue only after
+  interaction can load it with `next/dynamic` (the Potential plan on My Agents does).
 - Components: shadcn conventions (`cva` variants, `cn()`, Radix primitives via `radix-ui`).
 - Styling: Tailwind v4 tokens from `packages/ui/src/styles.css` (`bg-surface`, `text-primary`,
   `chamfer`, `halftone`, `scanlines`, `display`…). No raw hex colors in components except content

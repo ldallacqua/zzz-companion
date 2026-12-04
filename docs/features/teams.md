@@ -22,7 +22,8 @@ research notes: [research-in-app.md](research-in-app.md).
 
 - **`/[locale]/teams/`**: one card per team guide (newest anchor first) showing the best lineup, its
   standing and its three Agents in game order. With a roster, "Ready to field" and "One Agent away"
-  come first, and each card says Ready / 1 Agent away / Needs n, with who's missing. Without one, a
+  come first, and each card says Ready / 1 Agent away / Needs Potential / Needs n, with who's
+  missing and whose Potential is short. Without one, a
   hint links to My Agents. `#team-{anchor}` brings a card into view ("All teams" links back there).
 - **`/[locale]/teams/[anchor]/`**: one static page per guide. The lineup is in the URL hash
   (`/teams/jane/#seth`); the first lineup has none. A link can add a section after a slash
@@ -70,8 +71,12 @@ research notes: [research-in-app.md](research-in-app.md).
 
 ## Roster rules (`@zzz/core`)
 
-- `fieldable(lineup, owned)`: ready / one-away / far, who's missing, and who the reader would play
-  in each slot (the slot's Agent, else their best owned alternative that isn't "Not worth it").
+- `fieldable(lineup, owned, potential)`: ready / one-away / far, who's missing, whose Potential is
+  below what the slot needs (`Slot.potential`, [ADR 0020](../adr/0020-potential.md)), and who the
+  reader would play in each slot (the slot's Agent at the Potential it needs, else their best owned
+  alternative that isn't "Not worth it"). A slot that needs Potential says so on the team page
+  ("Needs Potential 1 · you have 0", with a link that opens My Agents on that Agent).
+- `potentialPlan`: the buying order shown on My Agents (ADR 0020).
 - `bestOverallLineup`, `bestFieldableLineup`, `teamsForAgent`, `bangbooConditionMet`.
 
 ## Spoilers

@@ -175,6 +175,14 @@ describe('team guides', () => {
           )
   })
 
+  it('a Potential requirement is only on an Agent the Potential Archive sells levels for (ADR 0020)', () => {
+    for (const g of teamGuides)
+      for (const l of g.lineups)
+        for (const s of l.slots)
+          if (s.potential !== undefined)
+            expect(agentsById.get(s.agent)?.potential, `${g.anchor}/${l.id}: ${s.agent}`).toBe(true)
+  })
+
   it('order edges join Agents of the lineup; why-not never names one of them', () => {
     for (const g of teamGuides)
       for (const l of g.lineups) {

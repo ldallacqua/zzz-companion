@@ -6,7 +6,7 @@ import { useLocale, useTranslations } from 'next-intl'
 import { Check, ChevronDown } from 'lucide-react'
 import { Badge, cn, stampIn } from '@zzz/ui'
 import type { LocalizedText, Locale, Obtain, Standing, WEngine } from '@zzz/core'
-import { wEnginesById } from '@zzz/game'
+import { wEnginesById } from '@zzz/game/gear'
 import { GameIcon } from './game-icon'
 import { ObtainLine, StandingBadge } from './standing-badge'
 

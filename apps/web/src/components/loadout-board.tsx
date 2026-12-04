@@ -12,7 +12,7 @@ import {
   type MainStatSlot,
   type WEngine,
 } from '@zzz/core'
-import { discSetsById, wEnginesById } from '@zzz/game'
+import { discSetsById, wEnginesById } from '@zzz/game/gear'
 import { AgentIcon, agentColor } from './agent-tile'
 import { GameIcon } from './game-icon'
 import { FixedBay, isMainSlot, LIT_TEXT, LitBay as LitSlot, SLOTS } from './loadout-parts'

@@ -1,12 +1,13 @@
 'use client'
 
 import { useDeferredValue, useEffect, useMemo, useRef, useState } from 'react'
+import dynamic from 'next/dynamic'
 import { AnimatePresence, motion } from 'motion/react'
 import { useLocale, useTranslations } from 'next-intl'
 import { Search, SlidersHorizontal, X } from 'lucide-react'
 import { Button, cn, ConfirmDialog, ease, Input, Segmented } from '@zzz/ui'
 import { agentShortName, type Locale } from '@zzz/core'
-import { agents, agentsById } from '@zzz/game'
+import { agents, agentsById } from '@zzz/game/agents'
 import {
   EMPTY_FILTERS,
   filterAgents,
@@ -18,6 +19,7 @@ import {
   type OwnedView,
 } from '@/lib/agent-filters'
 import { useAccount } from '@/lib/account-store'
+import { usePotential } from '@/lib/potential-store'
 import { useRoster } from '@/lib/roster-store'
 import { rememberAuthIntent } from '@/lib/return-to'
 import { ActiveFilters, AgentFilters, AgentFilterSheet, SortControl } from './agent-filter-controls'
@@ -32,6 +34,14 @@ import {
   RosterStatusStrip,
 } from './roster-sections'
 import { SyncChip, useSyncDisplay } from './sync-chip'
+
+/**
+ * The Potential plan reads every team guide: in its own chunk, loaded after hydration, so My
+ * Agents doesn't pay for the guides before its first paint (it only shows once the roster has loaded anyway).
+ */
+const PotentialPlan = dynamic(() => import('./potential-plan').then((m) => m.PotentialPlan), {
+  ssr: false,
+})
 
 const EAGER_TILES = 6
 /** Tiles in the HTML and the first render: a phone screen, or a desktop row or two. */
@@ -51,7 +61,10 @@ export function AgentsView() {
 
   const rosterReady = useRoster((s) => s.hydrated)
   const accountReady = useAccount((s) => s.hydrated)
-  const hydrated = rosterReady && accountReady
+  const potentialReady = usePotential((s) => s.hydrated)
+  const potential = usePotential((s) => s.levels)
+  const setPotential = usePotential((s) => s.setPotential)
+  const hydrated = rosterReady && accountReady && potentialReady
   const storedOwned = useRoster((s) => s.owned)
   const storedRevealed = useRoster((s) => s.revealed)
   const nudgeDismissed = useRoster((s) => s.nudgeDismissed)
@@ -123,6 +136,20 @@ export function AgentsView() {
     setPinned(new Set())
     setUndo(null)
   }
+
+  // `?agent=ju-fufu` (a team page's "Set it in My Agents"): open with that Agent found, then drop
+  // the parameter so clearing the search isn't undone by a reload.
+  useEffect(() => {
+    const id = new URLSearchParams(window.location.search).get('agent')
+    const agent = id ? agentsById.get(id) : undefined
+    if (!agent) return
+    // After the first paint, like a search typed by the reader (the HTML has no query).
+    const frame = requestAnimationFrame(() => {
+      setFilters((f) => ({ ...f, query: agentShortName(agent)[locale] }))
+      window.history.replaceState(window.history.state, '', window.location.pathname)
+    })
+    return () => cancelAnimationFrame(frame)
+  }, [locale])
 
   // Announce the result count once filtering settles.
   const firstFilters = useRef(true)
@@ -242,6 +269,8 @@ export function AgentsView() {
           />
         }
       />
+
+      {hydrated && <PotentialPlan owned={owned} potential={potential} className="mt-4" />}
 
       <div className="mt-4 space-y-3">
         <div className="gap-2 lg:gap-3 lg:items-center flex">
@@ -409,6 +438,8 @@ export function AgentsView() {
                         setMindscape(id, level)
                         setUndo(null)
                       }}
+                      potential={agent.potential ? (potential[agent.id] ?? 0) : undefined}
+                      onPotential={setPotential}
                       stamp={stamped.has(agent.id)}
                       priority={i < EAGER_TILES}
                     />

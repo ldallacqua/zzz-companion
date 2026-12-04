@@ -5,12 +5,12 @@ import { useTranslations } from 'next-intl'
 import { ArrowRight } from 'lucide-react'
 import { Button, cn, Reveal, riseInSolid } from '@zzz/ui'
 import { bestOverallLineup, fieldable, type Lineup, type TeamGuide } from '@zzz/core'
-import { agents, teamGuidesByAnchor, TEAMS_REVIEWED_FOR } from '@zzz/game'
+import { agents } from '@zzz/game/agents'
+import { teamGuidesByAnchor, TEAMS_REVIEWED_FOR } from '@zzz/game/teams'
 import { Link } from '@/i18n/navigation'
-import { useRoster } from '@/lib/roster-store'
 import { HubSwitch } from './hub-switch'
 import { PageHeading } from './page-heading'
-import { TeamCard, type RosterView } from './team-card'
+import { TeamCard, useRosterView, type RosterView } from './team-card'
 
 /** Guides in the game's agent order (newest anchor first). */
 const guides: TeamGuide[] = agents.flatMap((a) => teamGuidesByAnchor.get(a.id) ?? [])
@@ -21,16 +21,16 @@ const guides: TeamGuide[] = agents.flatMap((a) => teamGuidesByAnchor.get(a.id) ?
  */
 export function TeamsView() {
   const t = useTranslations('teams')
-  const hydrated = useRoster((s) => s.hydrated)
-  const owned = useRoster((s) => s.owned)
-  const revealed = useRoster((s) => s.revealed)
-  const roster: RosterView | null = hydrated ? { owned, revealed } : null
-  const hasRoster = hydrated && Object.keys(owned).length > 0
+  const roster = useRosterView()
+  const hydrated = roster !== null
+  const hasRoster = roster !== null && Object.keys(roster.owned).length > 0
 
   const pick = (status: 'ready' | 'one-away') =>
     hasRoster
       ? guides.flatMap((guide) => {
-          const lineup = guide.lineups.find((l) => fieldable(l, owned).status === status)
+          const lineup = guide.lineups.find(
+            (l) => fieldable(l, roster.owned, roster.potential).status === status,
+          )
           return lineup ? [{ guide, lineup }] : []
         })
       : []

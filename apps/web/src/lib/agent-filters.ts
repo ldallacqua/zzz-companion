@@ -1,5 +1,5 @@
 import { agentShortName, type Agent, type AgentRank, type Locale, type RosterMap } from '@zzz/core'
-import { baseAttributeOf } from '@zzz/game'
+import { baseAttributeOf } from '@zzz/game/agents'
 
 export type OwnedView = 'all' | 'owned' | 'missing'
 export type AgentSort = 'newest' | 'az'

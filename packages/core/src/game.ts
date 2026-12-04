@@ -62,6 +62,11 @@ export const AgentSchema = z.object({
    * 3.0 story quest). Hidden in lists until the reader asks to see it or owns the agent.
    */
   spoiler: z.boolean().default(false),
+  /**
+   * Can be raised with Potential (ADR 0020): level 1 reworks the kit, levels 2–6 only add stats.
+   * Only some Agents released before the system have it.
+   */
+  potential: z.boolean().default(false),
 })
 export type Agent = z.infer<typeof AgentSchema>
 export type AgentInput = z.input<typeof AgentSchema>
