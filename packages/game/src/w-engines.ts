@@ -1,7 +1,7 @@
 import type { WEngineInput } from '@zzz/core'
 
 /**
- * Every W-Engine in the game (wiki "Category:W-Engines", 103 as of v3.3, Nov 2026), from each
+ * Every W-Engine in the game (wiki "Category:W-Engines", 105 as of v3.4, Dec 2026), from each
  * page's infobox and categories: rank, specialty, release date and, for an exclusive ("signature")
  * W-Engine, its Agent. Names: the page's "Other Languages" table (pt-BR = the Portuguese client).
  * Icons are © HoYoverse and hotlinked from the wiki CDN, never committed.
@@ -309,6 +309,15 @@ export const wEngines: WEngineInput[] = [
     icon: 'https://static.wikia.nocookie.net/zenless-zone-zero/images/d/d5/W-Engine_Demara_Battery_Mark_II.png/revision/latest?cb=20250426034902',
   },
   {
+    id: 'dragonfire-mirage',
+    name: { en: 'Dragonfire Mirage', 'pt-BR': 'Miragem Incendiária' },
+    rank: 'S',
+    specialty: 'armorer',
+    signature: 'sunbringer',
+    released: '2026-12-02',
+    icon: 'https://static.wikia.nocookie.net/zenless-zone-zero/images/d/da/W-Engine_Dragonfire_Mirage_Icon.png/revision/latest?cb=20261202054214',
+  },
+  {
     id: 'dreamlit-hearth',
     name: { en: 'Dreamlit Hearth', 'pt-BR': 'Forja dos Sonhos' },
     rank: 'S',
@@ -458,6 +467,15 @@ export const wEngines: WEngineInput[] = [
     signature: 'severian',
     released: '2026-11-11',
     icon: 'https://static.wikia.nocookie.net/zenless-zone-zero/images/e/e5/W-Engine_Incarcerating_Grip.png/revision/latest?cb=20261113093830',
+  },
+  {
+    id: 'iridescent-starsong',
+    name: { en: 'Iridescent Starsong', 'pt-BR': 'Gramofonia Estelar' },
+    rank: 'S',
+    specialty: 'defense',
+    signature: 'robin',
+    released: '2026-12-02',
+    icon: 'https://static.wikia.nocookie.net/zenless-zone-zero/images/4/44/W-Engine_Iridescent_Starsong_Icon.png/revision/latest?cb=20261202054223',
   },
   {
     id: 'joyau-dore',
