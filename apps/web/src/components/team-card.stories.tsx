@@ -53,7 +53,7 @@ export const OneAway: Story = {
 
 /** On build pages several cards share an anchor: the lineup is the title. */
 export const TitledByLineup: Story = {
-  args: { titleBy: 'lineup', lineup: sunbringer.lineups[1]! },
+  args: { titleBy: 'lineup', lineup: sunbringer.lineups.find((l) => l.id === 'nicole')! },
   play: async ({ canvas }) => {
     await expect(canvas.getByRole('heading', { name: 'With Nicole' })).toBeVisible()
     await expect(canvas.getByText('Sunbringer')).toBeVisible()
