@@ -13,13 +13,14 @@ const meta = {
 export default meta
 type Story = StoryObj<typeof meta>
 
-/** One input as a keycap with our own icon (never the game's button art); the name is its text. */
+/** One input as a keycap with the game's own skill icon (hotlinked); the name is its text. */
 export const Default: Story = {
   play: async ({ canvasElement }) => {
     const key = canvasElement.querySelector('kbd')!
     await expect(key).toHaveTextContent('EX')
     await expect(key).toHaveAttribute('title', 'EX')
-    await expect(key.querySelector('svg')).toBeVisible()
+    // The game's icon, or ours in its place if the wiki can't be reached.
+    await expect(key.querySelector('img, svg')).toBeInTheDocument()
   },
 }
 
@@ -57,10 +58,9 @@ export const AllInputs: Story = {
     await expect(canvasElement.querySelectorAll('[data-key]')).toHaveLength(COMBO_KEYS.length)
     await expect(canvasElement.querySelector('[data-key="wait"]')!.tagName).toBe('SPAN')
     await expect(canvasElement.querySelector('[data-key="basic"]')!.tagName).toBe('KBD')
-    // Every input has its own icon.
-    await expect(canvasElement.querySelectorAll('[data-key] svg').length).toBeGreaterThanOrEqual(
-      COMBO_KEYS.length,
-    )
+    // Every input has an icon (the game's, or ours for switch and wait).
+    for (const key of canvasElement.querySelectorAll('[data-key]'))
+      await expect(key.querySelector('img, svg')).toBeInTheDocument()
   },
 }
 

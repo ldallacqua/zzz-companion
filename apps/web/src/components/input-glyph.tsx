@@ -1,5 +1,6 @@
 'use client'
 
+import { useState } from 'react'
 import { useTranslations } from 'next-intl'
 import {
   ArrowLeftRight,
@@ -8,7 +9,6 @@ import {
   Flame,
   Hourglass,
   Link,
-  Link2Off,
   Shield,
   Sparkle,
   Sparkles,
@@ -17,15 +17,17 @@ import {
   type LucideIcon,
 } from 'lucide-react'
 import { COMBO_KEYS, type ComboKey } from '@zzz/core'
+import { INPUT_ICONS } from '@zzz/game'
 import { cn } from '@zzz/ui'
+import { resized } from '@/lib/wiki-image'
 
 type Key = ComboKey['key']
 
 /**
- * Our own symbol for each action (ADR 0019): generic icons, never the game's button art. A hold
- * or a mash keeps the move's icon and adds a mark (see `Mark`), so the family reads at a glance.
+ * Drawn by us where the game has no icon (switch, wait), and in place of the game's icon if it
+ * can't load, so a keycap never ends up empty.
  */
-const ICONS: Record<Key, LucideIcon[]> = {
+const OWN: Record<Key, LucideIcon[]> = {
   basic: [Sword],
   'basic-hold': [Sword],
   'basic-mash': [Sword],
@@ -38,8 +40,43 @@ const ICONS: Record<Key, LucideIcon[]> = {
   assist: [Shield],
   switch: [ArrowLeftRight],
   chain: [Link],
-  'chain-skip': [Link2Off],
+  'chain-skip': [Link],
   wait: [Hourglass],
+}
+
+/** One of the game's skill-type icons (hotlinked from the wiki), or ours if it fails to load. */
+function SkillIcon({
+  src,
+  fallback: Own,
+  small,
+}: {
+  src: string
+  fallback: LucideIcon
+  small?: boolean
+}) {
+  const [failed, setFailed] = useState(false)
+  const size = small ? 18 : 22
+  if (failed) return <Own className={cn('shrink-0', small ? 'size-3.5' : 'size-4')} />
+  return (
+    // Plain <img>: the CDN serves pre-sized copies and rejects image proxies (see GameIcon).
+    // eslint-disable-next-line @next/next/no-img-element
+    <img
+      src={resized(src, size * 2)}
+      alt=""
+      width={size}
+      height={size}
+      loading="lazy"
+      decoding="async"
+      draggable={false}
+      ref={(el) => {
+        // Errors that happen before hydration never reach onError.
+        if (el?.complete && el.naturalWidth === 0) setFailed(true)
+      }}
+      onError={() => setFailed(true)}
+      className="shrink-0 object-contain select-none"
+      style={{ width: size, height: size }}
+    />
+  )
 }
 
 const HOLD = new Set<Key>(['basic-hold', 'ex-hold'])
@@ -76,20 +113,31 @@ function Mark({ input }: { input: Key }) {
 
 /** The drawing alone (icon + hold/mash mark), for the keycap and the legend. */
 function InputSymbol({ input }: { input: Key }) {
-  const icons = ICONS[input]
+  const official = INPUT_ICONS[input]
+  const own = OWN[input]
   return (
-    <span aria-hidden className="gap-0.5 inline-flex items-center">
-      {icons.map((Icon, i) => (
-        <Icon key={i} className={cn('shrink-0', i === 0 ? 'size-4' : 'size-3.5')} />
-      ))}
+    <span aria-hidden className="gap-0.5 relative inline-flex items-center">
+      {official
+        ? official.map((src, i) => (
+            <SkillIcon key={i} src={src} fallback={own[i] ?? own[0]!} small={i > 0} />
+          ))
+        : own.map((Icon, i) => (
+            <Icon key={i} className={cn('shrink-0', i === 0 ? 'size-4' : 'size-3.5')} />
+          ))}
+      {/* Skipping a Chain: the Chain icon, struck through. */}
+      {input === 'chain-skip' && (
+        <span className="inset-0 absolute grid place-items-center">
+          <span className="h-0.5 w-[130%] -rotate-45 bg-current" />
+        </span>
+      )}
       <Mark input={input} />
     </span>
   )
 }
 
 /**
- * One input of a rotation step as a keycap with our own icon (ADR 0019). The action's name is the
- * accessible text (and the tooltip on hover); `InputLegend` names every icon for a first read.
+ * One input of a rotation step as a keycap with the game's own skill icon (ADR 0019). The action's
+ * name is the accessible text (and the tooltip on hover); `InputLegend` names every icon.
  */
 export function InputGlyph({
   input,
@@ -162,9 +210,9 @@ export function InputLegend({ keys, className }: { keys: Iterable<Key>; classNam
   return (
     <details className={cn('group bg-surface-2 chamfer-sm', className)} data-testid="input-legend">
       <summary className="min-h-11 gap-2 px-4 text-sm font-semibold flex cursor-pointer list-none items-center focus-inset chamfer-sm [&::-webkit-details-marker]:hidden">
-        <span aria-hidden className="gap-1 flex items-center text-(--agent)">
-          <Sword className="size-4" />
-          <Sparkles className="size-4" />
+        <span aria-hidden className="gap-1 flex items-center">
+          <InputSymbol input="basic" />
+          <InputSymbol input="ex" />
         </span>
         {t('rotationLegend')}
         <ChevronDown

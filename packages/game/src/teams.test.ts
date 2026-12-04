@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import {
+  COMBO_KEYS,
   compareVersions,
   LOCALES,
   PHASE_KINDS,
@@ -14,6 +15,7 @@ import {
 import {
   agentsById,
   attributesById,
+  INPUT_ICONS,
   bangboo,
   bangbooById,
   buildsByAgent,
@@ -290,6 +292,16 @@ describe('team guides', () => {
               `${g.anchor}#${l.id}: ${means[locale]}`,
             ).toBeLessThanOrEqual(TERM_MAX)
       }
+  })
+
+  it('rotation inputs use the game’s icons, hotlinked from the wiki (never committed)', () => {
+    for (const [key, icons] of Object.entries(INPUT_ICONS)) {
+      expect(COMBO_KEYS, key).toContain(key)
+      for (const src of icons ?? []) expect(src, key).toMatch(WIKI)
+    }
+    // Every input the game has a button for gets its icon; the app draws only switch and wait.
+    const own = COMBO_KEYS.filter((key) => !INPUT_ICONS[key])
+    expect(own).toEqual(['switch', 'wait'])
   })
 
   it('every researched lineup has a rotation', () => {
