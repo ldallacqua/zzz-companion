@@ -4,8 +4,9 @@ import type { ReactNode } from 'react'
 import { useLocale, useTranslations } from 'next-intl'
 import { BookOpen, ChevronDown, CircleAlert, GitBranch, Settings2 } from 'lucide-react'
 import { Reveal, riseInSolid } from '@zzz/ui'
+import { rotationSteps } from '@zzz/core'
 import type { Lineup, Locale, Rotation, RotationPhase, RotationStep } from '@zzz/core'
-import { ComboLine } from './input-glyph'
+import { ComboLine, InputLegend } from './input-glyph'
 import { LineupIcon, useAgentName, type RosterView } from './team-card'
 import { InferenceNote } from './team-lineup'
 
@@ -19,7 +20,8 @@ function Label({ children }: { children: ReactNode }) {
 /**
  * How a lineup plays (ADR 0019): a setting to change first, the loop at a glance, then each phase
  * step by step (with the other ways it can go), the usual mistakes and the kit's terms. Steps name
- * the Agent on the field and the inputs as our own keycaps; texts are ours, without percentages.
+ * the Agent on the field and the inputs, as the game's skill icons (named in legends).
+ * Texts are ours, without percentages.
  */
 export function TeamRotation({ lineup, roster }: { lineup: Lineup; roster: RosterView | null }) {
   const t = useTranslations('teams')
@@ -54,6 +56,13 @@ export function TeamRotation({ lineup, roster }: { lineup: Lineup; roster: Roste
 
       {/* Our own call is said before the loop, not after the reader has played it. */}
       <InferenceNote inferred={rotation.inferred} confirmInGame={rotation.confirmInGame} />
+
+      {/* Before the first icon, so a first read can open it; each phase repeats its own below. */}
+      <InputLegend
+        keys={[...rotation.summary, ...rotationSteps(rotation)].flatMap((s) =>
+          s.combo.map((c) => c.key),
+        )}
+      />
 
       <RunSheet rotation={rotation} roster={roster} />
 
@@ -181,6 +190,13 @@ function PhaseCard({ phase, roster }: { phase: RotationPhase; roster: RosterView
                 </ul>
               </div>
             )}
+            {/* Mid-fight the reader is here, screens below the top legend: this phase's icons. */}
+            <InputLegend
+              keys={[...phase.steps, ...phase.branches.flatMap((b) => b.steps)].flatMap((s) =>
+                s.combo.map((c) => c.key),
+              )}
+              className="mt-4"
+            />
           </div>
         </div>
       </div>

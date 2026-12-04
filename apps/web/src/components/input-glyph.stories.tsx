@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/nextjs-vite'
 import { expect } from 'storybook/test'
 import { COMBO_KEYS } from '@zzz/core'
-import { ComboLine, InputGlyph } from './input-glyph'
+import { ComboLine, InputGlyph, InputLegend } from './input-glyph'
 
 const meta = {
   title: 'Teams/InputGlyph',
@@ -13,10 +13,22 @@ const meta = {
 export default meta
 type Story = StoryObj<typeof meta>
 
-/** One input as our own keycap: the action's name, never the game's button art. */
+/** One input as the game's own skill icon (hotlinked), no box; the name is its text. */
 export const Default: Story = {
-  play: async ({ canvas }) => {
-    await expect(canvas.getByText('EX')).toBeVisible()
+  play: async ({ canvasElement }) => {
+    const key = canvasElement.querySelector('kbd')!
+    await expect(key).toHaveTextContent('EX')
+    await expect(key).toHaveAttribute('title', 'EX')
+    // The game's icon, or ours in its place if the wiki can't be reached.
+    await expect(key.querySelector('img, svg')).toBeInTheDocument()
+  },
+}
+
+/** A hold keeps the move's icon and adds a charge bar. */
+export const Hold: Story = {
+  args: { input: { key: 'basic-hold' } },
+  play: async ({ canvasElement }) => {
+    await expect(canvasElement.querySelector('kbd')).toHaveTextContent('Hold Basic')
   },
 }
 
@@ -31,7 +43,8 @@ export const Repeated: Story = {
 
 /**
  * Every input a rotation can name. EX and the Ultimate stand out (they spend energy and Decibels);
- * Wait and Skip Chain are dashed, since you don't press them.
+ * holds add a charge bar, a mash three taps; Wait and Skip Chain are dashed, since you don't press
+ * them.
  */
 export const AllInputs: Story = {
   render: () => (
@@ -45,6 +58,9 @@ export const AllInputs: Story = {
     await expect(canvasElement.querySelectorAll('[data-key]')).toHaveLength(COMBO_KEYS.length)
     await expect(canvasElement.querySelector('[data-key="wait"]')!.tagName).toBe('SPAN')
     await expect(canvasElement.querySelector('[data-key="basic"]')!.tagName).toBe('KBD')
+    // Every input has an icon (the game's, or ours for switch and wait).
+    for (const key of canvasElement.querySelectorAll('[data-key]'))
+      await expect(key.querySelector('img, svg')).toBeInTheDocument()
   },
 }
 
@@ -58,5 +74,31 @@ export const Combo: Story = {
   play: async ({ canvas }) => {
     const list = canvas.getByRole('list', { name: 'Inputs, in order' })
     await expect(list.querySelectorAll('li')).toHaveLength(4)
+  },
+}
+
+/** The legend names each icon a rotation uses, folded until opened. */
+export const Legend: Story = {
+  render: () => <InputLegend keys={['ultimate', 'basic', 'ex', 'basic', 'dodge-counter']} />,
+  play: async ({ canvas, canvasElement, userEvent }) => {
+    await userEvent.click(canvas.getByText('What the icons mean'))
+    const items = canvasElement.querySelectorAll('li')
+    // Each once, in a fixed order (not the order they were met).
+    await expect([...items].map((li) => li.textContent)).toEqual([
+      'Basic',
+      'EX',
+      'Ultimate',
+      'Dodge Counter',
+    ])
+    await expect(canvas.getByText('Dodge Counter')).toBeVisible()
+  },
+}
+
+export const LegendPortuguese: Story = {
+  globals: { locale: 'pt-BR' },
+  render: () => <InputLegend keys={['basic-hold', 'assist', 'chain-skip']} />,
+  play: async ({ canvas, userEvent }) => {
+    await userEvent.click(canvas.getByText('O que significam os ícones'))
+    await expect(canvas.getByText('Segurar Básico')).toBeVisible()
   },
 }

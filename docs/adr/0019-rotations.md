@@ -1,4 +1,4 @@
-# ADR 0019 — Rotations live in the lineup, as steps with keycaps
+# ADR 0019 — Rotations live in the lineup, as steps with the game's input icons
 
 - Status: accepted
 - Date: 2026-12-04
@@ -26,10 +26,21 @@ Agent's build: the same Sunbringer burst follows a different setup with Roxy, Ni
    with steps, up to three `branches` ("Already at 120 Wishfire?") and tips, then up to six
    `mistakes` and the kit's `terms`. A step names the Agent on the field, its inputs and one line of
    text; it can carry `inferred` / `confirmInGame` like any researched item.
-3. **Inputs are data, drawn by us.** `COMBO_KEYS` (Basic, Hold Basic, EX, Ultimate, Parry, Chain,
-   Skip Chain…) with an optional count render as keycaps (`InputGlyph`) labelled with the action's
-   name in each locale, never the game's button art (hard rule 6). EX and the Ultimate are tinted,
-   since they spend energy and Decibels.
+3. **Inputs are data, drawn with the game's icons.** `COMBO_KEYS` (Basic, Hold Basic, EX,
+   Ultimate, Parry, Chain, Skip Chain…) with an optional count render as icons (`InputGlyph`)
+   showing the game's own skill-type icons (the ones on each Agent's Skills screen: Basic Attack,
+   Special Attack, EX Special Attack, Ultimate, Chain Attack, Assist, Dodge), hotlinked from the
+   wiki CDN like the rest of the art and never committed (hard rule 6). `INPUT_ICONS` in
+   `@zzz/game` maps each input to its icons; a hold keeps the move's icon and adds a charge bar, a
+   mash three taps, Skip Chain strikes the Chain icon through, and a Dodge Counter is Dodge then
+   Basic. The game has no icon for switching or waiting, so those two are ours, and ours stand in
+   for any icon the CDN can't serve. The game draws the Ultimate and the Chain Attack with the same
+   icon, so the Ultimate uses its coloured version. The icons stand alone, as in the game, with no box; our marks and the count are tinted lime for EX and orange for the Ultimate, since
+   they spend energy and Decibels. The action's name in each locale is each icon's text for
+   screen readers and its tooltip, and folded legends name the icons: one above the loop for the whole rotation, and one at the
+   foot of each phase card for that phase (where the reader is mid-fight), since tooltips don't
+   show on touch screens. Hold is a half-charged meter, so it never reads as a minus sign. (Shipped first as written names, then as generic icons of our own; the owner asked for the
+   icons players already know from the game.)
 4. **Same rules as the rest of the guide**: our words, no "%" (kit thresholds such as 120 Wishfire
    or 40 s are fine), each line ≤ `ROTATION_LINE_MAX` (140) and each term ≤ `TERM_MAX` (180),
    steps played only by the lineup's Agents, phases in fight order, no site named on the page.
