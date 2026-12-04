@@ -14,20 +14,30 @@ They are **notes, not app data**. Nothing in `apps/` or `packages/` reads them. 
 groundwork for the planned [Teams](../features/teams.md) feature, rotations and the pull advisor.
 When those features are built, take the picks from here and re-check them; don't copy the notes.
 
-| File                           | What it is                                                                         |
-| ------------------------------ | ---------------------------------------------------------------------------------- |
-| `sunbringer-team-3.4.pt-BR.md` | Sunbringer team, rotation, W-Engines, Drive Discs, pulls and upgrades (3.4, pt-BR) |
-| `sunbringer-team-3.4.en.md`    | The same note in English                                                           |
-| `AGENTS.md`                    | This guide                                                                         |
+Each game version has one overview note, one note per team and one note for banners and events.
+Every note exists in pt-BR and in English (`.pt-BR.md` and `.en.md`).
 
-Name new notes `<topic>-<game version>.<locale>.md`, for example `ellen-team-3.5.en.md`.
+| File (both locales)        | What it is                                                                        |
+| -------------------------- | --------------------------------------------------------------------------------- |
+| `overview-3.4.*.md`        | Start here: the teams at a glance, what to do now, Shiyu/Deadly Assault, roster   |
+| `sunbringer-team-3.4.*.md` | Sunbringer's team: Bangboo, order, rotation, W-Engines, Drive Discs, upgrades     |
+| `jane-team-3.4.*.md`       | Jane Doe's team, with the same sections as the Sunbringer note                    |
+| `banners-3.4.*.md`         | The top-up event (Filmgoer Thank-You Gift) and whether any banner is worth a pull |
+| `AGENTS.md`                | This guide                                                                        |
+
+Name new notes `<topic>-<game version>.<locale>.md`, for example `ellen-team-3.5.en.md`. Add every
+new note to the navigation line at the top of the other notes of its version.
+
+The owner also keeps a Claude Doc with one tab per note. When the doc changes, mirror it here in the
+same change: one note per tab, cross-references to tabs become links to notes, and each note gets
+its own "Sources" section.
 
 ## The research method
 
 ### 1. Start from the owner's roster
 
 Every recommendation depends on which Agents the owner has and at what Mindscape. Use the "Your
-Agents" table of the latest note, or ask the owner for an updated list. Never recommend a team
+Agents" table of the latest overview note, or ask the owner for an updated list. Never recommend a team
 without checking that each member is owned; when one is missing, say so and say how to get them.
 
 ### 2. Read the primary source
@@ -62,6 +72,9 @@ Practical tips from earlier research, with the built-in browser:
   around it. Use another source and say so.
 - Search-engine summaries can be stale or invented. Open the page and read it before citing it.
 
+Prydwen covers no Bangboo. For Bangboo, use Game8's Bangboo pages (each lists the team condition
+for its bonus and how to get it) and Fandom for the pt-BR names.
+
 ### 3. Cross-check every claim
 
 Check each recommendation in at least one more source:
@@ -88,7 +101,24 @@ owner should do, and suggest a test in the game when it can settle the question.
   banner or event you mention.
 - Write the day you opened the pages in the note ("All pages were opened on …").
 
-### 5. Say what you inferred
+### 5. Check every way to upgrade
+
+Before writing "How to improve", go through every progression system, not only the gacha. In the
+3.4 research the first answer missed the Potential Archive, and the owner had to point it out.
+
+| System                | Where                                     | What it gives                                                     |
+| --------------------- | ----------------------------------------- | ----------------------------------------------------------------- |
+| Potential (Vision)    | Logistics Shop › Potential Archive        | Level I unlocks a reworked kit; II–VI add stats. Not a Mindscape. |
+| Mindscapes            | Limited banners; Collectible Exchange     | Agent copies. The Exchange takes Special Invitation Letters.      |
+| W-Engines             | Banners; Collectible Exchange; Box Galaxy | Signature W-Engines for Microcontroller Units; A-Ranks for chips  |
+| Bangboo               | Bangboo banner; events; Withered Domain   | Team bonuses with conditions (attribute, faction, specialty)      |
+| Skills, levels, discs | Materials, Drive Disc farming             | Usually the cheapest gains; list them first                       |
+
+Check which of the owner's Agents each system covers (in 3.4, Potential Silhouettes were sold for
+Jane, Ellen, Harumasa and Nekomata among the owned Agents) and give the currency and how fast it
+comes in (Daily Performance: up to 1,000 a week from Ridu Weekly, per Fandom).
+
+### 6. Say what you inferred
 
 Anything not stated by a source is an inference: label it ("in my assessment", "this is my
 deduction"). Examples from 3.4: putting Robin in the first team slot so she starts on the field,
@@ -101,6 +131,11 @@ screen), say so and ask the owner to check.
 The owner reads these notes to play better, and asked for explanations a beginner can follow.
 
 - **Answer first.** Each section opens with the conclusion in one or two sentences.
+- **Every team note has the same sections, in this order:** The team (with a Bangboo table), Team
+  order, Step-by-step rotation, W-Engines: which to use and how to get them, Drive Discs, Skill
+  priority, How to improve (a "Free" list, then a "With Polychromes" table), Comparison with other
+  sites, Sources. The owner asked for this consistency: when a topic doesn't apply to a team, keep
+  the item and say so (Sunbringer's team has no Agent with Potential).
 - **Plain language.** Short sentences. Explain every game term the first time, or in a glossary
   table (the Sunbringer note has one).
 - **Rotations step by step.** Numbered steps, what to press, when, and why. Add a list of common
@@ -130,7 +165,7 @@ At each new game version, or when the owner asks:
    re-check what the note takes from it.
 3. Update the owner's roster if they send a new one.
 4. Revisit the open questions below.
-5. Update both locales in the same change, and the date line at the top.
+5. Update both locales in the same change, and the date line at the top of every note.
 
 Open questions from the 3.4 research (December 3, 2026):
 
@@ -140,6 +175,12 @@ Open questions from the 3.4 research (December 3, 2026):
 - Box Galaxy: Game8 lists 10 Reinforced components on top of 18,000 Dennies and 6 W-Engine Chips;
   Fandom doesn't.
 - Nicole's Drive Discs: Prydwen (Moonlight Lullaby) and Game8 (Swing Jazz) disagree.
+- Potential levels: the roster doesn't record them. Ask the owner for Jane's, Ellen's, Harumasa's
+  and Nekomata's current Potential level.
+- Ju Fufu got Potential in 3.4, but Fandom's Potential Archive list doesn't include her yet.
+  Confirm in the client before recommending her Silhouettes.
+- Collectible Exchange: Fandom lists Jane, Lycaon, Koleda, Qingyi, Burnice, Nekomata, Soldier 11,
+  Rina and Grace for Special Invitation Letters. Confirm the list in the client.
 
 ## Definition of done for a note
 
