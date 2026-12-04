@@ -16,17 +16,23 @@ const tone = (key: ComboKey['key']) =>
       ? 'border-primary/60 text-primary'
       : 'border-border-strong text-foreground'
 
+/** Not a button press (wait a beat, let a Chain prompt pass): dashed, so it never reads as a key. */
+const NOT_A_PRESS = new Set<ComboKey['key']>(['wait', 'chain-skip'])
+
 /**
  * One input of a rotation step as a keycap of our own drawing (ADR 0019): the action's name, never
  * the game's button art, so it reads the same on any device and in any key layout.
  */
 export function InputGlyph({ input, className }: { input: ComboKey; className?: string }) {
   const t = useTranslations('teams.key')
+  const press = !NOT_A_PRESS.has(input.key)
+  // Sized as the step's main content (the reader looks for it first), not as metadata.
+  const Tag = press ? 'kbd' : 'span'
   return (
-    <kbd
+    <Tag
       className={cn(
-        'min-h-6 gap-1 px-1.5 font-semibold inline-flex items-center border border-b-2 bg-surface-2 font-mono text-[0.66rem] tracking-[0.08em] whitespace-nowrap uppercase',
-        tone(input.key),
+        'min-h-7 gap-1 px-2 text-xs font-semibold sm:min-h-8 inline-flex items-center border bg-surface-2 font-mono tracking-[0.06em] whitespace-nowrap uppercase',
+        press ? cn('border-b-2', tone(input.key)) : 'border-dashed border-border-strong text-muted',
         className,
       )}
       data-key={input.key}
@@ -40,7 +46,7 @@ export function InputGlyph({ input, className }: { input: ComboKey; className?: 
           <span className="sr-only">{t('times', { count: input.times })}</span>
         </>
       )}
-    </kbd>
+    </Tag>
   )
 }
 
@@ -51,13 +57,13 @@ export function ComboLine({ combo, className }: { combo: ComboKey[]; className?:
   return (
     <ol
       aria-label={t('comboLabel')}
-      className={cn('gap-x-1 gap-y-1.5 flex flex-wrap items-center', className)}
+      className={cn('gap-x-1.5 gap-y-2 flex flex-wrap items-center', className)}
       data-testid="combo"
     >
       {combo.map((input, i) => (
-        <li key={`${input.key}-${i}`} className="gap-x-1 flex items-center">
+        <li key={`${input.key}-${i}`} className="gap-x-1.5 flex items-center">
           <InputGlyph input={input} />
-          {i < combo.length - 1 && <ChevronRight aria-hidden className="size-3 text-subtle" />}
+          {i < combo.length - 1 && <ChevronRight aria-hidden className="size-3.5 text-subtle" />}
         </li>
       ))}
     </ol>

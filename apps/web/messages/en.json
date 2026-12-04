@@ -425,6 +425,7 @@
     "rotationTips": "Keep in mind",
     "rotationMistakes": "Common mistakes",
     "rotationTerms": "What the terms mean",
+    "rotationIf": "If",
     "comboLabel": "Inputs, in order",
     "phase": {
       "opener": "Start of the fight",
@@ -445,7 +446,7 @@
       "switch": "Switch",
       "chain": "Chain",
       "chain-skip": "Skip Chain",
-      "wait": "Pause",
+      "wait": "Wait",
       "times": "{count, plural, other {, # times}}"
     },
     "builds": "Builds for this team",

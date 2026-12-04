@@ -1,5 +1,13 @@
 import type { TeamGuideInput } from '@zzz/core'
-import { anbyDaze, anbyNoEnergy, anbyTips, k, nicoleDefCut, nicoleRefresh } from './rotation-parts'
+import {
+  anbyDaze,
+  anbyNoEnergy,
+  anbyTips,
+  beforeStunWhen,
+  k,
+  nicoleDefCut,
+  nicoleRefresh,
+} from './rotation-parts'
 
 /**
  * Jane Doe's teams (research: docs/research/jane-team-3.4.*.md, and Game8's three Jane teams).
@@ -68,8 +76,8 @@ const janeFinish = {
   agent: 'jane',
   combo: [k('ex'), k('ultimate')],
   text: t(
-    'Finish on Jane: her EX and, if it’s ready, her Ultimate.',
-    'Termine na Jane: o EX e, se estiver pronta, a Ultimate.',
+    'Finish with her EX and, if it’s ready, her Ultimate.',
+    'Termine com o EX dela e, se estiver pronta, a Ultimate.',
   ),
 }
 const noPlainSpecial = t(
@@ -87,10 +95,6 @@ const janeMistakes = {
     'Gastar o EX da Jane fora do Passion State.',
   ),
   special: t('Using Jane’s plain Special.', 'Usar o Especial comum da Jane.'),
-  proficiency: t(
-    'Too little Anomaly Proficiency on Jane: below 375 in combat, Assault doesn’t always crit.',
-    'Pouca Proficiência de Anomalia na Jane: abaixo de 375 em combate, o Assault nem sempre dá crítico.',
-  ),
 }
 const janeTerms = [
   {
@@ -157,16 +161,16 @@ const sethRotation = {
           agent: 'seth',
           combo: [k('switch'), k('ex'), k('basic-hold')],
           text: t(
-            'Whenever Seth has 80 energy: EX, then hold Basic. Jane comes back with a shield and Anomaly Proficiency.',
-            'Sempre que o Seth tiver 80 de energia: EX e segure o Básico. A Jane volta com escudo e Proficiência de Anomalia.',
+            'Whenever he has 80 energy: EX, then hold Basic. Jane comes back with a shield and Anomaly Proficiency.',
+            'Sempre que ele tiver 80 de energia: EX e segure o Básico. A Jane volta com escudo e Proficiência de Anomalia.',
           ),
         },
         {
           agent: 'yuzuha',
           combo: [k('assist'), k('ex'), k('switch')],
           text: t(
-            'Every 40 s, as the enemy attacks, switch to Yuzuha to parry, use her EX or Ultimate, and Quick Assist back.',
-            'A cada 40 s, quando o inimigo atacar, troque para a Yuzuha para aparar, use o EX ou a Ultimate e volte pela Assistência Rápida.',
+            'Every 40 s, as the enemy attacks, switch to her to parry, use her EX or Ultimate, and Quick Assist back.',
+            'A cada 40 s, quando o inimigo atacar, troque para ela para aparar, use o EX ou a Ultimate e volte pela Assistência Rápida.',
           ),
         },
       ],
@@ -212,7 +216,6 @@ const sethRotation = {
       'Ficar no Seth: ele só precisa do EX e do Básico segurado.',
     ),
     janeMistakes.special,
-    janeMistakes.proficiency,
   ],
   terms: [
     ...janeTerms,
@@ -282,8 +285,8 @@ const premiumRotation = {
           agent: 'velina',
           combo: [k('switch'), k('ex')],
           text: t(
-            'Swap Velina in for an EX: it builds Windbloom, Daze and Wind Anomaly.',
-            'Troque para a Velina para um EX: junta Windbloom, Atordoamento e Anomalia de Vento.',
+            'Swap her in for an EX: it builds Windbloom, Daze and Wind Anomaly.',
+            'Troque para ela para um EX: junta Windbloom, Atordoamento e Anomalia de Vento.',
           ),
         },
         {
@@ -298,8 +301,8 @@ const premiumRotation = {
           agent: 'remielle',
           combo: [k('switch'), k('ex-hold'), k('switch')],
           text: t(
-            'Remielle’s gauge full: switch to her, hold EX or Special, then switch out at the Quick Assist.',
-            'Barra da Remielle cheia: troque para ela, segure o EX ou o Especial e saia na Assistência Rápida.',
+            'Her gauge full: switch to her, hold EX or Special, then switch out at the Quick Assist.',
+            'Barra dela cheia: troque para ela, segure o EX ou o Especial e saia na Assistência Rápida.',
           ),
         },
         {
@@ -332,16 +335,16 @@ const premiumRotation = {
           agent: 'jane',
           combo: [k('chain')],
           text: t(
-            'Pick Jane in the Chain Attacks: Velina’s does little, and Remielle’s skips her Assist.',
-            'Escolha a Jane nos Ataques em Cadeia: o da Velina faz pouco, e o da Remielle pula a Assistência dela.',
+            'In the Chain Attacks, pick her: Velina’s does little, and Remielle’s skips her Assist.',
+            'Nos Ataques em Cadeia, escolha ela: o da Velina faz pouco, e o da Remielle pula a Assistência dela.',
           ),
         },
         {
           agent: 'remielle',
           combo: [k('ultimate'), k('basic-hold')],
           text: t(
-            'If Remielle’s Ultimate came up just before the Stun, save it for now, then hold Basic.',
-            'Se a Ultimate da Remielle ficou pronta pouco antes do Atordoamento, guarde para agora e segure o Básico.',
+            'Ultimate ready just before the Stun? Use it now, then hold Basic.',
+            'A Ultimate ficou pronta pouco antes do Atordoamento? Use agora e segure o Básico.',
           ),
         },
         janeFinish,
@@ -360,7 +363,6 @@ const premiumRotation = {
       'Trocar para a Remielle com a barra acima de 90: sai o Básico segurado mais fraco.',
     ),
     janeMistakes.special,
-    janeMistakes.proficiency,
   ],
   terms: [
     ...janeTerms,
@@ -430,7 +432,7 @@ const freeRotation = {
     {
       id: 'stun',
       kind: 'stun' as const,
-      when: stunWhen,
+      when: beforeStunWhen,
       steps: [
         nicoleDefCut('Jane', 'a Jane'),
         {
@@ -446,7 +448,7 @@ const freeRotation = {
       tips: [nicoleRefresh, lowGaugeOk],
     },
   ],
-  mistakes: [janeMistakes.exOutside, janeMistakes.special, janeMistakes.proficiency],
+  mistakes: [janeMistakes.exOutside, janeMistakes.special],
   terms: janeTerms,
   inferred: true,
   confirmInGame: t(

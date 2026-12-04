@@ -219,6 +219,7 @@ function OpenTeam({
           icon={Gamepad2}
           lede={t('rotationLede')}
           testId="team-rotation"
+          reveal={false}
         >
           <TeamRotation lineup={lineup} roster={roster} />
         </Section>

@@ -40,15 +40,20 @@ export function TeamRotation({ lineup, roster }: { lineup: Lineup; roster: Roste
         >
           <Settings2 className="mt-0.5 size-4 shrink-0 text-warning" aria-hidden />
           <div>
-            <p className="text-sm font-semibold">{t('rotationBefore')}</p>
+            <h3 className="font-mono text-[0.64rem] tracking-[0.14em] text-warning uppercase">
+              {t('rotationBefore')}
+            </h3>
             {rotation.before.map((line) => (
-              <p key={line.en} className="mt-1 text-sm text-muted">
+              <p key={line.en} className="mt-1 text-sm text-foreground">
                 {line[locale]}
               </p>
             ))}
           </div>
         </div>
       )}
+
+      {/* Our own call is said before the loop, not after the reader has played it. */}
+      <InferenceNote inferred={rotation.inferred} confirmInGame={rotation.confirmInGame} />
 
       <RunSheet rotation={rotation} roster={roster} />
 
@@ -84,7 +89,7 @@ export function TeamRotation({ lineup, roster }: { lineup: Lineup; roster: Roste
               aria-hidden
             />
           </summary>
-          <dl className="gap-x-6 gap-y-3 px-4 pb-4 text-sm sm:grid-cols-[minmax(9rem,auto)_1fr] grid">
+          <dl className="gap-x-6 gap-y-3 px-4 pt-1 pb-4 text-sm sm:grid-cols-[minmax(9rem,auto)_1fr] grid">
             {rotation.terms.map((term) => (
               <div key={term.term.en} className="sm:col-span-2 sm:grid-cols-subgrid grid">
                 <dt className="font-semibold">{term.term[locale]}</dt>
@@ -94,8 +99,6 @@ export function TeamRotation({ lineup, roster }: { lineup: Lineup; roster: Roste
           </dl>
         </details>
       )}
-
-      <InferenceNote inferred={rotation.inferred} confirmInGame={rotation.confirmInGame} />
     </div>
   )
 }
@@ -138,33 +141,47 @@ function PhaseCard({ phase, roster }: { phase: RotationPhase; roster: RosterView
   return (
     <Reveal variants={riseInSolid}>
       <div className="bg-border p-px chamfer-sm" data-testid={`rotation-phase-${phase.kind}`}>
-        <div className="p-4 bg-surface chamfer-sm">
-          <h3 className="text-xl display">{t(`phase.${phase.kind}`)}</h3>
-          {phase.when && <p className="mt-0.5 text-sm text-muted">{phase.when[locale]}</p>}
-          <Steps steps={phase.steps} roster={roster} className="mt-4" />
-          {phase.branches.map((branch) => (
+        <div className="bg-surface chamfer-sm">
+          {/* The burst is the loop's payoff: hazard tape marks it, static (no motion). */}
+          {phase.kind === 'stun' && (
             <div
-              key={branch.when.en}
-              className="mt-4 p-3 border-l-2 border-(--agent) bg-surface-2"
-              data-testid="rotation-branch"
-            >
-              <p className="gap-2 text-sm font-semibold flex items-start">
-                <GitBranch className="mt-0.5 size-4 shrink-0 text-(--agent)" aria-hidden />
-                {branch.when[locale]}
-              </p>
-              <Steps steps={branch.steps} roster={roster} className="mt-3" />
-            </div>
-          ))}
-          {phase.tips.length > 0 && (
-            <div className="mt-4">
-              <Label>{t('rotationTips')}</Label>
-              <ul className="mt-1 space-y-1 text-sm pl-5 max-w-[70ch] list-disc text-muted">
-                {phase.tips.map((tip) => (
-                  <li key={tip.en}>{tip[locale]}</li>
-                ))}
-              </ul>
-            </div>
+              aria-hidden
+              className="h-1.5 hazard [--hazard-color:var(--color-accent)] [--hazard-size:8px]"
+            />
           )}
+          <div className="p-4">
+            <h3 className="text-xl display">{t(`phase.${phase.kind}`)}</h3>
+            {phase.when && <p className="mt-0.5 text-sm text-muted">{phase.when[locale]}</p>}
+            <Steps steps={phase.steps} roster={roster} className="mt-4" />
+            {phase.branches.map((branch) => (
+              <div
+                key={branch.when.en}
+                className="mt-4 p-3 border-l-2 border-info/70 bg-surface-2"
+                data-testid="rotation-branch"
+              >
+                <p className="gap-2 text-sm font-semibold flex items-start">
+                  <GitBranch className="mt-0.5 size-4 shrink-0 text-info" aria-hidden />
+                  <span>
+                    <span className="mr-1.5 font-mono text-[0.64rem] tracking-[0.14em] text-info uppercase">
+                      {t('rotationIf')}
+                    </span>
+                    {branch.when[locale]}
+                  </span>
+                </p>
+                <Steps steps={branch.steps} roster={roster} className="mt-3" />
+              </div>
+            ))}
+            {phase.tips.length > 0 && (
+              <div className="mt-4">
+                <Label>{t('rotationTips')}</Label>
+                <ul className="mt-1 space-y-1 text-sm pl-5 max-w-[70ch] list-disc text-muted">
+                  {phase.tips.map((tip) => (
+                    <li key={tip.en}>{tip[locale]}</li>
+                  ))}
+                </ul>
+              </div>
+            )}
+          </div>
         </div>
       </div>
     </Reveal>
@@ -185,30 +202,40 @@ function Steps({
   const nameOf = useAgentName(roster)
   return (
     <ol className={className}>
-      {steps.map((step) => (
-        <li
-          key={step.text.en}
-          className="gap-3 py-3 first:pt-0 flex items-start border-t border-border first:border-t-0"
-        >
-          <LineupIcon agentId={step.agent} roster={roster} size="sm" />
-          <div className="min-w-0">
-            <p className="text-sm">
-              <span className="font-semibold">{nameOf(step.agent)}</span>
-              <span aria-hidden className="text-subtle">
-                {' · '}
-              </span>
-              <span className="sr-only">: </span>
-              {step.text[locale]}
-            </p>
-            <ComboLine combo={step.combo} className="mt-1.5" />
-            <InferenceNote
-              inferred={step.inferred}
-              confirmInGame={step.confirmInGame}
-              className="mt-1"
-            />
-          </div>
-        </li>
-      ))}
+      {steps.map((step, i) => {
+        // The icon marks who is on the field; it's drawn only when that changes.
+        const same = steps[i - 1]?.agent === step.agent
+        return (
+          <li
+            key={step.text.en}
+            className="gap-3 py-3 first:pt-0 flex items-start border-t border-border first:border-t-0"
+          >
+            {same ? (
+              <span aria-hidden className="size-10 shrink-0" />
+            ) : (
+              <LineupIcon agentId={step.agent} roster={roster} size="sm" />
+            )}
+            <div className="min-w-0">
+              <p className="text-sm max-w-[70ch]">
+                <span className={same ? 'sr-only' : 'font-semibold'}>{nameOf(step.agent)}</span>
+                {!same && (
+                  <span aria-hidden className="text-subtle">
+                    {' · '}
+                  </span>
+                )}
+                <span className="sr-only">: </span>
+                {step.text[locale]}
+              </p>
+              <ComboLine combo={step.combo} className="mt-1.5" />
+              <InferenceNote
+                inferred={step.inferred}
+                confirmInGame={step.confirmInGame}
+                className="mt-1"
+              />
+            </div>
+          </li>
+        )
+      })}
     </ol>
   )
 }

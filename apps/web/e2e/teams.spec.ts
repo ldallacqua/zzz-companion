@@ -122,9 +122,9 @@ test.describe('Teams', () => {
   test('the rotation reads in pt-BR, keys included', async ({ page }) => {
     await open(page, '/pt-BR/teams/jane/#seth')
     const rotation = page.getByTestId('team-rotation')
-    await expect(rotation.getByRole('heading', { name: 'O ciclo num relance' })).toBeVisible()
+    await expect(rotation.getByRole('heading', { name: 'O ciclo em resumo' })).toBeVisible()
     await expect(rotation.locator('kbd', { hasText: 'Segurar Básico' }).first()).toBeVisible()
-    await rotation.getByText('O que os termos querem dizer').click()
+    await rotation.getByText('O que significam os termos').click()
     await expect(rotation.getByText('Salchow Jump', { exact: true })).toBeVisible()
   })
 

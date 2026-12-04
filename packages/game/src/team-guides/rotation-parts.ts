@@ -15,8 +15,8 @@ export const anbyDaze: RotationStepInput = {
   agent: 'anby',
   combo: [k('basic', 3), k('ex'), k('basic')],
   text: t(
-    'Switch to Anby to fill Daze: Basic 3 times, EX, then Basic again for Thunderbolt.',
-    'Troque para a Anby para encher o Atordoamento: Básico 3 vezes, EX e Básico de novo para o Thunderbolt.',
+    'Switch to her to fill the Daze bar: Basic 3 times, EX, then Basic again for Thunderbolt.',
+    'Troque para ela para encher o Atordoamento: Básico 3 vezes, EX e Básico de novo para o Thunderbolt.',
   ),
 }
 export const anbyNoEnergy: RotationStepInput = {
@@ -43,10 +43,15 @@ export const nicoleDefCut = (back: string, backPt: string): RotationStepInput =>
   agent: 'nicole',
   combo: [k('switch'), k('ex'), k('switch')],
   text: t(
-    `Daze almost full: switch to Nicole, use her EX and go back to ${back}. Her field cuts DEF.`,
-    `Atordoamento quase cheio: troque para a Nicole, use o EX e volte para ${backPt}. O campo dela reduz a DEF.`,
+    `Daze almost full: switch to her, use her EX and go back to ${back}. Her field cuts DEF.`,
+    `Atordoamento quase cheio: troque para ela, use o EX e volte para ${backPt}. O campo dela reduz a DEF.`,
   ),
 })
+/** With Nicole, the burst starts a moment before the Stun: her DEF cut must already be down. */
+export const beforeStunWhen = t(
+  'From just before the Stun until it ends',
+  'De pouco antes do Atordoamento até o fim dele',
+)
 export const nicoleRefresh = t(
   'If Nicole’s DEF cut runs out mid-Stun, use her EX again or pick her in a Chain Attack.',
   'Se a redução de DEF da Nicole acabar no meio do Atordoamento, use o EX dela de novo ou escolha ela num Ataque em Cadeia.',

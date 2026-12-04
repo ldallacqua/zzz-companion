@@ -29,7 +29,10 @@ export const Repeated: Story = {
   },
 }
 
-/** Every input a rotation can name; the ones that spend energy or Decibels stand out. */
+/**
+ * Every input a rotation can name. EX and the Ultimate stand out (they spend energy and Decibels);
+ * Wait and Skip Chain are dashed, since you don't press them.
+ */
 export const AllInputs: Story = {
   render: () => (
     <div className="gap-2 flex flex-wrap">
@@ -39,7 +42,9 @@ export const AllInputs: Story = {
     </div>
   ),
   play: async ({ canvasElement }) => {
-    await expect(canvasElement.querySelectorAll('kbd')).toHaveLength(COMBO_KEYS.length)
+    await expect(canvasElement.querySelectorAll('[data-key]')).toHaveLength(COMBO_KEYS.length)
+    await expect(canvasElement.querySelector('[data-key="wait"]')!.tagName).toBe('SPAN')
+    await expect(canvasElement.querySelector('[data-key="basic"]')!.tagName).toBe('KBD')
   },
 }
 

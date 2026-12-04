@@ -1,5 +1,13 @@
 import type { RotationStepInput, TeamGuideInput } from '@zzz/core'
-import { anbyDaze, anbyNoEnergy, anbyTips, k, nicoleDefCut, nicoleRefresh } from './rotation-parts'
+import {
+  anbyDaze,
+  anbyNoEnergy,
+  anbyTips,
+  beforeStunWhen,
+  k,
+  nicoleDefCut,
+  nicoleRefresh,
+} from './rotation-parts'
 
 /**
  * Sunbringer's teams (research: docs/research/sunbringer-team-3.4.*.md). Picks and standings
@@ -150,8 +158,8 @@ const opener = {
       agent: 'robin',
       combo: [k('ultimate')],
       text: t(
-        'Robin starts on the field with full Decibels when Sunbringer is in the team: use her Ultimate at once.',
-        'A Robin começa em campo com os Decibéis cheios quando a Alvorada está na equipe: use a Ultimate dela já.',
+        'She starts on the field with full Decibels when Sunbringer is in the team: use her Ultimate at once.',
+        'Ela começa em campo com os Decibéis cheios quando a Alvorada está na equipe: use a Ultimate dela logo de cara.',
       ),
     },
     {
@@ -184,8 +192,8 @@ const robinStarglow = {
   agent: 'robin',
   combo: [k('switch'), k('switch')],
   text: t(
-    'When Robin’s Starglow bar is full, switch to her, then take her Quick Assist back to Sunbringer.',
-    'Quando a barra Starglow da Robin encher, troque para ela e use a Assistência Rápida para voltar à Alvorada.',
+    'When her Starglow bar is full, switch to her, then take her Quick Assist back to Sunbringer.',
+    'Quando a barra Starglow dela encher, troque para ela e use a Assistência Rápida para voltar à Alvorada.',
   ),
 }
 const stunGoal = {
@@ -253,7 +261,7 @@ const burstSteps: RotationStepInput[] = [
     combo: [k('chain-skip'), k('basic-hold')],
     text: t(
       'Skip the next Chain. Hold Basic for the Enhanced Basic, which makes the Wishcore; keep holding.',
-      'Pule a próxima Cadeia. Segure o Básico para o Enhanced Basic, que gera o Wishcore; continue segurando.',
+      'Pule a próxima Cadeia. Segure o Básico (o Enhanced Basic), que gera o Wishcore; continue segurando.',
     ),
   },
   {
@@ -321,10 +329,11 @@ const burstBranches = [
     ],
   },
 ]
-const burst = (first: RotationStepInput[], tips: ReturnType<typeof t>[] = []) => ({
+const stunWhen = t('When the enemy is Stunned', 'Quando o inimigo fica atordoado')
+const burst = (first: RotationStepInput[], tips: ReturnType<typeof t>[] = [], when = stunWhen) => ({
   id: 'stun',
   kind: 'stun' as const,
-  when: t('When the enemy is Stunned', 'Quando o inimigo fica atordoado'),
+  when,
   steps: [...first, ...burstSteps],
   branches: burstBranches,
   tips,
@@ -365,8 +374,8 @@ const terms = [
   {
     term: 'Wishfire',
     means: t(
-      'Her resource, up to 160. At 120, holding Basic turns it into Chain Teeth and Flag Order. At 160 she stops triggering Maim.',
-      'O recurso dela, até 160. Com 120, segurar o Básico vira Chain Teeth e Flag Order. Com 160 ela para de causar Maim.',
+      'Her resource, up to 160. At 120, holding Basic (Enhanced Basic) turns it into Chain Teeth and Flag Order. At 160, no more Maim.',
+      'O recurso dela, até 160. Com 120, segurar o Básico (Enhanced Basic) vira Chain Teeth e Flag Order. Com 160, não há mais Maim.',
     ),
   },
   {
@@ -397,6 +406,13 @@ const terms = [
       'Buff de Taxa CRIT e DEF ignorada por 20 s ao entrar em campo. EX e Enhanced Basic renovam; ele pausa fora de campo.',
     ),
   },
+  {
+    term: 'Control Skill, Counter Assist',
+    means: t(
+      'A Control Skill is a boss move that grabs or locks you. Pressing switch as it starts makes Dracaene interrupt it: a Counter Assist.',
+      'Control Skill é um golpe de chefe que agarra ou prende. Apertar trocar quando ele começa faz a Dracaene interromper: é o Counter Assist.',
+    ),
+  },
 ]
 const rotationSources = ['prydwen-sunbringer', 'game8-sunbringer', 'mobalytics-sunbringer']
 
@@ -424,16 +440,16 @@ const roxyRotation = {
           agent: 'roxy',
           combo: [k('switch'), k('ex-hold')],
           text: t(
-            'With high energy, switch to Roxy and hold EX as long as it lasts: it builds Daze and Windswept.',
-            'Com energia alta, troque para a Roxy e segure o EX o máximo que der: acumula Atordoamento e Windswept.',
+            'With high energy, switch to her and hold EX as long as it lasts: it builds Daze and Windswept.',
+            'Com energia alta, troque para ela e segure o EX o máximo que der: acumula Atordoamento e Windswept.',
           ),
         },
         {
           agent: 'sunbringer',
           combo: [k('switch')],
           text: t(
-            'Right after a Windswept, go back to Sunbringer: her hits set off Contamination, and Roxy buffs the team.',
-            'Logo depois de um Windswept, volte para a Alvorada: os golpes dela causam Contamination, e a Roxy fortalece a equipe.',
+            'Right after a Windswept, switch back: her hits set off Contamination, and Roxy buffs the team.',
+            'Logo depois de um Windswept, volte para ela: os golpes dela causam Contamination, e a Roxy fortalece a equipe.',
           ),
         },
       ],
@@ -483,7 +499,7 @@ const nicoleRotation = {
   phases: [
     opener,
     neutral([], []),
-    burst([nicoleDefCut('Sunbringer', 'a Alvorada')], [nicoleRefresh]),
+    burst([nicoleDefCut('Sunbringer', 'a Alvorada')], [nicoleRefresh], beforeStunWhen),
   ],
   mistakes: [
     mistakes.wishfireCap,
