@@ -13,7 +13,8 @@ import {
   type PotentialStep,
   type RosterMap,
 } from '@zzz/core'
-import { agents, agentsById, teamGuides } from '@zzz/game'
+import { agents, agentsById } from '@zzz/game/agents'
+import { teamGuides } from '@zzz/game/teams'
 import { LineupIcon } from './team-card'
 
 /**

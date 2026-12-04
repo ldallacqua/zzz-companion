@@ -2,8 +2,7 @@
 
 import { create } from 'zustand'
 import { createJSONStorage, persist } from 'zustand/middleware'
-import { POTENTIAL_MAX, PotentialSchema, type PotentialMap } from '@zzz/core'
-import { agentsById } from '@zzz/game'
+import { IdSchema, POTENTIAL_MAX, PotentialSchema, type PotentialMap } from '@zzz/core'
 
 export const POTENTIAL_STORAGE_KEY = 'zzz-potential'
 
@@ -14,12 +13,19 @@ interface PotentialState {
   setPotential: (id: string, level: number) => void
 }
 
-/** Keeps only Agents that have Potential, at a valid level above 0 (0 is the same as absent). */
+/** Ids the store keeps at most (13 Agents have Potential); guards against a corrupt copy. */
+const MAX_AGENTS = 100
+
+/**
+ * Keeps valid ids at a level above 0 (0 is the same as absent). It doesn't check which Agents
+ * have Potential: this store loads on every page, and the game data must not (Lighthouse). Pages
+ * only ever read the levels of Agents that have it.
+ */
 export function cleanPotential(input: unknown): PotentialMap {
-  if (typeof input !== 'object' || input === null) return {}
+  if (typeof input !== 'object' || input === null || Array.isArray(input)) return {}
   const out: PotentialMap = {}
-  for (const [id, level] of Object.entries(input)) {
-    if (!agentsById.get(id)?.potential) continue
+  for (const [id, level] of Object.entries(input).slice(0, MAX_AGENTS)) {
+    if (!IdSchema.safeParse(id).success) continue
     const parsed = PotentialSchema.safeParse(level)
     if (parsed.success && parsed.data > 0) out[id] = parsed.data
   }

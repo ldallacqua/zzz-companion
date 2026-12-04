@@ -1,12 +1,13 @@
 'use client'
 
 import { useDeferredValue, useEffect, useMemo, useRef, useState } from 'react'
+import dynamic from 'next/dynamic'
 import { AnimatePresence, motion } from 'motion/react'
 import { useLocale, useTranslations } from 'next-intl'
 import { Search, SlidersHorizontal, X } from 'lucide-react'
 import { Button, cn, ConfirmDialog, ease, Input, Segmented } from '@zzz/ui'
 import { agentShortName, type Locale } from '@zzz/core'
-import { agents, agentsById } from '@zzz/game'
+import { agents, agentsById } from '@zzz/game/agents'
 import {
   EMPTY_FILTERS,
   filterAgents,
@@ -24,7 +25,6 @@ import { rememberAuthIntent } from '@/lib/return-to'
 import { ActiveFilters, AgentFilters, AgentFilterSheet, SortControl } from './agent-filter-controls'
 import { AgentTile, HiddenAgentTile } from './agent-tile'
 import { PageHeading } from './page-heading'
-import { PotentialPlan } from './potential-plan'
 import {
   AccountNudge,
   MergeNotice,
@@ -34,6 +34,14 @@ import {
   RosterStatusStrip,
 } from './roster-sections'
 import { SyncChip, useSyncDisplay } from './sync-chip'
+
+/**
+ * The Potential plan reads every team guide: in its own chunk, loaded after hydration, so My
+ * Agents doesn't pay for the guides before its first paint (it only shows once the roster has loaded anyway).
+ */
+const PotentialPlan = dynamic(() => import('./potential-plan').then((m) => m.PotentialPlan), {
+  ssr: false,
+})
 
 const EAGER_TILES = 6
 /** Tiles in the HTML and the first render: a phone screen, or a desktop row or two. */

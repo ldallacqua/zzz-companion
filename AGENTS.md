@@ -250,6 +250,10 @@ a suspect is cleared, a company is exposed. Glossary and character texts are the
 
 - TypeScript strict; ids are kebab-case; prefer data over enums for game concepts (the game keeps
   adding factions, specialties, etc.).
+- The web app imports game data by subpath (`@zzz/game/agents`, `/gear`, `/teams`, `/credits`,
+  `/input-icons`), never the `@zzz/game` index (lint rule): what a page imports ships in its first
+  load, and the index builds every catalogue. A page that needs a catalogue only after
+  interaction can load it with `next/dynamic` (the Potential plan on My Agents does).
 - Components: shadcn conventions (`cva` variants, `cn()`, Radix primitives via `radix-ui`).
 - Styling: Tailwind v4 tokens from `packages/ui/src/styles.css` (`bg-surface`, `text-primary`,
   `chamfer`, `halftone`, `scanlines`, `display`…). No raw hex colors in components except content

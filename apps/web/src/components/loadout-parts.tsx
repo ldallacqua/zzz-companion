@@ -3,7 +3,7 @@ import { useLocale, useTranslations } from 'next-intl'
 import { Lock } from 'lucide-react'
 import { cn } from '@zzz/ui'
 import type { Locale, MainStatSlot } from '@zzz/core'
-import { fixedSlotStats } from '@zzz/game'
+import { fixedSlotStats } from '@zzz/game/gear'
 import { statName, statShort } from '@/lib/build-labels'
 
 /*

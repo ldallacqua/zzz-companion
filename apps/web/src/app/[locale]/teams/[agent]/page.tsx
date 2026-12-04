@@ -1,5 +1,6 @@
 import { agentShortName, type Locale } from '@zzz/core'
-import { agentsById, teamGuides } from '@zzz/game'
+import { agentsById } from '@zzz/game/agents'
+import { teamGuides } from '@zzz/game/teams'
 import type { Metadata } from 'next'
 import { getMessages, getTranslations, setRequestLocale } from 'next-intl/server'
 import { RouteMessages } from '@/components/route-messages'

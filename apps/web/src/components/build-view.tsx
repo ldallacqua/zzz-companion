@@ -43,17 +43,9 @@ import {
   type Locale,
   type WEngine,
 } from '@zzz/core'
-import {
-  agentsById,
-  attributesById,
-  buildsByAgent,
-  BUILDS_REVIEWED_FOR,
-  discSetsById,
-  GAME_VERSION,
-  specialtiesById,
-  teamGuides,
-  wEnginesById,
-} from '@zzz/game'
+import { agentsById, attributesById, GAME_VERSION, specialtiesById } from '@zzz/game/agents'
+import { buildsByAgent, BUILDS_REVIEWED_FOR, discSetsById, wEnginesById } from '@zzz/game/gear'
+import { teamGuides } from '@zzz/game/teams'
 import { Link } from '@/i18n/navigation'
 import { isHidden } from '@/lib/agent-filters'
 import { useArsenal } from '@/lib/arsenal-store'

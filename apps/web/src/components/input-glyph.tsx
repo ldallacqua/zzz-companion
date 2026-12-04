@@ -17,7 +17,7 @@ import {
   type LucideIcon,
 } from 'lucide-react'
 import { COMBO_KEYS, type ComboKey } from '@zzz/core'
-import { INPUT_ICONS } from '@zzz/game'
+import { INPUT_ICONS } from '@zzz/game/input-icons'
 import { cn } from '@zzz/ui'
 import { resized } from '@/lib/wiki-image'
 

@@ -15,7 +15,7 @@ import {
   type RosterMap,
   type TeamGuide,
 } from '@zzz/core'
-import { agentsById } from '@zzz/game'
+import { agentsById } from '@zzz/game/agents'
 import { Link } from '@/i18n/navigation'
 import { isHidden } from '@/lib/agent-filters'
 import { usePotential } from '@/lib/potential-store'

@@ -4,7 +4,12 @@
   "private": true,
   "type": "module",
   "exports": {
-    ".": "./src/index.ts"
+    ".": "./src/index.ts",
+    "./agents": "./src/catalog-agents.ts",
+    "./gear": "./src/catalog-gear.ts",
+    "./teams": "./src/catalog-teams.ts",
+    "./credits": "./src/credits.ts",
+    "./input-icons": "./src/input-icons.ts"
   },
   "scripts": {
     "typecheck": "tsc --noEmit",

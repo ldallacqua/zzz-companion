@@ -4,7 +4,7 @@ import type { CSSProperties } from 'react'
 import { useLocale, useTranslations } from 'next-intl'
 import { cn } from '@zzz/ui'
 import { agentShortName, type Agent, type Locale } from '@zzz/core'
-import { specialtiesById } from '@zzz/game'
+import { specialtiesById } from '@zzz/game/agents'
 import { Link } from '@/i18n/navigation'
 import { AgentIcon, agentColor, RankAttrTag } from './agent-tile'
 

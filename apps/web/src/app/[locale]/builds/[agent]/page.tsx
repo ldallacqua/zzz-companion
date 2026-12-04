@@ -1,5 +1,5 @@
 import { agentShortName, type Locale } from '@zzz/core'
-import { agents, agentsById } from '@zzz/game'
+import { agents, agentsById } from '@zzz/game/agents'
 import type { Metadata } from 'next'
 import { getMessages, getTranslations, setRequestLocale } from 'next-intl/server'
 import { BuildView } from '@/components/build-view'

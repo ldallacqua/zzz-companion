@@ -1,5 +1,6 @@
 import type { Agent, Build, BuildVariant, DiscSet, WEngine } from '@zzz/core'
-import { agentsById, buildsByAgent, discSetsById, isSpoilerWEngine, wEnginesById } from '@zzz/game'
+import { agentsById } from '@zzz/game/agents'
+import { buildsByAgent, discSetsById, isSpoilerWEngine, wEnginesById } from '@zzz/game/gear'
 
 /**
  * The build the landing page's product shot shows (Act 4, `LandingLoadout`): a launch S-Rank

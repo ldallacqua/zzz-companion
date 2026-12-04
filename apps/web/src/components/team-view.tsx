@@ -34,7 +34,9 @@ import {
   type Locale,
   type TeamGuide,
 } from '@zzz/core'
-import { agentsById, GAME_VERSION, teamGuidesByAnchor, wEnginesById } from '@zzz/game'
+import { agentsById, GAME_VERSION } from '@zzz/game/agents'
+import { wEnginesById } from '@zzz/game/gear'
+import { teamGuidesByAnchor } from '@zzz/game/teams'
 import { Link } from '@/i18n/navigation'
 import { isHidden } from '@/lib/agent-filters'
 import { isClassifiedWEngine } from '@/lib/build-labels'

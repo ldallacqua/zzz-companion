@@ -5,7 +5,7 @@ import { useLocale, useTranslations } from 'next-intl'
 import { X, type LucideIcon } from 'lucide-react'
 import { Button, cn, Segmented, Sheet, SheetContent } from '@zzz/ui'
 import type { AgentRank, Locale } from '@zzz/core'
-import { attributesById, baseAttributes, specialtiesById, usedSpecialties } from '@zzz/game'
+import { attributesById, baseAttributes, specialtiesById, usedSpecialties } from '@zzz/game/agents'
 import {
   EMPTY_FILTERS,
   traitFilterCount,

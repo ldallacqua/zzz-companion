@@ -3,7 +3,9 @@
 import type { ReactNode } from 'react'
 import { useLocale, useTranslations } from 'next-intl'
 import { ArrowUpRight } from 'lucide-react'
-import { GUIDE_SITES } from '@zzz/game'
+// The subpath, not '@zzz/game': the footer is on every page, and the package's index builds all
+// the game data (it would ship to every page's first load).
+import { GUIDE_SITES } from '@zzz/game/credits'
 import { Marquee } from '@zzz/ui'
 
 const siteByName = new Map<string, (typeof GUIDE_SITES)[number]>(

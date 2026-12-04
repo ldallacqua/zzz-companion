@@ -16,7 +16,7 @@ import {
   stampIn,
 } from '@zzz/ui'
 import { agentShortName, MINDSCAPE_MAX, POTENTIAL_MAX, type Agent, type Locale } from '@zzz/core'
-import { attributesById, specialtiesById } from '@zzz/game'
+import { attributesById, specialtiesById } from '@zzz/game/agents'
 import { TraitIcon } from '@/lib/trait-icons'
 import { resized } from '@/lib/wiki-image'
 import { useMotionLevel } from './providers'
