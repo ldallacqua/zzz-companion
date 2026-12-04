@@ -45,7 +45,7 @@ export function PotentialPlan({
 
   return (
     <details
-      className={cn('group bg-surface-2 chamfer-sm', className)}
+      className={cn('group lg:max-w-3xl bg-surface-2 chamfer-sm', className)}
       data-testid="potential-plan"
     >
       <summary className="min-h-11 gap-3 px-4 py-2.5 flex cursor-pointer list-none items-center focus-inset chamfer-sm [&::-webkit-details-marker]:hidden">
@@ -56,6 +56,7 @@ export function PotentialPlan({
           <span className="mt-0.5 text-sm font-semibold block" data-testid="potential-next">
             {t('planNext', { name: name(first.agent), level: first.to })}
           </span>
+          <span className="mt-0.5 text-xs block text-muted">{t('planWhere')}</span>
         </span>
         <ChevronDown
           className="size-4 shrink-0 text-muted transition-transform group-open:rotate-180"
@@ -100,10 +101,13 @@ function StepReason({ step, name }: { step: PotentialStep; name: (id: string) =>
   const t = useTranslations('agents')
   const locale = useLocale() as Locale
   if (step.reason === 'team') {
-    const teams = step.unlocks.map((u) => `${name(u.guide.anchor)} (${u.lineup.name[locale]})`)
+    const teams = step.unlocks.map((u) =>
+      t('planTeamItem', { lineup: u.lineup.name[locale], anchor: name(u.guide.anchor) }),
+    )
     return (
       <span className="font-semibold text-primary">
         {t('planTeam', {
+          count: teams.length,
           teams: new Intl.ListFormat(locale, { type: 'conjunction' }).format(teams),
         })}
       </span>

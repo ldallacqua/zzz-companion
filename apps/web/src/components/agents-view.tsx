@@ -129,6 +129,20 @@ export function AgentsView() {
     setUndo(null)
   }
 
+  // `?agent=ju-fufu` (a team page's "Set it in My Agents"): open with that Agent found, then drop
+  // the parameter so clearing the search isn't undone by a reload.
+  useEffect(() => {
+    const id = new URLSearchParams(window.location.search).get('agent')
+    const agent = id ? agentsById.get(id) : undefined
+    if (!agent) return
+    // After the first paint, like a search typed by the reader (the HTML has no query).
+    const frame = requestAnimationFrame(() => {
+      setFilters((f) => ({ ...f, query: agentShortName(agent)[locale] }))
+      window.history.replaceState(window.history.state, '', window.location.pathname)
+    })
+    return () => cancelAnimationFrame(frame)
+  }, [locale])
+
   // Announce the result count once filtering settles.
   const firstFilters = useRef(true)
   useEffect(() => {

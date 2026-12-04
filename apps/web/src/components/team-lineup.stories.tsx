@@ -65,7 +65,7 @@ export const NeedsPotential: Story = {
   },
   play: async ({ canvas }) => {
     const need = within(canvas.getByTestId('slot-ju-fufu')).getByTestId('slot-potential')
-    await expect(need).toHaveTextContent('Needs Potential 1 · yours: 0')
+    await expect(need).toHaveTextContent('Needs Potential 1 · you have 0')
     await expect(need).toHaveAttribute('data-met', 'false')
     await expect(within(need).getByRole('link', { name: 'Set it in My Agents' })).toBeVisible()
   },
@@ -83,7 +83,7 @@ export const PotentialMet: Story = {
   },
   play: async ({ canvas }) => {
     const need = canvas.getByTestId('slot-potential')
-    await expect(need).toHaveTextContent('Needs Potential 1 · yours: 2')
+    await expect(need).toHaveTextContent('You have Potential 2 (this team needs 1)')
     await expect(need).toHaveAttribute('data-met', 'true')
     await expect(within(need).queryByRole('link')).toBeNull()
   },

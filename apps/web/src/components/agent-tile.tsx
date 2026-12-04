@@ -417,7 +417,7 @@ export function PotentialPicker({
     <Popover open={open} onOpenChange={setOpen}>
       <PopoverTrigger
         aria-label={t('potentialButton', { name: agentName, level: value })}
-        className="h-10 px-2.5 relative z-10 flex shrink-0 cursor-pointer items-center border-t border-l border-border bg-surface-2 focus-inset transition-colors hover:bg-surface-3"
+        className="h-10 min-w-10 px-2.5 relative z-10 flex shrink-0 cursor-pointer items-center justify-center border-t border-l border-border bg-surface-2 focus-inset transition-colors hover:bg-surface-3"
         data-testid="potential-button"
       >
         <span

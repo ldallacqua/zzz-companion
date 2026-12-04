@@ -214,7 +214,7 @@ function OpenTeam({
           lede={t('teamLede')}
           testId="team"
         >
-          <LineupLabel lineup={lineup} />
+          <LineupLabel lineup={lineup} roster={roster} />
           <TeamLineup lineup={lineup} roster={roster} />
         </Section>
 
@@ -493,13 +493,25 @@ function AgentHeading({ agentId, roster }: { agentId: string; roster: RosterView
  * Which lineup a section is about ("Alternative · With Nicole"). The rotation repeats it: a reader
  * who lands there from a build page, or scrolls down after switching, is far from the switch.
  */
-function LineupLabel({ lineup }: { lineup: Lineup }) {
+/**
+ * The lineup on show, by name and standing. In The Team section it also says whether the reader
+ * can field it and what's missing (Agents or Potential), since the answer cards may name others.
+ */
+function LineupLabel({ lineup, roster }: { lineup: Lineup; roster?: RosterView | null }) {
   const locale = useLocale() as Locale
+  const field =
+    roster && Object.keys(roster.owned).length > 0
+      ? fieldable(lineup, roster.owned, roster.potential)
+      : null
   return (
-    <p className="mb-4 gap-2 flex flex-wrap items-center" data-testid="lineup-label">
-      <StandingBadge standing={lineup.standing} />
-      <span className="font-semibold">{lineup.name[locale]}</span>
-    </p>
+    <div className="mb-4 space-y-2" data-testid="lineup-label">
+      <p className="gap-2 flex flex-wrap items-center">
+        <StandingBadge standing={lineup.standing} />
+        {field && <FieldBadge field={field} />}
+        <span className="font-semibold">{lineup.name[locale]}</span>
+      </p>
+      {field && <FieldGaps field={field} roster={roster ?? null} />}
+    </div>
   )
 }
 

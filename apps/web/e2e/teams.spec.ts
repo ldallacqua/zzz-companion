@@ -103,14 +103,18 @@ test.describe('Teams', () => {
     await open(page, '/en/teams/sunbringer/#ju-fufu')
     await expect(page.getByTestId('answer-yours')).toContainText('With Nicole')
     const need = page.getByTestId('slot-ju-fufu').getByTestId('slot-potential')
-    await expect(need).toContainText('Needs Potential 1 · yours: 0')
+    await expect(need).toContainText('Needs Potential 1 · you have 0')
+    // The lineup on show says what's missing, even when the answer cards name other lineups.
+    await expect(page.getByTestId('team').getByTestId('lineup-label')).toContainText(
+      'Ju Fufu needs Potential 1',
+    )
     await need.getByRole('link', { name: 'Set it in My Agents' }).click()
-    await expect(page).toHaveURL(/\/en\/agents\/?$/)
+    await expect(page).toHaveURL(/\/en\/agents\/?$/) // the ?agent= parameter is dropped
     await expect(page.locator('[aria-busy]')).toHaveCount(0)
+    await expect(page.getByRole('searchbox', { name: 'Search Agents' })).toHaveValue('Ju Fufu')
 
     // The plan names the next buy: the level that unlocks a better team.
     await expect(page.getByTestId('potential-next')).toHaveText('Next: Ju Fufu, Potential 1')
-    await page.getByRole('searchbox', { name: 'Search Agents' }).fill('Ju Fufu')
     await page.getByRole('button', { name: 'Ju Fufu: Potential P0. Change' }).click()
     await page
       .getByRole('dialog', { name: 'Potential · Ju Fufu' })

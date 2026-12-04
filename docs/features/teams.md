@@ -75,7 +75,7 @@ research notes: [research-in-app.md](research-in-app.md).
   below what the slot needs (`Slot.potential`, [ADR 0020](../adr/0020-potential.md)), and who the
   reader would play in each slot (the slot's Agent at the Potential it needs, else their best owned
   alternative that isn't "Not worth it"). A slot that needs Potential says so on the team page
-  ("Needs Potential 1 · yours: 0", with a link to My Agents).
+  ("Needs Potential 1 · you have 0", with a link that opens My Agents on that Agent).
 - `potentialPlan`: the buying order shown on My Agents (ADR 0020).
 - `bestOverallLineup`, `bestFieldableLineup`, `teamsForAgent`, `bangbooConditionMet`.
 

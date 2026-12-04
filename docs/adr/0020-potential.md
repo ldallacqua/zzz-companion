@@ -29,8 +29,9 @@ her, and "Your best" picked it over Nicole even at level 0.
    required level as an open slot: an owned alternative still fills it; otherwise it's listed in
    `potential` (not in `missing`, which stays "Agents you don't have"). Status counts both kinds of
    gap. "Your best" therefore shows Nicole until Ju Fufu reaches level 1. Cards say "Needs
-   Potential" and "Ju Fufu needs Potential 1"; the slot says "Needs Potential 1 · yours: 0" with a
-   link to My Agents.
+   Potential" and "Ju Fufu needs Potential 1" (so does the lineup on show, in The Team section);
+   the slot says "Needs Potential 1 · you have 0" with a link that opens My Agents on her
+   (`/agents?agent=ju-fufu`, which fills the search and drops the parameter).
 4. **Stored per device, apart from the roster** (`zzz-potential`, a zustand store like the
    arsenal). An Agent's Potential doesn't depend on owning them in the app, and a level is permanent
    in the game, so removing an Agent from My Agents keeps it. The store only keeps Agents that have

@@ -35,7 +35,7 @@ export const FirstBuy: Story = {
     await userEvent.click(canvas.getByText('Potential: what to buy first'))
     const steps = within(canvas.getByTestId('potential-steps')).getAllByRole('listitem')
     await expect(steps[0]).toHaveTextContent('Ju Fufu → Potential 1')
-    await expect(steps[0]).toHaveTextContent('Lets you field Sunbringer (With Ju Fufu)')
+    await expect(steps[0]).toHaveTextContent('Unlocks the lineup “With Ju Fufu” (Sunbringer)')
     await expect(steps[0]).toHaveTextContent('costs 1,000')
     await expect(steps[1]).toHaveTextContent('Jane → Potential 1')
     await expect(steps[1]).toHaveTextContent('Reworks the kit')

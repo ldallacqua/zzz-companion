@@ -156,6 +156,7 @@ function SlotCard({
         {!classified && <p className="text-sm text-muted">{slot.why[locale]}</p>}
         {slot.potential !== undefined && !classified && (
           <SlotPotential
+            agent={slot.agent}
             need={slot.potential}
             have={owned !== undefined ? (roster?.potential[slot.agent] ?? 0) : undefined}
           />
@@ -219,7 +220,15 @@ function SlotCard({
  * The Potential a slot needs (ADR 0020) and, for an Agent the reader has, whether theirs is
  * enough. Short of it, a link to set it in My Agents.
  */
-function SlotPotential({ need, have }: { need: number; have: number | undefined }) {
+function SlotPotential({
+  agent,
+  need,
+  have,
+}: {
+  agent: string
+  need: number
+  have: number | undefined
+}) {
   const t = useTranslations('teams')
   const met = have !== undefined && have >= need
   const short = have !== undefined && have < need
@@ -236,13 +245,16 @@ function SlotPotential({ need, have }: { need: number; have: number | undefined 
           <TriangleAlert className="size-4 mt-0.5 shrink-0" aria-hidden />
         )}
         <span>
-          {t('slotPotential', { level: need })}
-          {have !== undefined && <> · {t('slotPotentialYours', { level: have })}</>}
+          {met
+            ? t('slotPotentialMet', { level: need, have })
+            : have !== undefined
+              ? `${t('slotPotential', { level: need })} · ${t('slotPotentialYours', { level: have })}`
+              : t('slotPotential', { level: need })}
         </span>
       </p>
       {short && (
         <Link
-          href="/agents"
+          href={`/agents?agent=${agent}`}
           className="min-h-10 gap-1.5 text-xs font-semibold inline-flex items-center font-mono tracking-[0.14em] text-primary uppercase focus-inset hover:text-foreground"
         >
           {t('slotPotentialSet')}
