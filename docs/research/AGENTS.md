@@ -187,8 +187,12 @@ Open questions from the 3.4 research (December 3, 2026):
 - Nicole's Drive Discs: Prydwen (Moonlight Lullaby) and Game8 (Swing Jazz) disagree.
 - Potential levels: the roster doesn't record them. Ask the owner for Jane's, Ellen's, Harumasa's
   and Nekomata's current Potential level.
-- Ju Fufu got Potential in 3.4, but Fandom's Potential Archive list doesn't include her yet.
-  Confirm in the client before recommending her Silhouettes.
+- Ju Fufu's Potential: resolved on December 4, 2026. Fandom's Logistics Shop page now lists her
+  Silhouette in the Potential Archive (1,000 Daily Performance, 6 levels).
+- Ju Fufu for Ellen: her Additional Ability activates with Attack Agents. Research whether she
+  works as Ellen's Stun Agent in the Deadly Assault team (Nicole would then go back to Sunbringer).
+- Ju Fufu M1: not evaluated, in case the owner still picks an Agent in the top-up event.
+- Mobalytics has no Ju Fufu build page (December 4, 2026); Game8 is the cross-check for her.
 - Collectible Exchange: Fandom lists Jane, Lycaon, Koleda, Qingyi, Burnice, Nekomata, Soldier 11,
   Rina and Grace for Special Invitation Letters. Confirm the list in the client.
 

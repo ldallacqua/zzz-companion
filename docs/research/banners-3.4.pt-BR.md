@@ -1,6 +1,6 @@
 # ZZZ — Banners e eventos da 3.4
 
-Pesquisa de 3 de dezembro de 2026, versão 3.4 do jogo. [English version](banners-3.4.en.md).
+Pesquisa de 3 de dezembro de 2026, com uma nota de 4 de dezembro sobre a Ju Fufu, versão 3.4 do jogo. [English version](banners-3.4.en.md).
 
 > Notas de pesquisa para a conta do dono do repositório, não dados do app. Os números citados são dos guias de cada fonte; não copie percentagens nem cálculos para `packages/game` (ADR 0015). Como pesquisar e atualizar: [AGENTS.md desta pasta](AGENTS.md).
 
@@ -39,6 +39,8 @@ Os canhotos (ticket stubs) só vêm de compras com dinheiro. Polychrome de event
 As 4 Microcontroller Units e as 2 Letters são moedas da Troca de Colecionáveis: 4 Units compram 1 W-Engine S-Rank e 2 Letters compram 1 agente S-Rank de uma lista fixa. Se você não escolher nada até o fim do evento, o jogo entrega essas moedas no lugar.
 
 ### Qual agente escolher (10.000 canhotos)
+
+**Atualização de 4/dez/2026:** a Ju Fufu já está na sua conta, e a nota [Time da Sunbringer](sunbringer-team-3.4.pt-BR.md) agora a põe no time. Se ela não veio deste evento e você ainda vai escolher, uma segunda cópia (M1) é uma opção que ainda não avaliei. As outras linhas da tabela continuam valendo.
 
 | Opção                        | Encaixa nos seus times?                                                                                                                                                                                                                          | Vale a pena?                                                           |
 | ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------- |

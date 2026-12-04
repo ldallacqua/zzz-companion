@@ -42,7 +42,7 @@ In my assessment, the team with Piper works: her Assaults can also crit on Gnawe
 - **Remielle:** gives a lot of buffs, but Prydwen says she only pairs well with Jane from M2. Her long animations also get in the way of Jane's W-Engine.
 - **Lucy:** Mobalytics uses Jane + Seth + Lucy, in a 2024 guide. She gives ATK, but Prydwen considers her weak for Jane. She can take Yuzuha's place if Yuzuha is on another team.
 
-Nicole stays on Sunbringer's team. Your two teams share no one: Sunbringer + Robin + Nicole and Jane Doe + Yuzuha + Seth.
+With Ju Fufu on Sunbringer's team (December 4, 2026), Nicole becomes a reserve. Your two teams share no one: Sunbringer + Robin + Ju Fufu and Jane Doe + Yuzuha + Seth.
 
 ## Team order
 

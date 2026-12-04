@@ -1,6 +1,6 @@
 # ZZZ — Banners and events in 3.4
 
-Research from December 3, 2026, game version 3.4. [Versão em português](banners-3.4.pt-BR.md).
+Research from December 3, 2026, with a December 4 note on Ju Fufu, game version 3.4. [Versão em português](banners-3.4.pt-BR.md).
 
 > Research notes for the repository owner's account, not app data. The numbers quoted come from each source's guides; never copy percentages or calculations into `packages/game` (ADR 0015). How to research and update: [this folder's AGENTS.md](AGENTS.md).
 
@@ -39,6 +39,8 @@ Ticket stubs only come from real-money purchases. Event Polychromes, free pulls 
 The 4 Microcontroller Units and the 2 Letters are Collectible Exchange currencies: 4 Units buy 1 S-Rank W-Engine, and 2 Letters buy 1 S-Rank Agent from a fixed list. If you don't pick anything by the end of the event, the game gives you those currencies instead.
 
 ### Which Agent to pick (10,000 ticket stubs)
+
+**Update, December 4, 2026:** Ju Fufu is now on your account, and the [Sunbringer's team](sunbringer-team-3.4.en.md) note now puts her on the team. If she didn't come from this event and you still have to pick, a second copy (M1) is an option I haven't evaluated yet. The table's other rows still hold.
 
 | Option                       | Fits your teams?                                                                                                                                                                                                                                  | Worth it?                                                                |
 | ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------ |

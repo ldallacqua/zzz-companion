@@ -42,7 +42,7 @@ Na minha avaliação, o time com a Piper funciona: os Assaults dela também dão
 - **Remielle:** dá muito buff, mas o Prydwen diz que ela só combina bem com a Jane a partir do M2. As animações longas dela também atrapalham a arma da Jane.
 - **Lucy:** o Mobalytics usa Jane + Seth + Lucy, num guia de 2024. Ela dá ATK, mas o Prydwen a considera fraca para a Jane. Serve no lugar da Yuzuha, se ela estiver em outro time.
 
-A Nicole fica no time da Sunbringer. Os seus dois times não dividem ninguém: Sunbringer + Robin + Nicole e Jane Doe + Yuzuha + Seth.
+Com a Ju Fufu no time da Sunbringer (4/dez/2026), a Nicole fica de reserva. Os seus dois times não dividem ninguém: Sunbringer + Robin + Ju Fufu e Jane Doe + Yuzuha + Seth.
 
 ## Ordem do time
 
