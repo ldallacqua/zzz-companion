@@ -73,6 +73,65 @@ test.describe('accounts', () => {
     await other.close()
   })
 
+  test('Potential levels merge into a new account and follow it to another browser', async ({
+    page,
+    browser,
+  }, info) => {
+    const email = uniqueEmail(info.project.name)
+    const savedPotential = (p: Page) =>
+      p.waitForResponse(
+        (r) => r.url().endsWith('/api/potential') && r.request().method() === 'PUT' && r.ok(),
+      )
+
+    // A guest owns Ju Fufu and sets her Potential: kept on this device, with a nudge to sign in.
+    await page.goto('/en/agents')
+    await tile(page, 'ju-fufu').click()
+    await page.getByRole('button', { name: 'Ju Fufu: Potential P0. Change' }).click()
+    await expect(page.getByRole('dialog').getByTestId('potential-saved')).toHaveText(
+      'Saved on this device. Sign in to have it on every device.',
+    )
+    await page.getByRole('radio', { name: 'P1' }).click()
+
+    // Creating an account merges the level into it.
+    const merged = savedPotential(page)
+    await createAccount(page, email)
+    await expect(page.getByText('Welcome, Wise.')).toBeVisible()
+    await merged
+
+    // Signed in, the popover says where it's kept, and an edit is saved.
+    await page.goto('/en/agents')
+    await page.getByRole('button', { name: 'Ju Fufu: Potential P1. Change' }).click()
+    await expect(page.getByRole('dialog').getByTestId('potential-saved')).toHaveText(
+      'Saved to your account.',
+    )
+    const edited = savedPotential(page)
+    await page.getByRole('radio', { name: 'P2' }).click()
+    await edited
+
+    // Signing out forgets the device copy.
+    await page.goto('/en/account')
+    await page.getByRole('button', { name: 'Sign out' }).click()
+    await expect(page.getByText(/Signed out\./)).toBeVisible()
+    await expect
+      .poll(() => page.evaluate(() => localStorage.getItem('zzz-potential')))
+      .toContain('"levels":{}')
+
+    // Another browser signs in and gets level 2.
+    const other = await browser.newContext()
+    const page2 = await other.newPage()
+    await seedProgress(page2, null)
+    await page2.goto('/en/account')
+    await page2.getByLabel('Email').fill(email)
+    await page2.getByLabel('Password', { exact: true }).fill(PASSWORD)
+    await page2.getByRole('button', { name: /^Sign in/ }).click()
+    await expect(page2.getByRole('heading', { name: 'Wise' })).toBeVisible()
+    await page2.goto('/en/agents')
+    await expect(page2.getByRole('button', { name: 'Ju Fufu: Potential P2. Change' })).toBeVisible({
+      timeout: 10_000,
+    })
+    await other.close()
+  })
+
   test('story progress follows the account to another browser', async ({ page, browser }, info) => {
     const email = uniqueEmail(info.project.name)
     await createAccount(page, email)

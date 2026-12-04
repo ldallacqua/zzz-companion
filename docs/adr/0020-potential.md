@@ -32,12 +32,18 @@ her, and "Your best" picked it over Nicole even at level 0.
    Potential" and "Ju Fufu needs Potential 1" (so does the lineup on show, in The Team section);
    the slot says "Needs Potential 1 · you have 0" with a link that opens My Agents on her
    (`/agents?agent=ju-fufu`, which fills the search and drops the parameter).
-4. **Stored per device, apart from the roster** (`zzz-potential`, a zustand store like the
-   arsenal). An Agent's Potential doesn't depend on owning them in the app, and a level is permanent
-   in the game, so removing an Agent from My Agents keeps it. The store only keeps Agents that have
-   Potential, at levels 1–6. **Not synced to accounts yet**: that needs a column on the production
-   roster table (a migration), which waits for the owner's go-ahead. The UI says "saved on this
-   device only, for now".
+4. **Stored apart from the roster, and synced with the account** (`zzz-potential` on the device,
+   table `potential_entry` in the API, `GET/PUT /api/potential`). An Agent's Potential doesn't
+   depend on owning them in the app, and a level is permanent in the game, so removing an Agent
+   from My Agents keeps it. The sync works like the roster's (ADR 0011): signing in merges a guest
+   copy into the account's levels (`mergePotential`, the higher level wins), edits made while
+   signed in are saved (debounced, whole map), signing out drops the account's levels from the
+   device (unsaved ones stay as a guest copy). Failures are silent, like the progress sync (ADR
+   0014): the levels stay on the device and the next edit or sign-in tries again. The device store
+   and the API keep any well-formed id at levels 1–6 (`potentialFrom`, `PotentialLevelsSchema`,
+   at most 100), so the store doesn't load game data on every page. The popover and the plan say
+   where the levels are kept: "Saved to your account", or on this device (with a nudge to sign in
+   when accounts are available).
 5. **Where it's set.** On My Agents, an owned tile of an Agent with Potential splits its strip: the
    Mindscape button (no pips, the level alone) and a "P0–P6" button with its own popover (the
    levels, what level 1 vs 2–6 do, the price). Same pattern as Mindscape: pick, close, focus back.
@@ -56,4 +62,6 @@ her, and "Your best" picked it over Nicole even at level 0.
   works at level 0, so her level 1 is a "kit" step, not a gate.
 - The ranking only knows the teams the app has guides for; an Agent the reader uses elsewhere can
   rank lower than they'd expect. The order within "kit" steps is a nudge, not a damage comparison.
-- A signed-in reader who sets Potential on the iPad won't see it on the phone until syncing lands.
+- A signed-in reader who sets Potential on the iPad sees it on the phone. The sync status chip
+  still only reports the roster; a failed Potential save shows nothing and is retried on the next
+  edit or sign-in.

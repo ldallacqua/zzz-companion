@@ -243,8 +243,8 @@ a suspect is cleared, a company is exposed. Glossary and character texts are the
    the Potential Archive sells levels for (`content.test.ts` pins the list; update it when the
    Archive adds one). A slot gets `potential: 1` only when the guide's play assumes the reworked
    kit (Ju Fufu with Sunbringer); `fieldable` then needs that level. Levels are stored per device
-   (`zzz-potential`), not synced yet: syncing needs a production migration, which waits for the
-   owner's go-ahead.
+   (`zzz-potential`) and synced with the account (`potential_entry`, `/api/potential`), the way
+   the roster is: a guest copy merges in at sign-in, higher level winning.
 
 ## Conventions
 

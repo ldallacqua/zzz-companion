@@ -17,6 +17,7 @@ import {
 } from '@zzz/ui'
 import { agentShortName, MINDSCAPE_MAX, POTENTIAL_MAX, type Agent, type Locale } from '@zzz/core'
 import { attributesById, specialtiesById } from '@zzz/game/agents'
+import { useAccount } from '@/lib/account-store'
 import { TraitIcon } from '@/lib/trait-icons'
 import { resized } from '@/lib/wiki-image'
 import { useMotionLevel } from './providers'
@@ -459,10 +460,23 @@ export function PotentialPicker({
             }))}
           />
           <p className="mt-2 text-xs text-muted">{t('potentialHint')}</p>
-          <p className="mt-1 text-xs text-subtle">{t('potentialDevice')}</p>
+          <PotentialSaved />
         </div>
       </PopoverContent>
     </Popover>
+  )
+}
+
+/** Where Potential levels are kept: the account when signed in, else this device. */
+export function PotentialSaved() {
+  const t = useTranslations('agents')
+  const enabled = useAccount((s) => s.enabled)
+  const signedIn = useAccount((s) => s.token !== null)
+  const key = !enabled ? 'potentialDevice' : signedIn ? 'potentialAccount' : 'potentialGuest'
+  return (
+    <p className="mt-1 text-xs text-subtle" data-testid="potential-saved">
+      {t(key)}
+    </p>
   )
 }
 

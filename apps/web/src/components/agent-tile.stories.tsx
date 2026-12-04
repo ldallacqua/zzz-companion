@@ -87,11 +87,26 @@ export const PotentialPicker: Story = {
     await userEvent.click(button)
     const dialog = await screen.findByRole('dialog', { name: 'Potential · Ellen' })
     await expect(dialog).toHaveTextContent('Level 1 reworks the Agent’s kit')
+    await expect(dialog).toHaveTextContent('Saved on this device. Sign in to have it on every')
     await waitFor(() => expect(screen.getByRole('radio', { name: 'P0' })).toHaveFocus())
     await userEvent.keyboard('{ArrowRight}{Enter}')
     await expect(args.onPotential).toHaveBeenCalledWith('ellen', 1)
     await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull())
     await waitFor(() => expect(button).toHaveFocus())
+  },
+}
+
+/** Signed in: the levels are kept in the account, and the popover says so. */
+export const PotentialOnAccount: Story = {
+  args: { level: 2, potential: 1, onPotential: fn() },
+  parameters: {
+    a11y: { context: 'body' },
+    account: { user: { id: 'u1', name: 'Wise', email: 'wise@example.com' } },
+  },
+  play: async ({ canvas, userEvent }) => {
+    await userEvent.click(canvas.getByRole('button', { name: 'Ellen: Potential P1. Change' }))
+    const dialog = await screen.findByRole('dialog', { name: 'Potential · Ellen' })
+    await expect(dialog).toHaveTextContent('Saved to your account.')
   },
 }
 

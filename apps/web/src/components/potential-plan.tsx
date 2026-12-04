@@ -15,6 +15,7 @@ import {
 } from '@zzz/core'
 import { agents, agentsById } from '@zzz/game/agents'
 import { teamGuides } from '@zzz/game/teams'
+import { PotentialSaved } from './agent-tile'
 import { LineupIcon } from './team-card'
 
 /**
@@ -92,7 +93,7 @@ export function PotentialPlan({
           ))}
         </ol>
         <p className="mt-4 text-xs text-muted">{t('planHint')}</p>
-        <p className="mt-1 text-xs text-subtle">{t('potentialDevice')}</p>
+        <PotentialSaved />
       </div>
     </details>
   )

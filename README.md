@@ -91,7 +91,7 @@ ZZZ's story moves fast and patches are weeks apart. Wikis and videos either assu
 everything or bury you in spoilers. **ZZZ Companion asks one question — _where are you?_ — and shows
 you the story up to exactly that point**, in English or Brazilian Portuguese.
 
-It also keeps your **Agent roster**: who you own and at what Mindscape, on your device or synced to
+It also keeps your **Agent roster**: who you own, at what Mindscape and Potential, on your device or synced to
 an optional account. **Builds** tell you what to equip on every Agent, your own first, and
 **Teams** rank the lineups for each main DPS, starting with the one you can field today. Next: how
 to play them, and whether to pull.
@@ -109,11 +109,11 @@ to play them, and whether to pull.
 | ⚔️  | **Character builds**          | What to equip on every Agent (reviewed for v3.4): W-Engines in order (best, alternative, free, and where to get them), Drive Disc sets, main stats for slots 4–6, substats with targets and skill priority, with variants where it matters. Mark the W-Engines you own to see the best one you already have.                 |
 | 👥  | **Teams**                     | The best teams for each main DPS (Sunbringer and Jane so far, checked for v3.4), ranked best / alternative / free: who plays, the team order, what the team changes in each build, and Bangboo. Your Agents decide which lineup you can field today. Ranks only, never the guides' math.                                     |
 | 🔁  | **Rotations**                 | How each team plays, step by step (every Sunbringer and Jane lineup): a setting to change first, the loop at a glance, the start of the fight, outside the Stun, the burst on Stun with its other paths, the usual mistakes and the kit's terms. Inputs shown with the game's own skill icons, with a legend; no guide math. |
-| ☁️  | **Accounts & sync**           | Optional email + password account that keeps your story progress and Agents on every device (the most recent progress wins). Guest picks merge in when you sign in; delete it any time.                                                                                                                                      |
+| ☁️  | **Accounts & sync**           | Optional email + password account that keeps your story progress, Agents and Potential on every device (the most recent progress wins). Guest picks merge in when you sign in; delete it any time.                                                                                                                           |
 | 🌐  | **English + Português**       | Full pt-BR using the game's official localized terms (Esfera Negra, Etéreo, Interlaço…).                                                                                                                                                                                                                                     |
 | 🎬  | **Motion with an off switch** | CRT power-ons, glitch titles, hazard tape and scroll-linked timelines — or _Reduced_ / _Off_ in one tap.                                                                                                                                                                                                                     |
 | 📱  | **Phone to desktop**          | Mobile-first with a thumb-friendly tab bar; E2E-tested on phone, tablet and desktop.                                                                                                                                                                                                                                         |
-| 🔒  | **Private by default**        | No tracking. Settings live in your browser; an account is optional and only syncs your progress and Agents.                                                                                                                                                                                                                  |
+| 🔒  | **Private by default**        | No tracking. Settings live in your browser; an account is optional and only syncs your progress, Agents and Potential.                                                                                                                                                                                                       |
 
 ### On the roadmap
 

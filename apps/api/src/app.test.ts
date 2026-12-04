@@ -211,7 +211,43 @@ describe('api', () => {
     expect(garbage.status).toBe(400)
   })
 
-  it('deletes the account, its roster and its progress with the password', async () => {
+  it('requires a session for Potential', async () => {
+    expect((await call('/potential')).status).toBe(401)
+    expect((await call('/potential', { method: 'PUT', json: { levels: {} } })).status).toBe(401)
+  })
+
+  it('stores, replaces and isolates Potential levels', async () => {
+    const { token: a } = await signUp('pa@example.com')
+    const { token: b } = await signUp('pb@example.com')
+    expect(await (await call('/potential', { token: a! })).json()).toEqual({ levels: {} })
+
+    const put = await call('/potential', {
+      method: 'PUT',
+      token: a!,
+      json: { levels: { jane: 2, 'ju-fufu': 1 } },
+    })
+    expect(put.status).toBe(200)
+    expect(await put.json()).toEqual({ levels: { jane: 2, 'ju-fufu': 1 } })
+    expect(await (await call('/potential', { token: a! })).json()).toEqual({
+      levels: { jane: 2, 'ju-fufu': 1 },
+    })
+
+    // Replacing drops what's missing (and can lower a level set by mistake).
+    await call('/potential', { method: 'PUT', token: a!, json: { levels: { jane: 1 } } })
+    expect(await (await call('/potential', { token: a! })).json()).toEqual({ levels: { jane: 1 } })
+
+    expect(await (await call('/potential', { token: b! })).json()).toEqual({ levels: {} })
+  })
+
+  it('rejects invalid Potential levels', async () => {
+    const { token } = await signUp('pbad@example.com')
+    for (const levels of [{ jane: 0 }, { jane: 7 }, { 'Not An Id': 1 }, [1], null]) {
+      const res = await call('/potential', { method: 'PUT', token: token!, json: { levels } })
+      expect(res.status, JSON.stringify(levels)).toBe(400)
+    }
+  })
+
+  it('deletes the account, its roster, progress and Potential with the password', async () => {
     const { token } = await signUp('gone@example.com')
     await call('/roster', {
       method: 'PUT',
@@ -223,6 +259,7 @@ describe('api', () => {
       token: token!,
       json: { lastSegmentId: 'c1a-train', setAt: 1000 },
     })
+    await call('/potential', { method: 'PUT', token: token!, json: { levels: { jane: 1 } } })
     const wrong = await call('/auth/delete-user', {
       method: 'POST',
       token: token!,
@@ -250,6 +287,10 @@ describe('api', () => {
       'select count(*) as n from progress where user_id not in (select id from user)',
     )
     expect(Number(progressOrphans.rows[0]!.n)).toBe(0)
+    const potentialOrphans = await db.$client.execute(
+      'select count(*) as n from potential_entry where user_id not in (select id from user)',
+    )
+    expect(Number(potentialOrphans.rows[0]!.n)).toBe(0)
   })
 
   it('rate-limits repeated sign-in attempts from one client', async () => {
