@@ -78,3 +78,33 @@ export const Loading: Story = {
     await expect(canvas.getByRole('button', { name: 'I have it: Deep Sea Visitor' })).toBeDisabled()
   },
 }
+
+/** On a team page: each pick's standing, its reason for this team and where to get it. */
+export const TeamPicks: Story = {
+  args: {
+    agentId: 'sunbringer',
+    variant: {
+      wEngines: [
+        {
+          id: 'dragonfire-mirage',
+          phase: 1,
+          standing: 'best',
+          why: { en: 'Her signature.', 'pt-BR': 'A assinatura dela.' },
+          obtain: [{ kind: 'limited-banner', until: '2026-12-23' }],
+        },
+        {
+          id: 'demara-battery-mark-ii',
+          phase: 1,
+          standing: 'skip',
+          why: { en: 'Not for her.', 'pt-BR': 'Não é para ela.' },
+          obtain: [{ kind: 'any-banner' }],
+        },
+      ],
+    },
+  },
+  play: async ({ canvas }) => {
+    await expect(canvas.getByText('Not worth it')).toBeVisible()
+    await expect(canvas.getByText('Her signature.')).toBeVisible()
+    await expect(canvas.getAllByTestId('obtain')[0]).toHaveTextContent('until Dec 23')
+  },
+}

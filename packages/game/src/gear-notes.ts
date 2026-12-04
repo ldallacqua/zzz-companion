@@ -37,6 +37,10 @@ export const wEngineNotes: Record<string, LocalizedText> = {
     'Dano Físico e Atordoamento após um Aftershock.',
   ),
   'bunny-band': t('Max HP; ATK while shielded.', 'PV máx.; ATQ enquanto tiver escudo.'),
+  'candlelit-scheme': t(
+    'DEF; CRIT Rate after an EX Special, and more DMG to enemies below half HP.',
+    'DEF; Taxa CRIT após um Especial EX e mais dano contra inimigos com menos da metade do PV.',
+  ),
   'cannon-rotor': t(
     'ATK; critical hits deal extra DMG.',
     'ATQ; acertos críticos causam dano extra.',
@@ -76,6 +80,10 @@ export const wEngineNotes: Record<string, LocalizedText> = {
   'demara-battery-mark-ii': t(
     'Electric DMG; Energy after Dodge Counters and Assists.',
     'Dano Elétrico; Energia após Contra-ataques de Esquiva e Assistências.',
+  ),
+  'dragonfire-mirage': t(
+    'CRIT Rate; Fire DMG after an EX Special or on entering combat.',
+    'Taxa CRIT; dano de Fogo após um Especial EX ou ao entrar em combate.',
   ),
   'dreamlit-hearth': t(
     'Energy Regen; an Ether Veil gives the squad DMG and Max HP.',
@@ -138,6 +146,10 @@ export const wEngineNotes: Record<string, LocalizedText> = {
   'incarcerating-grip': t(
     'CRIT Rate; ATK and Wind RES ignore after Basic Attacks.',
     'Taxa CRIT; ATQ e ignora RES a Vento após Ataques Básicos.',
+  ),
+  'iridescent-starsong': t(
+    'Stronger shields; shielding gives the squad Laceration DMG, and Aftershocks stack squad DMG.',
+    'Escudos mais fortes; dar escudo aumenta o dano de Laceration da equipe, e Aftershocks acumulam dano para a equipe.',
   ),
   'joyau-dore': t(
     'Anomaly Proficiency; Vortex DMG stacks, then the squad gains Proficiency.',
@@ -344,6 +356,13 @@ export const discSetNotes: Record<string, { two: LocalizedText; four: LocalizedT
       'Assistências Rápidas acumulam dano para o Agente que entra.',
     ),
   },
+  'bloodwing-nocturne': {
+    two: t('Energy Regen +20%', 'Recuperação de Energia +20%'),
+    four: t(
+      'CRIT DMG and Daze; a Stun Agent at 50% CRIT Rate gives the squad Sharp DMG with EX Specials or Chain Attacks.',
+      'Dano CRIT e Atordoamento; um Agente Atordoador com 50% de Taxa CRIT dá dano Sharp à equipe com Especiais EX ou Ataques em Cadeia.',
+    ),
+  },
   'branch-and-blade-song': {
     two: t('CRIT DMG +16%', 'Dano CRIT +16%'),
     four: t(
@@ -416,6 +435,13 @@ export const discSetNotes: Record<string, { two: LocalizedText; four: LocalizedT
     four: t(
       'Stun Agents give the squad CRIT DMG, more with 50%+ CRIT Rate.',
       'Atordoadores dão Dano CRIT à equipe, e mais com 50%+ de Taxa CRIT.',
+    ),
+  },
+  'monument-of-the-star': {
+    two: t('DEF +16%', 'DEF +16%'),
+    four: t(
+      'CRIT Rate; Fire Sharp hits ignore part of the target’s DEF.',
+      'Taxa CRIT; acertos Sharp de Fogo ignoram parte da DEF do alvo.',
     ),
   },
   'moonlight-lullaby': {

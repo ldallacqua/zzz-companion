@@ -191,16 +191,15 @@ export const features: Feature[] = [
   },
   {
     id: 'teams',
-    status: 'planned',
+    status: 'shipped',
     icon: 'team',
-    act: 'next',
+    act: 'loadout',
     title: { en: 'Teams', 'pt-BR': 'Equipes' },
     description: {
-      en: 'The best teams for every Agent: the ones you can field today, and the ones you’re one Agent away from.',
+      en: 'The best teams for each main DPS, ranked: the lineup you can field today, team order, Bangboo and W-Engines, without the guides’ math.',
       'pt-BR':
-        'As melhores equipes para cada Agente: as que você já monta hoje e as que estão a um Agente de distância.',
+        'As melhores equipes para cada DPS principal, em ordem: a escalação que você já monta hoje, a ordem do time, Bangboo e Motores-W, sem as contas dos guias.',
     },
-    needs: ['roster', 'builds'],
   },
   {
     id: 'rotations',

@@ -24,7 +24,7 @@ export const Default: Story = {
     }
     const cards = [...canvasElement.querySelectorAll<HTMLElement>('[data-feature-id]')]
     await expect(cards.map((c) => c.dataset.featureId)).toEqual(planned.map((f) => f.id))
-    await expect(cards[0]).toHaveTextContent('Builds on: My Agents roster · Character builds')
+    await expect(cards[0]).toHaveTextContent('Builds on: Character builds · Teams')
   },
 }
 

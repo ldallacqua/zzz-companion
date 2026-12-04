@@ -7,9 +7,9 @@ This is the single source of truth; tool-specific files only point here.
 
 **ZZZ Companion** — an unofficial, spoiler-safe companion web app for _Zenless Zone Zero_.
 MVP feature: a story recap that stops exactly at the player's progress. Players can also record the
-Agents they own ("My Agents", with optional account sync) and see a recommended build for every
-Agent ("Builds"). Next: teams (who to field with each Agent), rotations (how to play each build in
-each team) and pull (gacha) recommendations, all built on that roster. See `docs/features/` for specs and `docs/adr/` for decisions.
+Agents they own ("My Agents", with optional account sync), see a recommended build for every
+Agent ("Builds") and the best teams for each main DPS ("Teams"). Next: rotations (how to play each
+build in each team) and pull (gacha) recommendations, all built on that roster. See `docs/features/` for specs and `docs/adr/` for decisions.
 
 ## Commands (run from the repo root)
 
@@ -43,7 +43,7 @@ apps/web            Next.js (App Router) — routes, screens, i18n. No domain lo
 apps/api            Accounts API: Hono + Better Auth + Drizzle on Turso/libSQL (ADR 0011).
 packages/core       Pure TypeScript domain: Zod schemas, timeline, spoiler gating. No React, no I/O.
 packages/story      Story content (chapters, characters, glossary) validated against core schemas.
-packages/game       Game data (Agents, traits, W-Engines, Drive Discs, stats, builds): not story, not gated.
+packages/game       Game data (Agents, traits, W-Engines, Drive Discs, stats, builds, teams): not story, not gated.
 packages/ui         Design system: shadcn-style components + ZZZ tokens + motion primitives.
 apps/web/.storybook Storybook config (stories live next to each component as *.stories.tsx).
 deploy/storybook    Vercel project for Storybook (its vercel.json builds from the repo root).
@@ -129,7 +129,7 @@ first. Gate 4 is a review you run before the PR is merged.
    render, pass its `play` function and have **zero axe violations** (`a11y.test = 'error'`,
    including colour contrast). Fix the component, never disable a rule to make it pass.
 3. **Lighthouse runs before every merge of a feature into `main`.** `pnpm lighthouse` builds the
-   static site and audits home, recap, characters, glossary, My Agents and builds (mobile emulation, 3 runs per
+   static site and audits home, recap, characters, glossary, My Agents, builds and teams (mobile emulation, 3 runs per
    page; Performance is the median of the three scores). Thresholds (`lighthouserc.cjs`):
    Performance ≥ 90, Accessibility = 100, Best Practices ≥ 95, SEO ≥ 95. Never lower a threshold
    (or loosen how runs are aggregated) to merge; fix the regression.
@@ -209,6 +209,21 @@ a suspect is cleared, a company is exposed. Glossary and character texts are the
    Variants (`variants`) are only for builds the sources clearly split; each gets a name.
 6. **Spoiler Agents stay classified** on build pages and in other Agents' W-Engine lists (their
    signature W-Engine) until the reader shows or owns them, as in My Agents.
+
+## Teams (ADR 0016)
+
+1. **The app ranks, it never quantifies.** Every lineup, alternative, Bangboo and W-Engine pick has
+   a standing (`best` / `alternative` / `free` / `skip`) and a one-line reason in our words
+   (≤ `WHY_MAX` characters). Never copy a guide's percentages or damage math into the data: they
+   stay in `docs/research/`. Only `targets` (suggested stat targets) may contain "%".
+2. **Researched and cited like builds**: Prydwen first, Game8 and Mobalytics as cross-checks, the
+   wiki for game facts; every item cites source ids. Mark our own deductions `inferred` (with
+   `confirmInGame` when the game can confirm them).
+3. **Drive Discs and skills come from the builds**; a team guide only adds targets, disagreements
+   and order tweaks. Bangboo (`bangboo.ts`) are wiki data: names from "Other Languages", icons
+   hotlinked, bonus conditions structured.
+4. **A spoiler Agent may only be an anchor** (their whole page stays classified), never a teammate
+   or alternative in another guide (`teams.test.ts`).
 
 ## Conventions
 

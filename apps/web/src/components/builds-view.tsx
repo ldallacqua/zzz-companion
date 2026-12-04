@@ -18,6 +18,7 @@ import { useRoster } from '@/lib/roster-store'
 import { ActiveFilters, AgentFilters, AgentFilterSheet, SortControl } from './agent-filter-controls'
 import { HiddenAgentTile } from './agent-tile'
 import { BuildTile } from './build-tile'
+import { HubSwitch } from './hub-switch'
 import { PageHeading } from './page-heading'
 import { RosterEmpty } from './roster-sections'
 
@@ -88,7 +89,9 @@ export function BuildsView() {
 
   return (
     <>
-      <PageHeading kicker={t('kicker')} title={t('title')} lede={t('lede')} />
+      <PageHeading kicker={t('kicker')} title={t('title')} lede={t('lede')}>
+        <HubSwitch current="builds" className="mt-6" />
+      </PageHeading>
 
       <div className="-mx-4 h-12 gap-3 px-4 sm:-mx-6 sm:px-6 flex items-center justify-between border-y border-border bg-background/90 font-mono text-[0.64rem] tracking-[0.16em] text-muted uppercase">
         <span data-testid="builds-coverage">{t('coverage', { count: builds.length })}</span>

@@ -1,25 +1,34 @@
 import {
   AgentSchema,
   AttributeSchema,
+  BangbooSchema,
   BuildSchema,
   compareVersions,
   DiscSetSchema,
   GameFactionSchema,
+  RoleSchema,
   SpecialtySchema,
+  TeamGuideSchema,
   WEngineSchema,
   type Agent,
   type Attribute,
+  type Bangboo,
   type Build,
   type DiscSet,
   type GameFaction,
+  type Role,
   type Specialty,
+  type TeamGuide,
   type WEngine,
 } from '@zzz/core'
 import { agents as agentInput } from './agents'
+import { bangboo as bangbooInput } from './bangboo'
 import { builds as buildInput, BUILDS_REVIEWED_FOR } from './builds'
 import { discSets as discSetInput } from './disc-sets'
 import { discSetNotes, wEngineNotes } from './gear-notes'
+import { roles as roleInput } from './roles'
 import { stats } from './stats'
+import { teamGuides as guideInput, TEAMS_REVIEWED_FOR } from './team-guides'
 import { wEngines as wEngineInput } from './w-engines'
 import {
   attributes as attributeInput,
@@ -81,5 +90,15 @@ export const GAME_VERSION = agents.reduce(
 export const isSpoilerWEngine = (w: WEngine) =>
   w.signature !== undefined && agentsById.get(w.signature)?.spoiler === true
 
-export { BUILDS_REVIEWED_FOR }
+// --- Teams (ADR 0016) ----------------------------------------------------------------------
+
+export const bangboo: Bangboo[] = bangbooInput.map((b) => BangbooSchema.parse(b))
+export const roles: Role[] = roleInput.map((r) => RoleSchema.parse(r))
+export const teamGuides: TeamGuide[] = guideInput.map((g) => TeamGuideSchema.parse(g))
+
+export const bangbooById = new Map(bangboo.map((b) => [b.id, b]))
+export const rolesById = new Map(roles.map((r) => [r.id, r]))
+export const teamGuidesByAnchor = new Map(teamGuides.map((g) => [g.anchor, g]))
+
+export { BUILDS_REVIEWED_FOR, TEAMS_REVIEWED_FOR }
 export { fixedSlotStats, slotStats, stats, substatPool } from './stats'

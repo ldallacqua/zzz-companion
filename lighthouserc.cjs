@@ -34,6 +34,9 @@ module.exports = {
         // Builds: the index (~60 icons, like My Agents) and one Agent's page.
         'http://localhost/en/builds/',
         'http://localhost/pt-BR/builds/ellen/',
+        // Teams: the index and one team page (lineups, Bangboo and W-Engine icons).
+        'http://localhost/en/teams/',
+        'http://localhost/pt-BR/teams/jane/',
         // A character file as a first-time visitor sees it (the generic locked shell).
         'http://localhost/en/characters/nicole/',
       ],
