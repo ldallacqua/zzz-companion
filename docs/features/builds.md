@@ -35,9 +35,11 @@ What to equip on every Agent. Data and sourcing: [ADR 0015](../adr/0015-builds-d
 - **Substats** and **skill priority** as ordered chains (ties shown with "="). Substats add
   suggested targets when the build has them (e.g. CRIT Rate near 200% with 2,300–2,600+ DEF), and
   skill priority starts with the Core Skill when the Agent's kit calls for it.
-- **Best teams**: the lineups the Agent plays in, linking to each team page ([Teams](teams.md)).
+- **Best teams**: the lineups the Agent plays in. Each card opens that lineup's rotation on its team
+  page (`/teams/sunbringer/#nicole/rotation`), or the team when the lineup has no rotation yet
+  ([Teams](teams.md), [ADR 0019](../adr/0019-rotations.md)). This is how a build page answers "how do I
+  play this Agent?": a rotation belongs to a lineup, so the build has no rotation section of its own.
   A team page shows only what the team changes in this build ([ADR 0018](../adr/0018-team-pages-show-the-team.md)).
-- **Rotation**: reserved, "Soon": how to play the build in each team, per variant.
 - No sources section: the guides are credited once, in the site footer
   ([ADR 0017](../adr/0017-sources-backstage.md)); each build keeps its source link in the data. If
   builds were last reviewed for an older version than the game's, a warning under the title says
@@ -60,4 +62,4 @@ What to equip on every Agent. Data and sourcing: [ADR 0015](../adr/0015-builds-d
 ## Not in v1
 
 - W-Engine sync with accounts, a Drive Disc inventory and "what your gear is missing".
-- Mindscape-specific notes, rotations.
+- Mindscape-specific notes.

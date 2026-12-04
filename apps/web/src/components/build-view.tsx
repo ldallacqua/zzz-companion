@@ -62,7 +62,6 @@ import { useDocumentTitle } from '@/lib/use-document-title'
 import { useRoster } from '@/lib/roster-store'
 import { agentColor, HiddenAgentTile } from './agent-tile'
 import { TraitIcon } from '@/lib/trait-icons'
-import { ComingSoonPanel } from './coming-soon-panel'
 import { DiscSetCard } from './disc-set-card'
 import { LoadoutBoard } from './loadout-board'
 import { PriorityChain } from './priority-chain'
@@ -163,7 +162,7 @@ export function Section({
   reveal?: boolean
 }) {
   const section = (
-    <section id={id} className={cn('scroll-mt-28', !first && 'mt-14')} data-testid={testId}>
+    <section id={id} className={cn('scroll-mt-6', !first && 'mt-14')} data-testid={testId}>
       <h2 className="gap-2.5 text-3xl flex items-center display">
         <Icon className="size-6 shrink-0 text-(--agent)" aria-hidden />
         {title}
@@ -209,7 +208,6 @@ function OpenBuild({
 }) {
   const t = useTranslations('builds')
   const ta = useTranslations('agents')
-  const tf = useTranslations('features')
   const locale = useLocale() as Locale
   const color = agentColor(agent)
   const name = agent.name[locale]
@@ -479,12 +477,6 @@ function OpenBuild({
           </Section>
 
           <BestTeams agentId={agent.id} name={short} roster={roster} />
-
-          <Reveal variants={riseInSolid}>
-            <ComingSoonPanel id="rotation" title={t('rotation')} badge={tf('soonBadge')}>
-              {t('rotationBody', { name: short })}
-            </ComingSoonPanel>
-          </Reveal>
         </div>
       </div>
       <p role="status" aria-live="polite" className="sr-only">
@@ -494,7 +486,7 @@ function OpenBuild({
   )
 }
 
-/** The lineups this Agent plays in (their own guide's first), linking to each team page. */
+/** The lineups this Agent plays in (their own guide's first), each linking to its rotation. */
 function BestTeams({
   agentId,
   name,
@@ -517,7 +509,13 @@ function BestTeams({
         <ul className="gap-3 lg:grid-cols-2 grid">
           {teams.map(({ guide, lineup }) => (
             <li key={`${guide.anchor}-${lineup.id}`}>
-              <TeamCard guide={guide} lineup={lineup} roster={roster} titleBy="lineup" />
+              <TeamCard
+                guide={guide}
+                lineup={lineup}
+                roster={roster}
+                titleBy="lineup"
+                opens="rotation"
+              />
             </li>
           ))}
         </ul>

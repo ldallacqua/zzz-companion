@@ -51,6 +51,10 @@ Agent's build: the same Sunbringer burst follows a different setup with Roxy, Ni
    Ataque em Cadeia, Assistência Rápida, Atordoamento). Kit names (Wishfire, Passion State, Eye of
    the Storm) stay as the guides write them, explained in the terms, until their pt-BR names are
    checked on the wiki's "Other Languages" tables.
+6. **Build pages link to rotations; they don't have one.** The build page's reserved "Rotation"
+   panel is gone. Its "Best teams" cards open each lineup at its rotation
+   (`/teams/{anchor}#{lineup}/rotation`); the team page selects the lineup, jumps to the rotation,
+   then keeps only `#{lineup}` in the address. A lineup without a rotation opens its team page.
 
 ## What v1 leaves for later
 

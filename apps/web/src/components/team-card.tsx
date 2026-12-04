@@ -121,13 +121,15 @@ export function useAgentName(roster: RosterView | null) {
 
 /**
  * A lineup as a compact card: its three Agents in game order, its standing and, once the roster
- * loads, whether the reader can field it. Links to the lineup on its team page.
+ * loads, whether the reader can field it. Links to the lineup on its team page, or straight to its
+ * rotation.
  */
 export function TeamCard({
   guide,
   lineup,
   roster,
   titleBy = 'anchor',
+  opens = 'team',
 }: {
   guide: TeamGuide
   lineup: Lineup
@@ -137,6 +139,11 @@ export function TeamCard({
    * where several cards share an anchor and only the lineup tells them apart).
    */
   titleBy?: 'anchor' | 'lineup'
+  /**
+   * Where the card leads: the lineup on its team page, or its rotation (a build page, where the
+   * reader wants to know how to play the Agent). A lineup with no rotation yet opens the team.
+   */
+  opens?: 'team' | 'rotation'
 }) {
   const t = useTranslations('teams')
   const locale = useLocale() as Locale
@@ -151,9 +158,11 @@ export function TeamCard({
       ? agentShortName(anchor)[locale]
       : guide.anchor
   const isFirst = guide.lineups[0]?.id === lineup.id
+  const toRotation = opens === 'rotation' && lineup.rotation !== undefined
+  const hash = toRotation ? `#${lineup.id}/rotation` : isFirst ? '' : `#${lineup.id}`
   return (
     <Link
-      href={`/teams/${guide.anchor}${isFirst ? '' : `#${lineup.id}`}`}
+      href={`/teams/${guide.anchor}${hash}`}
       data-testid={`team-card-${guide.anchor}-${lineup.id}`}
       className="group block bg-border p-px focus-inset transition-colors chamfer-sm hover:bg-primary"
     >
@@ -196,7 +205,7 @@ export function TeamCard({
           </p>
         )}
         <span className="gap-1.5 text-xs font-semibold mt-auto inline-flex items-center font-mono tracking-[0.14em] text-primary uppercase">
-          {t('openTeam')}
+          {t(toRotation ? 'openRotation' : 'openTeam')}
           <ArrowRight
             className="size-3.5 group-hover:translate-x-0.5 transition-transform"
             aria-hidden

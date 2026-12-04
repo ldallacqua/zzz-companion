@@ -61,12 +61,22 @@ type SectionKey = 'team' | 'order' | 'rotation' | 'builds' | 'bangboo' | 'improv
 const INDEXED: SectionKey[] = ['team', 'order', 'rotation', 'builds', 'bangboo']
 const sectionId = (key: SectionKey) => `s-${key}`
 
-/** The URL hash, as a store: the lineup lives there so each lineup has a shareable link. */
+/**
+ * The URL hash, as a store: the lineup lives there so each lineup has a shareable link. A link can
+ * add a section after a slash (`#nicole/rotation`, from a build page): the page opens that lineup,
+ * jumps to the section, then keeps only the lineup in the hash.
+ */
 const subscribeHash = (onChange: () => void) => {
   window.addEventListener('hashchange', onChange)
   return () => window.removeEventListener('hashchange', onChange)
 }
 const readHash = () => decodeURIComponent(window.location.hash.slice(1))
+/** Puts a lineup in the hash (none for the guide's first lineup) without adding a history entry. */
+const writeLineup = (guide: TeamGuide, id: string) => {
+  const url = id === guide.lineups[0]!.id ? window.location.pathname : `#${id}`
+  window.history.replaceState(window.history.state, '', url)
+  window.dispatchEvent(new HashChangeEvent('hashchange'))
+}
 
 /** A day (YYYY-MM-DD) in the reader's calendar ("Dec 3, 2026"). */
 const formatDay = (date: string, locale: string) =>
@@ -132,12 +142,20 @@ function OpenTeam({
   useDocumentTitle(`${t('docTitle', { name: short })} · ZZZ Companion`)
 
   const hash = useSyncExternalStore(subscribeHash, readHash, () => '')
-  const lineup = guide.lineups.find((l) => l.id === hash) ?? guide.lineups[0]!
-  const selectLineup = (id: string) => {
-    const url = id === guide.lineups[0]!.id ? window.location.pathname : `#${id}`
-    window.history.replaceState(window.history.state, '', url)
-    window.dispatchEvent(new HashChangeEvent('hashchange'))
-  }
+  const [lineupId, section] = hash.split('/')
+  const lineup = guide.lineups.find((l) => l.id === lineupId) ?? guide.lineups[0]!
+  const selectLineup = (id: string) => writeLineup(guide, id)
+  // A section in the link: jump there once this lineup is on screen, then drop it from the hash,
+  // so the address stays the lineup's own link.
+  useEffect(() => {
+    if (!section) return
+    const key = INDEXED.find((k) => k === section)
+    const frame = requestAnimationFrame(() => {
+      if (key) jumpTo(sectionId(key))
+      writeLineup(guide, lineup.id)
+    })
+    return () => cancelAnimationFrame(frame)
+  }, [section, lineup.id, guide])
   const stale = compareVersions(guide.gameVersion, GAME_VERSION) < 0
 
   return (
@@ -196,10 +214,7 @@ function OpenTeam({
           lede={t('teamLede')}
           testId="team"
         >
-          <p className="mb-4 gap-2 flex flex-wrap items-center">
-            <StandingBadge standing={lineup.standing} />
-            <span className="font-semibold">{lineup.name[locale]}</span>
-          </p>
+          <LineupLabel lineup={lineup} />
           <TeamLineup lineup={lineup} roster={roster} />
         </Section>
 
@@ -221,6 +236,7 @@ function OpenTeam({
           testId="team-rotation"
           reveal={false}
         >
+          <LineupLabel lineup={lineup} />
           <TeamRotation lineup={lineup} roster={roster} />
         </Section>
 
@@ -484,6 +500,20 @@ function AgentHeading({ agentId, roster }: { agentId: string; roster: RosterView
       <LineupIcon agentId={agentId} roster={roster} size="sm" />
       {nameOf(agentId)}
     </h3>
+  )
+}
+
+/**
+ * Which lineup a section is about ("Alternative · With Nicole"). The rotation repeats it: a reader
+ * who lands there from a build page, or scrolls down after switching, is far from the switch.
+ */
+function LineupLabel({ lineup }: { lineup: Lineup }) {
+  const locale = useLocale() as Locale
+  return (
+    <p className="mb-4 gap-2 flex flex-wrap items-center" data-testid="lineup-label">
+      <StandingBadge standing={lineup.standing} />
+      <span className="font-semibold">{lineup.name[locale]}</span>
+    </p>
   )
 }
 

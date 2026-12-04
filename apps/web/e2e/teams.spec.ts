@@ -149,15 +149,33 @@ test.describe('Teams', () => {
     ).toHaveAttribute('aria-current', 'page')
   })
 
-  test('a build page lists the teams the Agent plays in', async ({ page }) => {
+  test('a build page lists the teams the Agent plays in, each opening its rotation', async ({
+    page,
+  }) => {
     await open(page, '/en/builds/robin/')
     const panel = page.getByTestId('best-teams')
-    await expect(panel.getByTestId('team-card-sunbringer-stun')).toBeVisible()
+    await expect(panel.getByTestId('team-card-sunbringer-stun')).toContainText('See the rotation')
+    await expect(page.getByText('Soon', { exact: true })).toHaveCount(0)
+
+    // The first lineup: the page lands on the rotation, and the address keeps no hash.
     await panel.getByTestId('team-card-sunbringer-stun').click()
     await expect(page).toHaveURL(/\/en\/teams\/sunbringer\/$/)
+    await expect(page.getByRole('heading', { name: 'Rotation', level: 2 })).toBeFocused()
+    await expect(page.getByTestId('team-rotation')).toBeInViewport()
+
+    // Another lineup: it is selected, and the address keeps only the lineup.
+    await open(page, '/en/builds/robin/')
+    await page.getByTestId('best-teams').getByTestId('team-card-sunbringer-nicole').click()
+    await expect(page).toHaveURL(/\/en\/teams\/sunbringer\/#nicole$/)
+    await expect(page.getByRole('heading', { name: 'Rotation', level: 2 })).toBeFocused()
+    await expect(page.getByTestId('team-rotation').getByTestId('lineup-label')).toHaveText(
+      /With Nicole/,
+    )
 
     await open(page, '/en/builds/billy/')
-    await expect(page.getByTestId('best-teams')).toContainText('No team guide for Billy yet.')
+    await expect(page.getByTestId('best-teams')).toContainText(
+      'No team guide for Billy yet, so no rotation either.',
+    )
   })
 
   test('no spoiler Agent is in the HTML of the team pages', async ({ request }) => {

@@ -25,10 +25,14 @@ research notes: [research-in-app.md](research-in-app.md).
   come first, and each card says Ready / 1 Agent away / Needs n, with who's missing. Without one, a
   hint links to My Agents. `#team-{anchor}` brings a card into view ("All teams" links back there).
 - **`/[locale]/teams/[anchor]/`**: one static page per guide. The lineup is in the URL hash
-  (`/teams/jane/#seth`); the first lineup has none.
+  (`/teams/jane/#seth`); the first lineup has none. A link can add a section after a slash
+  (`#seth/rotation`): the page opens that lineup, jumps to the section and focuses its heading,
+  then keeps only the lineup in the hash. The Rotation section repeats the lineup's name and
+  standing, so a reader who lands there knows which lineup they're reading.
 - **Build pages** get a "Best teams" section: the lineups the Agent plays in (their own guide's
-  first, up to four), titled by lineup with the anchor above, linking to each team page, or "No
-  team guide yet".
+  first, up to four), titled by lineup with the anchor above. Each card says "See the rotation"
+  and opens the lineup at its rotation; a lineup without one opens its team page. With no guide,
+  the section says there's no rotation yet either.
 - **Navigation**: Teams shares the Builds tab. A "Builds | Teams" switch (links with
   `aria-current`) sits under the title of both index pages, and the Builds tab stays active on
   `/teams`.
