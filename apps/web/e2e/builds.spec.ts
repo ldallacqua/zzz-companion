@@ -39,12 +39,12 @@ test.describe('Builds', () => {
     await expect(page.getByTestId('builds-hint')).toBeVisible()
     await expect(page.getByTestId('builds-yours')).toHaveCount(0)
 
-    await page.evaluate(() =>
-      localStorage.setItem(
-        'zzz-roster',
-        JSON.stringify({ state: { owned: { ellen: 2, caesar: 6 }, revealed: [] }, version: 1 }),
-      ),
-    )
+    // Written before the page's scripts run: a write from page.evaluate races the store,
+    // which can persist the empty guest roster over it.
+    await page.addInitScript(() => {
+      const state = { owned: { ellen: 2, caesar: 6 }, owner: null, dirty: false, revealed: [] }
+      localStorage.setItem('zzz-roster', JSON.stringify({ state, version: 1 }))
+    })
     await open(page, '/en/builds')
     const yours = page.getByTestId('builds-yours')
     await expect(yours.getByRole('link')).toHaveCount(2)

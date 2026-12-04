@@ -5,16 +5,27 @@ import { motion } from 'motion/react'
 import { useLocale, useTranslations } from 'next-intl'
 import { Check, ChevronDown } from 'lucide-react'
 import { Badge, cn, stampIn } from '@zzz/ui'
-import type { BuildVariant, Locale, WEngine } from '@zzz/core'
+import type { LocalizedText, Locale, Obtain, Standing, WEngine } from '@zzz/core'
 import { wEnginesById } from '@zzz/game'
 import { GameIcon } from './game-icon'
+import { ObtainLine, StandingBadge } from './standing-badge'
 
 /** Rows shown before "Show n more". */
 const VISIBLE = 4
 
+/** A ranked pick. Team pages add a standing, a reason and where to get it. */
+export interface LadderPick {
+  id: string
+  phase: number
+  standing?: Standing
+  /** Why it ranks here for this team; shown instead of the item's summary. */
+  why?: LocalizedText
+  obtain?: readonly Obtain[]
+}
+
 export interface WEngineLadderProps {
   agentId: string
-  variant: Pick<BuildVariant, 'wEngines'>
+  variant: { wEngines: readonly LadderPick[] }
   /** W-Engine ids the player marked as owned. */
   owned: readonly string[]
   /** False until the player's W-Engines load: the toggles wait, so a tap is never lost. */
@@ -24,6 +35,8 @@ export interface WEngineLadderProps {
   best: { id: string; rank: number } | null
   /** True for a spoiler Agent's signature the reader hasn't revealed: shown as classified. */
   isClassified: (w: WEngine) => boolean
+  /** Heading level of each W-Engine's name: 4 when the ladder sits under an Agent's h3. */
+  headingLevel?: 3 | 4
 }
 
 /**
@@ -38,6 +51,7 @@ export function WEngineLadder({
   onToggle,
   best,
   isClassified,
+  headingLevel = 3,
 }: WEngineLadderProps) {
   const t = useTranslations('builds')
   const [expanded, setExpanded] = useState(false)
@@ -58,10 +72,14 @@ export function WEngineLadder({
             engine={row.engine}
             rank={row.rank}
             phase={row.phase}
+            standing={row.standing}
+            why={row.why}
+            obtain={row.obtain}
             owned={owned.includes(row.id)}
             hydrated={hydrated}
             best={best?.id === row.id && best.rank > 1}
             classified={isClassified(row.engine)}
+            headingLevel={headingLevel}
             onToggle={() => onToggle(row.id)}
           />
         ))}
@@ -109,27 +127,38 @@ function WEngineRow({
   engine,
   rank,
   phase,
+  standing,
+  why,
+  obtain,
   owned,
   hydrated,
   best,
   classified,
   onToggle,
+  headingLevel,
 }: {
   agentId: string
   engine: WEngine
   rank: number
   phase: number
+  standing?: Standing
+  why?: LocalizedText
+  obtain?: readonly Obtain[]
   owned: boolean
   hydrated: boolean
   best: boolean
   classified: boolean
   onToggle: () => void
+  headingLevel: 3 | 4
 }) {
   const t = useTranslations('builds')
   const locale = useLocale() as Locale
   const top = rank === 1
+  const Heading = headingLevel === 4 ? 'h4' : 'h3'
   const name = classified ? t('classifiedEngine') : engine.name[locale]
-  const summary = classified ? t('classifiedEngineBody') : engine.summary?.[locale]
+  const summary = classified
+    ? t('classifiedEngineBody')
+    : (why?.[locale] ?? engine.summary?.[locale])
   // Only the reader's own taps stamp the check, never the first paint.
   const [stamp, setStamp] = useState(false)
 
@@ -163,6 +192,7 @@ function WEngineRow({
         />
         <div className="min-w-0 flex-1">
           <div className="gap-1.5 flex flex-wrap items-center">
+            {standing && <StandingBadge standing={standing} />}
             {!classified && <RankBadge rank={engine.rank} />}
             {!classified && engine.signature === agentId && (
               <Badge variant="outline" className="px-1.5 text-[0.62rem]">
@@ -183,19 +213,20 @@ function WEngineRow({
               </motion.span>
             )}
           </div>
-          <h3
+          <Heading
             className={cn(
               'mt-1 display leading-none text-balance',
               top ? 'text-2xl sm:text-3xl' : 'text-lg',
             )}
           >
             {name}
-          </h3>
+          </Heading>
           {summary && (
             <p className={cn('mt-1 text-muted', top ? 'text-sm' : 'text-xs sm:text-sm')}>
               {summary}
             </p>
           )}
+          {!classified && obtain && <ObtainLine obtain={obtain} className="mt-1.5" />}
         </div>
         {!classified && (
           <button

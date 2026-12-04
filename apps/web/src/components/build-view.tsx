@@ -12,6 +12,7 @@ import { motion } from 'motion/react'
 import { useLocale, useTranslations } from 'next-intl'
 import {
   ArrowLeft,
+  ArrowRight,
   ArrowUpRight,
   BookMarked,
   Disc3,
@@ -19,6 +20,7 @@ import {
   Sparkles,
   Swords,
   TriangleAlert,
+  Users,
 } from 'lucide-react'
 import {
   Badge,
@@ -35,6 +37,7 @@ import {
   agentShortName,
   bestOwnedWEngine,
   compareVersions,
+  teamsForAgent,
   type Agent,
   type Build,
   type DiscSet,
@@ -49,6 +52,7 @@ import {
   discSetsById,
   GAME_VERSION,
   specialtiesById,
+  teamGuides,
 } from '@zzz/game'
 import { Link } from '@/i18n/navigation'
 import { isHidden } from '@/lib/agent-filters'
@@ -62,6 +66,7 @@ import { ComingSoonPanel } from './coming-soon-panel'
 import { DiscSetCard } from './disc-set-card'
 import { LoadoutBoard } from './loadout-board'
 import { PriorityChain } from './priority-chain'
+import { TeamCard } from './team-card'
 import { WEngineLadder } from './w-engine-ladder'
 
 const GRID =
@@ -108,7 +113,8 @@ export function BuildView({ agentId }: { agentId: string }) {
   )
 }
 
-function BackLink({ href }: { href: string }) {
+/** Back to a list page ("All builds" unless a label is given). */
+export function BackLink({ href, label }: { href: string; label?: string }) {
   const t = useTranslations('builds')
   return (
     <Link
@@ -116,12 +122,12 @@ function BackLink({ href }: { href: string }) {
       className="min-h-10 gap-2 font-semibold text-xs inline-flex items-center font-mono tracking-[0.2em] text-muted uppercase focus-inset transition-colors hover:text-primary"
     >
       <ArrowLeft className="size-4" aria-hidden />
-      {t('back')}
+      {label ?? t('back')}
     </Link>
   )
 }
 
-function Kicker({ children }: { children: ReactNode }) {
+export function Kicker({ children }: { children: ReactNode }) {
   return (
     <p className="gap-3 text-xs font-semibold flex items-center font-mono tracking-[0.3em] text-primary uppercase">
       <span className="w-8 h-px bg-primary" aria-hidden />
@@ -130,13 +136,15 @@ function Kicker({ children }: { children: ReactNode }) {
   )
 }
 
-function Section({
+/** A page section: display title with the Agent-coloured icon, a lede, then its content. */
+export function Section({
   title,
   icon: Icon,
   lede,
   children,
   testId,
   first,
+  id,
 }: {
   title: string
   icon: typeof Swords
@@ -145,11 +153,13 @@ function Section({
   testId?: string
   /** The column's first section (no top margin). */
   first?: boolean
+  /** Anchor for in-page links (scrolls clear of the sticky header). */
+  id?: string
 }) {
   return (
     // Each section is its own Reveal, so spacing goes on the section, not via :first-child.
     <Reveal variants={riseInSolid}>
-      <section className={first ? undefined : 'mt-14'} data-testid={testId}>
+      <section id={id} className={cn('scroll-mt-28', !first && 'mt-14')} data-testid={testId}>
         <h2 className="gap-2.5 text-3xl flex items-center display">
           <Icon className="size-6 shrink-0 text-(--agent)" aria-hidden />
           {title}
@@ -437,6 +447,8 @@ function OpenBuild({
             />
           </Section>
 
+          <BestTeams agentId={agent.id} name={short} roster={roster} />
+
           <Reveal variants={riseInSolid}>
             <ComingSoonPanel id="rotation" title={t('rotation')} badge={tf('soonBadge')}>
               {t('rotationBody', { name: short })}
@@ -481,8 +493,49 @@ function OpenBuild({
   )
 }
 
+/** The lineups this Agent plays in (their own guide's first), linking to each team page. */
+function BestTeams({
+  agentId,
+  name,
+  roster,
+}: {
+  agentId: string
+  name: string
+  roster: { owned: Record<string, number>; revealed: readonly string[] } | null
+}) {
+  const t = useTranslations('builds')
+  const teams = teamsForAgent(teamGuides, agentId).slice(0, 4)
+  return (
+    <Section
+      title={t('bestTeams')}
+      icon={Users}
+      lede={teams.length > 0 ? t('bestTeamsLede', { name }) : undefined}
+      testId="best-teams"
+    >
+      {teams.length > 0 ? (
+        <ul className="gap-3 lg:grid-cols-2 grid">
+          {teams.map(({ guide, lineup }) => (
+            <li key={`${guide.anchor}-${lineup.id}`}>
+              <TeamCard guide={guide} lineup={lineup} roster={roster} titleBy="lineup" />
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <p className="text-sm text-muted">{t('noTeams', { name })}</p>
+      )}
+      <Link
+        href="/teams"
+        className="mt-3 min-h-10 gap-1.5 text-xs font-semibold inline-flex items-center font-mono tracking-[0.14em] text-primary uppercase focus-inset hover:text-foreground"
+      >
+        {t('allTeams')}
+        <ArrowRight className="size-3.5" aria-hidden />
+      </Link>
+    </Section>
+  )
+}
+
 /** Marks a link that opens in a new tab (icon + words for screen readers). */
-function NewTab() {
+export function NewTab() {
   const tr = useTranslations('recap')
   return (
     <>

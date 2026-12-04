@@ -11,8 +11,8 @@ import { bootScript, Providers } from '@/components/providers'
 import { MobileNav, SiteHeader } from '@/components/site-header'
 import { SiteFooter } from '@/components/site-footer'
 
-/** Message namespaces only one route uses (the builds pages add `builds` themselves). */
-const ROUTE_ONLY_MESSAGES = ['builds']
+/** Message namespaces only some routes use (the builds and teams pages add them themselves). */
+const ROUTE_ONLY_MESSAGES = ['builds', 'teams']
 import { ProgressPicker } from '@/components/progress-picker'
 import { SettingsSheet } from '@/components/settings-sheet'
 import { LazyAccountSync } from '@/lib/account-sync-lazy'
