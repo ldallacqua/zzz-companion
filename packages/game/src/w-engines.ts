@@ -6,7 +6,8 @@ import type { WEngineInput } from '@zzz/core'
  * W-Engine, its Agent. Names: the page's "Other Languages" table (pt-BR = the Portuguese client).
  * Icons are © HoYoverse and hotlinked from the wiki CDN, never committed.
  *
- * What each one does, in our words, lives in `gear-notes.ts`.
+ * What each one does, in our words, lives in `gear-notes.ts`. `obtain` (where to get it) is filled
+ * in for the W-Engines the builds and team guides were researched with, as of v3.4.
  */
 export const wEngines: WEngineInput[] = [
   {
@@ -188,6 +189,7 @@ export const wEngines: WEngineInput[] = [
     specialty: 'armorer',
     released: '2026-09-09',
     icon: 'https://static.wikia.nocookie.net/zenless-zone-zero/images/7/74/W-Engine_Bloodmarrow_Coffer.png/revision/latest?cb=20260913022416',
+    obtain: [{ kind: 'battle-pass', tier: 'paid' }],
   },
   {
     id: 'boisterous-echoes',
@@ -237,6 +239,7 @@ export const wEngines: WEngineInput[] = [
     specialty: 'armorer',
     released: '2026-09-09',
     icon: 'https://static.wikia.nocookie.net/zenless-zone-zero/images/d/d1/W-Engine_Catty_Luck.png/revision/latest?cb=20260913022448',
+    obtain: [{ kind: 'shop', shop: 'box-galaxy' }, { kind: 'any-banner' }],
   },
   {
     id: 'cauldron-of-clarity',
@@ -289,6 +292,7 @@ export const wEngines: WEngineInput[] = [
     signature: 'claret',
     released: '2026-09-09',
     icon: 'https://static.wikia.nocookie.net/zenless-zone-zero/images/1/15/W-Engine_Crimson_Thirst.png/revision/latest?cb=20260909064938',
+    obtain: [{ kind: 'limited-rerun' }],
   },
   {
     id: 'deep-sea-visitor',
@@ -387,6 +391,7 @@ export const wEngines: WEngineInput[] = [
     signature: 'grace',
     released: '2024-07-04',
     icon: 'https://static.wikia.nocookie.net/zenless-zone-zero/images/f/f0/W-Engine_Fusion_Compiler.png/revision/latest?cb=20250426034241',
+    obtain: [{ kind: 'standard-banner' }, { kind: 'shop', shop: 'residual-signal' }],
   },
   {
     id: 'gilded-blossom',
@@ -422,6 +427,7 @@ export const wEngines: WEngineInput[] = [
     signature: 'zhao',
     released: '2025-12-30',
     icon: 'https://static.wikia.nocookie.net/zenless-zone-zero/images/3/3e/W-Engine_Half-Sugar_Bunny.png/revision/latest?cb=20251230040148',
+    obtain: [{ kind: 'limited-rerun' }],
   },
   {
     id: 'heartstring-nocturne',
@@ -440,6 +446,7 @@ export const wEngines: WEngineInput[] = [
     signature: 'koleda',
     released: '2024-07-04',
     icon: 'https://static.wikia.nocookie.net/zenless-zone-zero/images/c/c8/W-Engine_Hellfire_Gears.png/revision/latest?cb=20250426034302',
+    obtain: [{ kind: 'standard-banner' }],
   },
   {
     id: 'housekeeper',
@@ -476,6 +483,7 @@ export const wEngines: WEngineInput[] = [
     signature: 'robin',
     released: '2026-12-02',
     icon: 'https://static.wikia.nocookie.net/zenless-zone-zero/images/4/44/W-Engine_Iridescent_Starsong_Icon.png/revision/latest?cb=20261202054223',
+    obtain: [{ kind: 'limited-banner', until: '2027-01-12' }],
   },
   {
     id: 'joyau-dore',
@@ -494,6 +502,7 @@ export const wEngines: WEngineInput[] = [
     signature: 'lucy',
     released: '2024-07-04',
     icon: 'https://static.wikia.nocookie.net/zenless-zone-zero/images/3/3d/W-Engine_Kaboom_the_Cannon.png/revision/latest?cb=20250426034653',
+    obtain: [{ kind: 'any-banner' }],
   },
   {
     id: 'knights-extolment',
@@ -529,6 +538,7 @@ export const wEngines: WEngineInput[] = [
     signature: 'yuzuha',
     released: '2025-07-16',
     icon: 'https://static.wikia.nocookie.net/zenless-zone-zero/images/f/fa/W-Engine_Metanukimorphosis.png/revision/latest?cb=20250716041743',
+    obtain: [{ kind: 'limited-rerun' }],
   },
   {
     id: 'myriad-eclipse',
@@ -564,6 +574,7 @@ export const wEngines: WEngineInput[] = [
     specialty: 'defense',
     released: '2024-07-04',
     icon: 'https://static.wikia.nocookie.net/zenless-zone-zero/images/4/41/W-Engine_Original_Transmorpher.png/revision/latest?cb=20250426035134',
+    obtain: [{ kind: 'shop', shop: 'box-galaxy' }, { kind: 'any-banner' }],
   },
   {
     id: 'peacekeeper-specialized',
@@ -573,6 +584,7 @@ export const wEngines: WEngineInput[] = [
     signature: 'seth',
     released: '2024-09-04',
     icon: 'https://static.wikia.nocookie.net/zenless-zone-zero/images/9/9a/W-Engine_Peacekeeper_-_Specialized.png/revision/latest?cb=20250426034503',
+    obtain: [{ kind: 'any-banner' }],
   },
   {
     id: 'plume-of-rebirth',
@@ -591,6 +603,7 @@ export const wEngines: WEngineInput[] = [
     signature: 'alice',
     released: '2025-08-06',
     icon: 'https://static.wikia.nocookie.net/zenless-zone-zero/images/8/86/W-Engine_Practiced_Perfection.png/revision/latest?cb=20250807075942',
+    obtain: [{ kind: 'limited-rerun' }],
   },
   {
     id: 'precious-fossilized-core',
@@ -599,6 +612,7 @@ export const wEngines: WEngineInput[] = [
     specialty: 'stun',
     released: '2024-07-04',
     icon: 'https://static.wikia.nocookie.net/zenless-zone-zero/images/5/5e/W-Engine_Precious_Fossilized_Core.png/revision/latest?cb=20250426035158',
+    obtain: [{ kind: 'shop', shop: 'box-galaxy' }],
   },
   {
     id: 'puzzle-sphere',
@@ -694,6 +708,7 @@ export const wEngines: WEngineInput[] = [
     signature: 'jane',
     released: '2024-09-04',
     icon: 'https://static.wikia.nocookie.net/zenless-zone-zero/images/0/0c/W-Engine_Sharpened_Stinger.png/revision/latest?cb=20250426033910',
+    obtain: [{ kind: 'limited-rerun' }, { kind: 'collectible-exchange' }],
   },
   {
     id: 'six-shooter',
@@ -710,6 +725,7 @@ export const wEngines: WEngineInput[] = [
     specialty: 'support',
     released: '2024-07-04',
     icon: 'https://static.wikia.nocookie.net/zenless-zone-zero/images/a/a3/W-Engine_Slice_of_Time.png/revision/latest?cb=20240602143108',
+    obtain: [{ kind: 'shop', shop: 'box-galaxy' }, { kind: 'any-banner' }],
   },
   {
     id: 'sol-exuvia',
@@ -736,6 +752,7 @@ export const wEngines: WEngineInput[] = [
     specialty: 'defense',
     released: '2024-07-04',
     icon: 'https://static.wikia.nocookie.net/zenless-zone-zero/images/0/00/W-Engine_Spring_Embrace.png/revision/latest?cb=20250426035013',
+    obtain: [{ kind: 'battle-pass', tier: 'paid' }],
   },
   {
     id: 'starlight-engine',
@@ -770,6 +787,7 @@ export const wEngines: WEngineInput[] = [
     specialty: 'stun',
     released: '2024-07-04',
     icon: 'https://static.wikia.nocookie.net/zenless-zone-zero/images/0/00/W-Engine_Steam_Oven.png/revision/latest?cb=20250426035219',
+    obtain: [{ kind: 'shop', shop: 'box-galaxy' }, { kind: 'any-banner' }],
   },
   {
     id: 'steel-cushion',
@@ -822,6 +840,7 @@ export const wEngines: WEngineInput[] = [
     signature: 'nicole',
     released: '2024-07-04',
     icon: 'https://static.wikia.nocookie.net/zenless-zone-zero/images/d/df/W-Engine_The_Vault.png/revision/latest?cb=20250426034842',
+    obtain: [{ kind: 'any-banner' }],
   },
   {
     id: 'thoughtbop',
@@ -831,6 +850,7 @@ export const wEngines: WEngineInput[] = [
     signature: 'sunna',
     released: '2026-02-06',
     icon: 'https://static.wikia.nocookie.net/zenless-zone-zero/images/1/14/W-Engine_Thoughtbop.png/revision/latest?cb=20260206221615',
+    obtain: [{ kind: 'limited-rerun' }],
   },
   {
     id: 'timeweaver',
@@ -858,6 +878,7 @@ export const wEngines: WEngineInput[] = [
     signature: 'caesar',
     released: '2024-09-25',
     icon: 'https://static.wikia.nocookie.net/zenless-zone-zero/images/f/ff/W-Engine_Tusks_of_Fury.png/revision/latest?cb=20250426033726',
+    obtain: [{ kind: 'limited-rerun' }],
   },
   {
     id: 'unfettered-game-ball',
@@ -875,6 +896,7 @@ export const wEngines: WEngineInput[] = [
     signature: 'rina',
     released: '2024-07-04',
     icon: 'https://static.wikia.nocookie.net/zenless-zone-zero/images/3/31/W-Engine_Weeping_Cradle.png/revision/latest?cb=20250426034218',
+    obtain: [{ kind: 'standard-banner' }, { kind: 'shop', shop: 'residual-signal' }],
   },
   {
     id: 'weeping-gemini',
@@ -883,6 +905,7 @@ export const wEngines: WEngineInput[] = [
     specialty: 'anomaly',
     released: '2024-07-04',
     icon: 'https://static.wikia.nocookie.net/zenless-zone-zero/images/2/23/W-Engine_Weeping_Gemini.png/revision/latest?cb=20250426035111',
+    obtain: [{ kind: 'shop', shop: 'box-galaxy' }, { kind: 'any-banner' }],
   },
   {
     id: 'wrathful-vajra',

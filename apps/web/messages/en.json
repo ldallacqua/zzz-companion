@@ -374,7 +374,9 @@
     "bestTeams": "Best teams",
     "bestTeamsLede": "Teams {name} plays in, ranked by the guides.",
     "noTeams": "No team guide for {name} yet.",
-    "allTeams": "All teams"
+    "allTeams": "All teams",
+    "targets": "Suggested targets",
+    "coreSkill": "Core Skill"
   },
   "teams": {
     "kicker": "Squads",
@@ -406,7 +408,7 @@
     "pageKicker": "Team",
     "back": "All teams",
     "docTitle": "{name}’s teams",
-    "agentMetaDescription": "The best teams for {name} in Zenless Zone Zero: lineups, team order, W-Engines, Drive Discs, skill priority and Bangboo.",
+    "agentMetaDescription": "The best teams for {name} in Zenless Zone Zero: lineups, team order, what each build changes in the team, and Bangboo.",
     "lineupLabel": "Lineups for {name}",
     "checked": "Checked {date} · for {version}",
     "stale": "Checked for version {version}; the game is on {current}. Some picks may have changed.",
@@ -417,12 +419,9 @@
     "orderLede": "Set them in this order in the game: the first one starts on the field.",
     "rotation": "Rotation",
     "rotationBody": "Step by step, how this team plays: the opener, the burst on Stun and the usual mistakes.",
-    "wEngines": "W-Engines",
-    "wEnginesLede": "For each Agent, ranked for this team, with where to get them.",
-    "discs": "Drive Discs",
-    "discsLede": "Sets and main stats from each Agent’s build, plus what to aim for in this team.",
-    "skills": "Skill priority",
-    "skillsLede": "What to level first, for each Agent.",
+    "builds": "Builds for this team",
+    "buildsLede": "Each Agent plays their own build. Here, only what this team changes.",
+    "buildsUnchanged": "Nothing changes in this team: use the full build.",
     "improve": "How to improve",
     "improveBody": "Free upgrades first, then what’s worth spending on, ranked.",
     "slot": "Slot {n}",
@@ -462,10 +461,7 @@
       "battle-pass-paid": "Paid battle pass",
       "battle-pass-free": "Free battle pass"
     },
-    "fromBuild": "From {name}’s build",
     "fullBuild": "Full build: {name}",
-    "targets": "Suggested targets",
-    "coreSkill": "Core Skill",
     "classifiedTitle": "Classified team",
     "classifiedBody": "This team is built around an Agent from a part of the story you haven’t reached. Show them to see the team."
   },

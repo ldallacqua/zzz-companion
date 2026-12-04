@@ -29,23 +29,12 @@ const overflow = (page: Page) =>
   page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)
 
 const SECTIONS = {
-  en: [
-    'The team',
-    'Team order',
-    'Rotation',
-    'W-Engines',
-    'Drive Discs',
-    'Skill priority',
-    'Bangboo',
-    'How to improve',
-  ],
+  en: ['The team', 'Team order', 'Rotation', 'Builds for this team', 'Bangboo', 'How to improve'],
   'pt-BR': [
     'A equipe',
     'Ordem da equipe',
     'Rotação',
-    'Motores-W',
-    'Discos',
-    'Prioridade de habilidades',
+    'Builds neste time',
     'Bangboo',
     'Como melhorar',
   ],

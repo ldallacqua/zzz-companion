@@ -1,5 +1,7 @@
 import type { BuildInput } from '@zzz/core'
 
+const t = (en: string, pt: string) => ({ en, 'pt-BR': pt })
+
 /**
  * Recommended builds (ADR 0015), one per Agent, compiled from each Agent's community build guide
  * (linked in `sources`; `updated` = the game version the guide's picks last changed in) and
@@ -63,8 +65,8 @@ export const builds: BuildInput[] = [
         id: 'standard',
         wEngines: [
           { id: 'hellfire-gears', phase: 1 },
-          { id: 'steam-oven', phase: 5 },
-          { id: 'precious-fossilized-core', phase: 5 },
+          { id: 'steam-oven', phase: 5, free: true },
+          { id: 'precious-fossilized-core', phase: 5, free: true },
           { id: 'the-restrained', phase: 1 },
           { id: 'demara-battery-mark-ii', phase: 5 },
         ],
@@ -716,9 +718,16 @@ export const builds: BuildInput[] = [
         id: 'standard',
         wEngines: [
           { id: 'sharpened-stinger', phase: 5 },
-          { id: 'practiced-perfection', phase: 1 },
+          {
+            id: 'practiced-perfection',
+            phase: 1,
+            why: t(
+              'About as good as her own; not worth buying if you have hers. On Alice’s banner from Jan 1, 2027.',
+              'Quase igual ao dela; não vale comprar se já tem o dela. No banner da Alice a partir de 1/1/2027.',
+            ),
+          },
           { id: 'fusion-compiler', phase: 1 },
-          { id: 'weeping-gemini', phase: 5 },
+          { id: 'weeping-gemini', phase: 5, free: true },
         ],
         discs: [
           {
@@ -733,6 +742,13 @@ export const builds: BuildInput[] = [
         },
         substats: [['anomaly-proficiency', 'atk-pct'], ['pen'], ['atk']],
         skills: ['chain', 'special', 'basic', 'dodge', 'assist'],
+        coreFirst: true,
+        targets: [
+          t(
+            '375–420+ Anomaly Proficiency in combat (team buffs such as Seth’s shield count), 2,300–2,800+ ATK',
+            '375–420+ de Proficiência de Anomalia em combate (buffs do time, como o escudo do Seth, contam), 2.300–2.800+ de ATQ',
+          ),
+        ],
       },
     ],
   },
@@ -1106,10 +1122,17 @@ export const builds: BuildInput[] = [
       {
         id: 'standard',
         wEngines: [
-          { id: 'the-vault', phase: 5 },
+          {
+            id: 'the-vault',
+            phase: 5,
+            why: t(
+              'Squad DMG and Energy Regen when Nicole uses her EX Special.',
+              'Dano da equipe e Recuperação de Energia quando a Nicole usa o Especial EX.',
+            ),
+          },
           { id: 'weeping-cradle', phase: 1 },
           { id: 'kaboom-the-cannon', phase: 5 },
-          { id: 'slice-of-time', phase: 5 },
+          { id: 'slice-of-time', phase: 5, free: true },
           { id: 'reverb-mark-ii', phase: 5 },
           { id: 'unfettered-game-ball', phase: 5 },
         ],
@@ -1525,8 +1548,20 @@ export const builds: BuildInput[] = [
         wEngines: [
           { id: 'iridescent-starsong', phase: 1 },
           { id: 'tusks-of-fury', phase: 1 },
-          { id: 'half-sugar-bunny', phase: 1 },
-          { id: 'original-transmorpher', phase: 5 },
+          {
+            id: 'half-sugar-bunny',
+            phase: 1,
+            why: t(
+              'Zhao’s signature, nearly tied with the free pick; only from her banner.',
+              'Assinatura da Zhao, quase empatada com a opção grátis; só no banner dela.',
+            ),
+          },
+          {
+            id: 'original-transmorpher',
+            phase: 5,
+            free: true,
+            why: t('Extra copies only add HP.', 'Cópias extras só somam PV.'),
+          },
         ],
         discs: [{ four: 'bunny-in-wonderland', two: [['yunkui-tales']] }],
         main: {
@@ -1536,6 +1571,12 @@ export const builds: BuildInput[] = [
         },
         substats: [['hp-pct'], ['hp'], ['crit-rate', 'crit-dmg']],
         skills: ['special', 'assist', 'chain', 'basic', 'dodge'],
+        targets: [
+          t(
+            '26,000 HP: her DEF buff peaks there.',
+            '26.000 de PV: o buff de DEF dela chega ao máximo aí.',
+          ),
+        ],
       },
     ],
   },
@@ -1616,7 +1657,7 @@ export const builds: BuildInput[] = [
           { id: 'peacekeeper-specialized', phase: 5 },
           { id: 'spring-embrace', phase: 5 },
           { id: 'bunny-band', phase: 5 },
-          { id: 'original-transmorpher', phase: 5 },
+          { id: 'original-transmorpher', phase: 5, free: true },
         ],
         discs: [
           { four: 'astral-voice', two: [['swing-jazz'], ['freedom-blues', 'chaos-jazz']] },
@@ -1630,6 +1671,13 @@ export const builds: BuildInput[] = [
         },
         substats: [['atk-pct'], ['anomaly-proficiency'], ['atk'], ['pen']],
         skills: ['chain', 'special', 'assist', 'basic', 'dodge'],
+        coreFirst: true,
+        targets: [
+          t(
+            '2,600–3,200+ ATK on the Agent screen: his shield uses it, not in-combat buffs',
+            '2.600–3.200+ de ATQ na tela do Agente: o escudo usa esse valor, não os buffs de combate',
+          ),
+        ],
       },
     ],
   },
@@ -1865,7 +1913,7 @@ export const builds: BuildInput[] = [
           { id: 'dragonfire-mirage', phase: 1 },
           { id: 'crimson-thirst', phase: 1 },
           { id: 'bloodmarrow-coffer', phase: 5 },
-          { id: 'catty-luck', phase: 5 },
+          { id: 'catty-luck', phase: 5, free: true },
         ],
         discs: [
           {
@@ -1881,6 +1929,17 @@ export const builds: BuildInput[] = [
         },
         substats: [['crit-rate'], ['def-pct'], ['crit-dmg'], ['pen'], ['def']],
         skills: ['chain', 'special', 'basic', 'assist', 'dodge'],
+        coreFirst: true,
+        targets: [
+          t(
+            '2,300–2,600+ DEF and 128% CRIT Rate on the stats screen, close to 200% with team buffs',
+            '2.300–2.600+ de DEF e 128% de Taxa CRIT na tela de status, perto de 200% com os buffs da equipe',
+          ),
+          t(
+            'Build CRIT Rate, not CRIT DMG: her kit turns CRIT DMG into CRIT Rate.',
+            'Monte Taxa CRIT, não Dano CRIT: o kit dela converte Dano CRIT em Taxa CRIT.',
+          ),
+        ],
       },
     ],
   },
@@ -2142,7 +2201,14 @@ export const builds: BuildInput[] = [
         wEngines: [
           { id: 'weeping-cradle', phase: 5 },
           { id: 'thoughtbop', phase: 1 },
-          { id: 'metanukimorphosis', phase: 1 },
+          {
+            id: 'metanukimorphosis',
+            phase: 1,
+            why: t(
+              'Her own W-Engine: one copy does about what five of Weeping Cradle do.',
+              'O Motor-W dela: uma cópia rende quase o mesmo que cinco do Berço Choroso.',
+            ),
+          },
           { id: 'kaboom-the-cannon', phase: 5 },
           { id: 'unfettered-game-ball', phase: 5 },
         ],
@@ -2167,6 +2233,12 @@ export const builds: BuildInput[] = [
         },
         substats: [['atk-pct'], ['atk'], ['anomaly-proficiency'], ['pen']],
         skills: ['basic', 'chain', 'special', 'assist', 'dodge'],
+        targets: [
+          t(
+            '3,000+ ATK, then Anomaly Proficiency',
+            '3.000+ de ATQ, depois Proficiência de Anomalia',
+          ),
+        ],
       },
       {
         id: 'physical',
@@ -2174,7 +2246,14 @@ export const builds: BuildInput[] = [
         wEngines: [
           { id: 'weeping-cradle', phase: 5 },
           { id: 'thoughtbop', phase: 1 },
-          { id: 'metanukimorphosis', phase: 1 },
+          {
+            id: 'metanukimorphosis',
+            phase: 1,
+            why: t(
+              'Her own W-Engine: one copy does about what five of Weeping Cradle do.',
+              'O Motor-W dela: uma cópia rende quase o mesmo que cinco do Berço Choroso.',
+            ),
+          },
           { id: 'kaboom-the-cannon', phase: 5 },
           { id: 'unfettered-game-ball', phase: 5 },
         ],
@@ -2205,6 +2284,12 @@ export const builds: BuildInput[] = [
           ['pen'],
         ],
         skills: ['basic', 'chain', 'special', 'assist', 'dodge'],
+        targets: [
+          t(
+            '3,000+ ATK, then Anomaly Proficiency',
+            '3.000+ de ATQ, depois Proficiência de Anomalia',
+          ),
+        ],
       },
     ],
   },

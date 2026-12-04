@@ -1,7 +1,8 @@
 # Teams
 
 The best teams for each main DPS, ranked, and which lineup the reader can field today. Status:
-**shipped** (v1: Sunbringer and Jane, checked for 3.4). Data rules: [ADR 0016](../adr/0016-teams-data.md).
+**shipped** (v1: Sunbringer and Jane, checked for 3.4). Data rules: [ADR 0016](../adr/0016-teams-data.md);
+what the page shows: [ADR 0018](../adr/0018-team-pages-show-the-team.md).
 
 ## Principles
 
@@ -45,15 +46,13 @@ The best teams for each main DPS, ranked, and which lineup the reader can field 
    2. **Team order**: the chain, who starts on the field, the edges ("Robin → Sunbringer: Quick
       Assist") and up to three notes.
    3. **Rotation**: reserved (coming soon).
-   4. **W-Engines**: for each Agent, the team's ranking with standings, reasons and where to get
-      them, or the build's list (its first pick Best, the rest Alternative). The "I have it"
-      toggles are the build page's.
-   5. **Drive Discs**: for each Agent, the build's 4-piece set, its 2-piece choice ("A or B") and
-      slots 4–6, plus suggested targets, with a link to the full build.
-   6. **Skill priority**: the build's order, with the Core Skill first when the guide says so.
-   7. **Bangboo**: ranked for this lineup, with "Bonus on/off" and where to get each. The least
+   4. **Builds for this team**: each Agent plays their own build, so the page doesn't repeat it.
+      One card per Agent with only what this team changes: a W-Engine that does more here or isn't
+      worth it here (standing and why), suggested targets for the role, or "Nothing changes in this
+      team"; then "Full build: {name}".
+   5. **Bangboo**: ranked for this lineup, with "Bonus on/off" and where to get each. The least
       important pick in a team, so it comes last.
-   8. **How to improve**: reserved (coming soon).
+   6. **How to improve**: reserved (coming soon).
 
 ## Roster rules (`@zzz/core`)
 
@@ -71,6 +70,8 @@ teammate in another guide (tested). `e2e/teams.spec.ts` checks the raw HTML of e
 
 1. Research it (`docs/research/AGENTS.md`): the primary guide, the cross-checks and the wiki.
 2. Add `packages/game/src/team-guides/<anchor>.ts` and list it in `team-guides/index.ts`; add any
-   new Bangboo to `bangboo.ts`.
+   new Bangboo to `bangboo.ts`. Sort each finding: what holds for the Agent in any team (the free
+   W-Engine, stat targets from their kit, Core Skill first) goes in their build, where to get a
+   W-Engine goes in `w-engines.ts`, and the guide keeps only what this team changes.
 3. `pnpm --filter @zzz/game test`: references, standings, reason length, no "%", sources.
 4. Add the page to `lighthouserc.cjs` only if it's a new kind of page.

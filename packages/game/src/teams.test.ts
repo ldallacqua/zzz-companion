@@ -178,7 +178,7 @@ describe('team guides', () => {
       }
   })
 
-  it('Bangboo, W-Engines, Drive Disc notes and skills refer to real items and to Agents the guide fields', () => {
+  it('Bangboo and the team’s gear notes refer to real items and to Agents the guide fields', () => {
     for (const g of teamGuides) {
       const fielded = lineupAgents(g)
       for (const l of g.lineups) {
@@ -195,7 +195,7 @@ describe('team guides', () => {
           expect(engine?.summary, `${p.id} needs a gear note`).toBeDefined()
         }
       }
-      for (const { agent } of [...g.discs, ...g.skills])
+      for (const { agent } of g.discs)
         expect(fielded.has(agent), `${g.anchor}: ${agent}`).toBe(true)
       expect(unique(g.wEngines.map((w) => w.agent)), g.anchor).toBe(true)
     }
@@ -239,11 +239,15 @@ describe('team guides', () => {
         for (const site of GUIDE_SITES) expect(text, g.anchor).not.toContain(site.name)
   })
 
-  it('banner deadlines are on or after the day the guide was checked', () => {
+  it('a team W-Engine note is about a W-Engine in that Agent’s build, or one to skip (ADR 0018)', () => {
     for (const g of teamGuides)
-      for (const w of g.wEngines)
-        for (const p of w.picks)
-          for (const o of p.obtain)
-            if (o.kind === 'limited-banner') expect(o.until >= g.checkedOn, p.id).toBe(true)
+      for (const { agent, picks } of g.wEngines) {
+        const inBuild = new Set(
+          buildsByAgent.get(agent)?.variants.flatMap((v) => v.wEngines.map((w) => w.id)),
+        )
+        for (const p of picks)
+          if (p.standing !== 'skip')
+            expect(inBuild.has(p.id), `${g.anchor}: ${agent} ${p.id}`).toBe(true)
+      }
   })
 })

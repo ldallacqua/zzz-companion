@@ -1,6 +1,7 @@
 # ADR 0017 — Sources stay backstage; the site credits them once
 
-- Status: accepted
+- Status: accepted · the team page's gear sections, which Bangboo followed, are gone
+  ([ADR 0018](0018-team-pages-show-the-team.md)): Bangboo now follow "Builds for this team"
 - Date: 2026-12-04
 - Supersedes the per-page source sections of [ADR 0015](0015-builds-data.md) (builds) and
   [ADR 0016](0016-teams-data.md) (teams). The data model of both stays as it is.

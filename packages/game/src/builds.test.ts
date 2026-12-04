@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { compareVersions, LOCALES, MAIN_STAT_SLOTS } from '@zzz/core'
+import { compareVersions, LOCALES, MAIN_STAT_SLOTS, WHY_MAX } from '@zzz/core'
 import {
   agents,
   agentsById,
@@ -122,5 +122,36 @@ describe('builds', () => {
           }
         }
       }
+  })
+
+  it('reasons stay one line, without numbers from the guides (ADR 0016)', () => {
+    for (const b of builds)
+      for (const v of b.variants)
+        for (const w of v.wEngines)
+          if (w.why)
+            for (const locale of LOCALES) {
+              expect(w.why[locale].length, `${b.agent}: ${w.id}`).toBeLessThanOrEqual(WHY_MAX)
+              expect(w.why[locale], `${b.agent}: ${w.id}`).not.toContain('%')
+            }
+  })
+
+  it('a free pick can be had without pulls, and says where', () => {
+    const noPulls = (o: { kind: string; shop?: string; tier?: string }) =>
+      o.kind === 'free' ||
+      (o.kind === 'shop' && o.shop === 'box-galaxy') ||
+      (o.kind === 'battle-pass' && o.tier === 'free')
+    for (const b of builds)
+      for (const v of b.variants)
+        for (const w of v.wEngines)
+          if (w.free)
+            expect(wEnginesById.get(w.id)?.obtain.some(noPulls), `${b.agent}: ${w.id}`).toBe(true)
+  })
+})
+
+describe('where to get W-Engines', () => {
+  it('a limited banner ends after the W-Engine came out', () => {
+    for (const w of wEngines)
+      for (const o of w.obtain)
+        if (o.kind === 'limited-banner') expect(o.until > w.released, w.id).toBe(true)
   })
 })

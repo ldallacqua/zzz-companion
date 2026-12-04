@@ -24,14 +24,19 @@ What to equip on every Agent. Data and sourcing: [ADR 0015](../adr/0015-builds-d
   Slots 1–3 are fixed (HP, ATK, DEF) and recede; 4–6 show the main stat to aim for and the
   fallbacks. Below: the 4 + 2 set split and the top W-Engine, plus "Best you have" when the player
   owns a lower-ranked one.
-- **W-Engines**: ranked list (#1 large), each with rank, "Signature" for the Agent's own, the
-  Overclock phase when the ranking assumes duplicates (P5), a one-line summary and an "I have it"
-  toggle. Lists longer than four collapse.
+- **W-Engines**: ranked list (#1 large), each with rank, a standing (the first Best, a free pick
+  Free, the rest Alternative), "Signature" for the Agent's own, the Overclock phase when the
+  ranking assumes duplicates (P5), the build's reason or the item's one-line summary, where to get
+  it (once researched) and an "I have it" toggle. Lists longer than four collapse.
 - **Drive Discs**: the best 4-piece set (both bonuses) and 2-piece set, each with up to two
   alternatives. When the source names no 2-piece set, the board says the other two slots can be
   any set.
-- **Substats** and **skill priority** as ordered chains (ties shown with "=").
-- **Teams & rotation**: reserved, "Soon" — the best teams for the Agent (and the ones you can field) arrive with [Teams](teams.md), then how to play the build in each, per variant, with rotations.
+- **Substats** and **skill priority** as ordered chains (ties shown with "="). Substats add
+  suggested targets when the build has them (e.g. CRIT Rate near 200% with 2,300–2,600+ DEF), and
+  skill priority starts with the Core Skill when the Agent's kit calls for it.
+- **Best teams**: the lineups the Agent plays in, linking to each team page ([Teams](teams.md)).
+  A team page shows only what the team changes in this build ([ADR 0018](../adr/0018-team-pages-show-the-team.md)).
+- **Rotation**: reserved, "Soon": how to play the build in each team, per variant.
 - No sources section: the guides are credited once, in the site footer
   ([ADR 0017](../adr/0017-sources-backstage.md)); each build keeps its source link in the data. If
   builds were last reviewed for an older version than the game's, a warning under the title says
@@ -54,4 +59,4 @@ What to equip on every Agent. Data and sourcing: [ADR 0015](../adr/0015-builds-d
 ## Not in v1
 
 - W-Engine sync with accounts, a Drive Disc inventory and "what your gear is missing".
-- Target stats (e.g. CRIT ratio), Mindscape-specific notes, team context, rotations.
+- Mindscape-specific notes, rotations.

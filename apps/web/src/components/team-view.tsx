@@ -15,9 +15,7 @@ import {
   ArrowRight,
   Bot,
   Check,
-  Disc3,
   Route,
-  Sparkles,
   Swords,
   TriangleAlert,
   Users,
@@ -27,33 +25,23 @@ import {
   agentShortName,
   bestFieldableLineup,
   bestOverallLineup,
-  bestOwnedWEngine,
   compareVersions,
   fieldable,
   type Agent,
   type Lineup,
   type Locale,
   type TeamGuide,
-  type WEngine,
 } from '@zzz/core'
-import {
-  agentsById,
-  buildsByAgent,
-  discSetsById,
-  GAME_VERSION,
-  teamGuidesByAnchor,
-} from '@zzz/game'
+import { agentsById, GAME_VERSION, teamGuidesByAnchor, wEnginesById } from '@zzz/game'
 import { Link } from '@/i18n/navigation'
 import { isHidden } from '@/lib/agent-filters'
-import { useArsenal } from '@/lib/arsenal-store'
-import { isClassifiedWEngine, priorityLabels, statShort } from '@/lib/build-labels'
+import { isClassifiedWEngine } from '@/lib/build-labels'
 import { useDocumentTitle } from '@/lib/use-document-title'
 import { useRoster } from '@/lib/roster-store'
 import { agentColor, HiddenAgentTile } from './agent-tile'
 import { BackLink, Kicker, Section } from './build-view'
 import { ComingSoonPanel } from './coming-soon-panel'
 import { GameIcon } from './game-icon'
-import { PriorityChain } from './priority-chain'
 import { StandingBadge } from './standing-badge'
 import {
   FieldBadge,
@@ -64,13 +52,11 @@ import {
 } from './team-card'
 import { TeamBangboo } from './team-bangboo'
 import { InferenceNote, TeamLineup } from './team-lineup'
-import { WEngineLadder, type LadderPick } from './w-engine-ladder'
 
 /** The page's sections, in order (their ids are in-page anchors). */
-type SectionKey =
-  'team' | 'order' | 'rotation' | 'wEngines' | 'discs' | 'skills' | 'bangboo' | 'improve'
+type SectionKey = 'team' | 'order' | 'rotation' | 'builds' | 'bangboo' | 'improve'
 /** The section index lists only sections with content, not the "coming soon" ones. */
-const INDEXED: SectionKey[] = ['team', 'order', 'wEngines', 'discs', 'skills', 'bangboo']
+const INDEXED: SectionKey[] = ['team', 'order', 'builds', 'bangboo']
 const sectionId = (key: SectionKey) => `s-${key}`
 
 /** The URL hash, as a store: the lineup lives there so each lineup has a shareable link. */
@@ -86,7 +72,8 @@ const formatDay = (date: string, locale: string) =>
 
 /**
  * A main DPS's team page (docs/features/teams.md): the answer first (best lineup, and the best one
- * the reader can field), then the team, order, gear and Bangboo for the chosen lineup. Game data,
+ * the reader can field), then the team, its order, what it changes in each build (the gear itself
+ * is on the build pages, ADR 0018) and its Bangboo for the chosen lineup. Game data,
  * not story; a spoiler anchor stays "Classified" until the reader shows or owns them.
  */
 export function TeamView({ anchorId }: { anchorId: string }) {
@@ -231,33 +218,13 @@ function OpenTeam({
         </Reveal>
 
         <Section
-          id={sectionId('wEngines')}
-          title={t('wEngines')}
+          id={sectionId('builds')}
+          title={t('builds')}
           icon={Swords}
-          lede={t('wEnginesLede')}
-          testId="team-w-engines"
+          lede={t('buildsLede')}
+          testId="team-builds"
         >
-          <TeamWEngines guide={guide} lineup={lineup} roster={roster} />
-        </Section>
-
-        <Section
-          id={sectionId('discs')}
-          title={t('discs')}
-          icon={Disc3}
-          lede={t('discsLede')}
-          testId="team-discs"
-        >
-          <TeamDiscs guide={guide} lineup={lineup} roster={roster} />
-        </Section>
-
-        <Section
-          id={sectionId('skills')}
-          title={t('skills')}
-          icon={Sparkles}
-          lede={t('skillsLede')}
-          testId="team-skills"
-        >
-          <TeamSkills guide={guide} lineup={lineup} roster={roster} />
+          <TeamBuilds guide={guide} lineup={lineup} roster={roster} />
         </Section>
 
         <Section
@@ -564,68 +531,11 @@ function TeamOrder({ lineup, roster }: { lineup: Lineup; roster: RosterView | nu
   )
 }
 
-function TeamWEngines({
-  guide,
-  lineup,
-  roster,
-}: {
-  guide: TeamGuide
-  lineup: Lineup
-  roster: RosterView | null
-}) {
-  const t = useTranslations('teams')
-  const tb = useTranslations('builds')
-  const nameOf = useAgentName(roster)
-  const arsenalReady = useArsenal((s) => s.hydrated)
-  const ownedEngines = useArsenal((s) => s.wEngines)
-  const toggleWEngine = useArsenal((s) => s.toggleWEngine)
-  const isClassified = (w: WEngine) => isClassifiedWEngine(w, roster)
-  return (
-    <div className="space-y-8">
-      {openSlots(lineup, roster).map(({ agent: id }) => {
-        const fromGuide = guide.wEngines.find((w) => w.agent === id)?.picks
-        const build = buildsByAgent.get(id)?.variants[0]
-        // No team-specific ranking: the build's list, its first pick as the best.
-        const picks: LadderPick[] =
-          fromGuide ??
-          (build?.wEngines ?? []).map((w, i) => ({
-            ...w,
-            standing: i === 0 ? ('best' as const) : ('alternative' as const),
-          }))
-        if (picks.length === 0) return null
-        const ranked = picks
-          .filter((p) => p.standing !== 'skip')
-          .map(({ id: pid, phase }) => ({ id: pid, phase }))
-        const best = arsenalReady ? bestOwnedWEngine({ wEngines: ranked }, ownedEngines) : null
-        return (
-          <div key={id} data-testid={`team-w-engines-${id}`}>
-            <AgentHeading agentId={id} roster={roster} />
-            {!fromGuide && (
-              <p className="mt-1 text-xs text-muted">{t('fromBuild', { name: nameOf(id) })}</p>
-            )}
-            <div className="mt-3">
-              <WEngineLadder
-                agentId={id}
-                variant={{ wEngines: picks }}
-                owned={arsenalReady ? ownedEngines : []}
-                hydrated={arsenalReady}
-                onToggle={toggleWEngine}
-                best={best}
-                isClassified={isClassified}
-                headingLevel={4}
-              />
-            </div>
-          </div>
-        )
-      })}
-      <p className="font-mono text-[0.64rem] tracking-[0.12em] text-subtle uppercase">
-        {tb('deviceNote')}
-      </p>
-    </div>
-  )
-}
-
-function TeamDiscs({
+/**
+ * Each Agent plays their own build (ADR 0018). Per Agent: only what this team changes (a W-Engine
+ * that ranks differently here, what to build differently) and a link to the full build.
+ */
+function TeamBuilds({
   guide,
   lineup,
   roster,
@@ -639,76 +549,51 @@ function TeamDiscs({
   const locale = useLocale() as Locale
   const nameOf = useAgentName(roster)
   return (
-    <div className="gap-3 lg:grid-cols-3 md:grid-cols-2 grid">
+    <ul className="gap-3 lg:grid-cols-3 md:grid-cols-2 grid">
       {openSlots(lineup, roster).map(({ agent: id }) => {
-        const variant = buildsByAgent.get(id)?.variants[0]
-        const first = variant?.discs[0]
-        if (!variant || !first) return null
-        const extra = guide.discs.find((d) => d.agent === id)
-        const four = discSetsById.get(first.four)
-        // The first 2-piece group is a choice: one set or the other, never both.
-        const two = (first.two[0] ?? []).flatMap((s) => discSetsById.get(s) ?? [])
+        const engines = (guide.wEngines.find((w) => w.agent === id)?.picks ?? []).flatMap((p) => {
+          const engine = wEnginesById.get(p.id)
+          return engine && !isClassifiedWEngine(engine, roster) ? [{ ...p, engine }] : []
+        })
+        const targets = guide.discs.find((d) => d.agent === id)?.targets ?? []
         return (
-          <div key={id} className="bg-border p-px chamfer-sm" data-testid={`team-discs-${id}`}>
+          <li key={id} className="bg-border p-px chamfer-sm" data-testid={`team-build-${id}`}>
             <div className="gap-3 p-4 flex h-full flex-col bg-surface chamfer-sm">
               <AgentHeading agentId={id} roster={roster} />
-              <ul className="space-y-2">
-                {four && (
-                  <li className="gap-2.5 flex items-center">
-                    <GameIcon src={four.icon} kind="disc" size={36} />
-                    <span className="text-sm">
-                      <span className="text-xs font-mono text-muted">4× </span>
-                      <span className="font-semibold">{four.name[locale]}</span>
-                    </span>
-                  </li>
-                )}
-                {two.length > 0 && (
-                  <li className="gap-2.5 flex items-center">
-                    <span className="flex shrink-0">
-                      {two.map((set, i) => (
-                        <GameIcon
-                          key={set.id}
-                          src={set.icon}
-                          kind="disc"
-                          size={36}
-                          className={i > 0 ? '-ml-3' : undefined}
+              {engines.length === 0 && targets.length === 0 ? (
+                <p className="text-sm text-muted">{t('buildsUnchanged')}</p>
+              ) : (
+                <ul className="space-y-3">
+                  {engines.map((p) => (
+                    <li key={p.id} className="gap-3 flex items-start">
+                      <GameIcon src={p.engine.icon} kind="w-engine" size={40} />
+                      <div className="min-w-0">
+                        <p className="gap-1.5 flex flex-wrap items-center">
+                          <StandingBadge standing={p.standing} />
+                          <span className="text-sm font-semibold">{p.engine.name[locale]}</span>
+                        </p>
+                        <p className="mt-0.5 text-sm text-muted">{p.why[locale]}</p>
+                        <InferenceNote
+                          inferred={p.inferred}
+                          confirmInGame={p.confirmInGame}
+                          className="mt-1"
                         />
-                      ))}
-                    </span>
-                    <span className="text-sm">
-                      <span className="text-xs font-mono text-muted">2× </span>
-                      <span className="font-semibold">
-                        {two.map((set) => set.name[locale]).join(` ${tb('or')} `)}
-                      </span>
-                    </span>
-                  </li>
-                )}
-              </ul>
-              <dl className="gap-x-3 gap-y-1 text-sm grid grid-cols-[auto_1fr]">
-                {(['4', '5', '6'] as const).map((slot) => (
-                  <div key={slot} className="contents">
-                    <dt className="font-mono text-[0.64rem] tracking-[0.12em] text-muted uppercase">
-                      {tb('diffSlot', { slot })}
-                    </dt>
-                    <dd>
-                      {priorityLabels(variant.main[slot], locale, statShort)
-                        .map((g) => g.join(' / '))
-                        .join(' › ')}
-                    </dd>
-                  </div>
-                ))}
-              </dl>
-              {extra && extra.targets.length > 0 && (
-                <div>
-                  <p className="font-mono text-[0.64rem] tracking-[0.14em] text-muted uppercase">
-                    {t('targets')}
-                  </p>
-                  <ul className="mt-1 space-y-1 text-sm pl-5 list-disc">
-                    {extra.targets.map((target) => (
-                      <li key={target.en}>{target[locale]}</li>
-                    ))}
-                  </ul>
-                </div>
+                      </div>
+                    </li>
+                  ))}
+                  {targets.length > 0 && (
+                    <li>
+                      <p className="font-mono text-[0.64rem] tracking-[0.14em] text-muted uppercase">
+                        {tb('targets')}
+                      </p>
+                      <ul className="mt-1 space-y-1 text-sm pl-5 list-disc">
+                        {targets.map((target) => (
+                          <li key={target.en}>{target[locale]}</li>
+                        ))}
+                      </ul>
+                    </li>
+                  )}
+                </ul>
               )}
               <Link
                 href={`/builds/${id}`}
@@ -718,46 +603,10 @@ function TeamDiscs({
                 <ArrowRight className="size-3.5" aria-hidden />
               </Link>
             </div>
-          </div>
+          </li>
         )
       })}
-    </div>
-  )
-}
-
-function TeamSkills({
-  guide,
-  lineup,
-  roster,
-}: {
-  guide: TeamGuide
-  lineup: Lineup
-  roster: RosterView | null
-}) {
-  const t = useTranslations('teams')
-  const tb = useTranslations('builds')
-  const nameOf = useAgentName(roster)
-  return (
-    <div className="space-y-6">
-      {openSlots(lineup, roster).map(({ agent: id }) => {
-        const variant = buildsByAgent.get(id)?.variants[0]
-        if (!variant) return null
-        const extra = guide.skills.find((s) => s.agent === id)
-        const order = extra?.order ?? variant.skills
-        const groups = [
-          ...(extra?.coreFirst ? [[t('coreSkill')]] : []),
-          ...order.map((k) => [tb(`skill.${k}`)]),
-        ]
-        return (
-          <div key={id} data-testid={`team-skills-${id}`}>
-            <AgentHeading agentId={id} roster={roster} />
-            <div className="mt-3">
-              <PriorityChain groups={groups} label={`${t('skills')}: ${nameOf(id)}`} />
-            </div>
-          </div>
-        )
-      })}
-    </div>
+    </ul>
   )
 }
 

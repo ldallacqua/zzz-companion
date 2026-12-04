@@ -13,13 +13,14 @@ import { ObtainLine, StandingBadge } from './standing-badge'
 /** Rows shown before "Show n more". */
 const VISIBLE = 4
 
-/** A ranked pick. Team pages add a standing, a reason and where to get it. */
+/** A ranked pick, with its standing and, when there is one, why it ranks here. */
 export interface LadderPick {
   id: string
   phase: number
   standing?: Standing
-  /** Why it ranks here for this team; shown instead of the item's summary. */
+  /** Why it ranks here for this Agent; shown instead of the item's summary. */
   why?: LocalizedText
+  /** Where to get it; defaults to the W-Engine's own data. */
   obtain?: readonly Obtain[]
 }
 
@@ -74,7 +75,7 @@ export function WEngineLadder({
             phase={row.phase}
             standing={row.standing}
             why={row.why}
-            obtain={row.obtain}
+            obtain={row.obtain ?? row.engine.obtain}
             owned={owned.includes(row.id)}
             hydrated={hydrated}
             best={best?.id === row.id && best.rank > 1}

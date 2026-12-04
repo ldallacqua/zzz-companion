@@ -374,7 +374,9 @@
     "bestTeams": "Melhores equipes",
     "bestTeamsLede": "Equipes em que {name} joga, na ordem dos guias.",
     "noTeams": "Ainda não há guia de equipe para {name}.",
-    "allTeams": "Todas as equipes"
+    "allTeams": "Todas as equipes",
+    "targets": "Metas sugeridas",
+    "coreSkill": "Core Skill"
   },
   "teams": {
     "kicker": "Esquadrões",
@@ -406,7 +408,7 @@
     "pageKicker": "Equipe",
     "back": "Todas as equipes",
     "docTitle": "Equipes de {name}",
-    "agentMetaDescription": "As melhores equipes para {name} em Zenless Zone Zero: formações, ordem da equipe, Motores-W, Discos, prioridade de habilidades e Bangboo.",
+    "agentMetaDescription": "As melhores equipes para {name} em Zenless Zone Zero: formações, ordem da equipe, o que muda em cada build no time e Bangboo.",
     "lineupLabel": "Formações de {name}",
     "checked": "Conferido em {date} · para a {version}",
     "stale": "Conferido para a versão {version}; o jogo está na {current}. Algumas escolhas podem ter mudado.",
@@ -417,12 +419,9 @@
     "orderLede": "Monte nesta ordem no jogo: o primeiro começa em campo.",
     "rotation": "Rotação",
     "rotationBody": "Passo a passo, como esta equipe joga: a abertura, o burst no Atordoamento e os erros comuns.",
-    "wEngines": "Motores-W",
-    "wEnginesLede": "Para cada Agente, em ordem para esta equipe, com onde conseguir.",
-    "discs": "Discos",
-    "discsLede": "Conjuntos e status principais da build de cada Agente, mais o que buscar nesta equipe.",
-    "skills": "Prioridade de habilidades",
-    "skillsLede": "O que subir primeiro, para cada Agente.",
+    "builds": "Builds neste time",
+    "buildsLede": "Cada Agente usa a própria build. Aqui, só o que muda neste time.",
+    "buildsUnchanged": "Nada muda neste time: use a build completa.",
     "improve": "Como melhorar",
     "improveBody": "Primeiro as melhorias grátis, depois o que vale gastar, em ordem.",
     "slot": "Vaga {n}",
@@ -462,10 +461,7 @@
       "battle-pass-paid": "Passe de batalha pago",
       "battle-pass-free": "Passe de batalha grátis"
     },
-    "fromBuild": "Da build de {name}",
     "fullBuild": "Build completa: {name}",
-    "targets": "Metas sugeridas",
-    "coreSkill": "Core Skill",
     "classifiedTitle": "Equipe confidencial",
     "classifiedBody": "Esta equipe gira em torno de um Agente de uma parte da história que você ainda não alcançou. Mostre o Agente para ver a equipe."
   },
