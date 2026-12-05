@@ -11,7 +11,7 @@ import { loadoutShowcase } from '@/lib/loadout-showcase'
 import { TraitIcon } from '@/lib/trait-icons'
 import { resized } from '@/lib/wiki-image'
 import { ActBumper } from './act-bumper'
-import { FixedBay, isMainSlot, LitBay, SLOTS } from './loadout-parts'
+import { FixedBay, HUB, isMainSlot, LitBay, RING_GRID, SLOTS } from './loadout-parts'
 import { SpecFooter } from './spec-footer'
 
 const SHOT = loadoutShowcase()
@@ -142,9 +142,14 @@ export function LoadoutShot() {
         </div>
 
         <div className="mt-4 gap-6 sm:grid-cols-[18.5rem_minmax(0,1fr)] grid">
-          <ol className="gap-x-2 gap-y-1.5 relative grid grid-cols-3 grid-rows-[repeat(6,2.5rem)]">
-            <li className="col-start-2 row-span-2 row-start-3 grid place-items-center">
-              <div className="lp-pop relative aspect-[1.155] w-[6.5rem] bg-(--agent) p-[2px] [--d:120ms] clip-hex">
+          <ol
+            className={cn(
+              RING_GRID,
+              'gap-x-2 gap-y-1.5 relative self-start [--bay:5.375rem] [--hub:6rem]',
+            )}
+          >
+            <li className={HUB}>
+              <div className="lp-pop relative aspect-[1.155] w-full bg-(--agent) p-[2px] [--d:120ms] clip-hex">
                 <div className="absolute inset-[2px] overflow-hidden bg-surface clip-hex">
                   <span className="inset-0 absolute halftone opacity-20" style={{ color }} />
                   <Img src={agent.icon} width={208} className="scale-110 object-cover" />

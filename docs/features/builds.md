@@ -20,7 +20,8 @@ What to equip on every Agent. Data and sourcing: [ADR 0015](../adr/0015-builds-d
 - **Variants**: when an Agent has several builds, tabs switch between them; the URL hash names the
   variant (`#crit`), so each one has a link. A line says what changes between them ("slot 4 and
   substats"). Only the slots that change roll to their new stat.
-- **Loadout board**: the six disc slots around the Agent, 1 on top then clockwise like the game.
+- **Loadout board**: the six disc slots around the Agent where the game puts them: 1–3 down the
+  left, 6–4 down the right, the middle two further out (the game's hexagon).
   Slots 1–3 are fixed (HP, ATK, DEF) and recede; 4–6 show the main stat to aim for and the
   fallbacks. Below: the 4 + 2 set split and the top W-Engine, plus "Best you have" when the player
   owns a lower-ranked one.

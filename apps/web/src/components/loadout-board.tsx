@@ -15,7 +15,15 @@ import {
 import { discSetsById, wEnginesById } from '@zzz/game/gear'
 import { AgentIcon, agentColor } from './agent-tile'
 import { GameIcon } from './game-icon'
-import { FixedBay, isMainSlot, LIT_TEXT, LitBay as LitSlot, SLOTS } from './loadout-parts'
+import {
+  FixedBay,
+  HUB,
+  isMainSlot,
+  LIT_TEXT,
+  LitBay as LitSlot,
+  RING_GRID,
+  SLOTS,
+} from './loadout-parts'
 
 export interface LoadoutBoardProps {
   agent: Agent
@@ -27,8 +35,8 @@ export interface LoadoutBoardProps {
 }
 
 /**
- * The build at a glance: the six Drive Disc slots around the Agent (1–3 have fixed main stats and
- * recede; 4–6 are lit with the stat to aim for), the 4 + 2 set split and the top W-Engine. When
+ * The build at a glance: the six Drive Disc slots around the Agent where the game puts them (1–3
+ * have fixed main stats and recede; 4–6 are lit with the stat to aim for), the 4 + 2 set split and the top W-Engine. When
  * the variant changes, only the slots whose stat changed roll to the new value.
  */
 export function LoadoutBoard({
@@ -55,7 +63,7 @@ export function LoadoutBoard({
   return (
     <section
       aria-labelledby={titleId}
-      className={cn('mx-auto w-full max-w-[30rem]', className)}
+      className={cn('@container mx-auto w-full max-w-[30rem]', className)}
       style={{ '--agent': color } as CSSProperties}
       data-testid="loadout-board"
     >
@@ -67,17 +75,24 @@ export function LoadoutBoard({
         {t('board')}
       </h2>
 
-      <div className="gap-x-2 gap-y-1.5 relative grid grid-cols-3 grid-rows-[repeat(6,minmax(2.6rem,auto))]">
-        <div aria-hidden className="col-start-2 row-span-2 row-start-3 grid place-items-center">
-          {/* Smaller on phones so the page title, not this hotlinked art, is the largest paint (LCP). */}
-          <div className="sm:w-[min(100%,7.5rem)] relative aspect-[1.155] w-[min(100%,6rem)] bg-(--agent) p-[2px] clip-hex">
+      {/* The Agent's cell follows the board's width (narrowest beside the page's second column on
+          tablets), so the slot columns keep room for a stat name. Not over 6rem on phones, so the
+          page title, not this hotlinked art, is the largest paint (LCP). */}
+      <div
+        className={cn(
+          RING_GRID,
+          'gap-x-2 gap-y-2 @xs:[--hub:6rem] relative [--bay:5.35rem] [--hub:4.5rem] @min-[27rem]:[--bay:6.5rem] @min-[27rem]:[--hub:7.5rem]',
+        )}
+      >
+        <div aria-hidden className={HUB}>
+          <div className="relative aspect-[1.155] w-full bg-(--agent) p-[2px] clip-hex">
             <div className="absolute inset-[2px] overflow-hidden bg-surface clip-hex">
               <span className="inset-0 absolute halftone opacity-20" style={{ color }} />
               <AgentIcon
                 src={agent.icon}
                 name={short}
                 color={color}
-                sizes="(min-width: 640px) 120px, 96px"
+                sizes="120px"
                 className="scale-110"
               />
               <span className="inset-0 absolute scanlines" />
@@ -196,6 +211,8 @@ function LitBay({ slot, groups }: { slot: MainStatSlot; groups: string[][] }) {
     <LitSlot
       slot={slot}
       groups={groups}
+      // The narrow board beside the page's second column (tablets) gets a third line of fallbacks.
+      restClassName="@max-[20rem]:line-clamp-3"
       renderValue={(value) => (
         <AnimatePresence initial={false} mode="popLayout">
           <motion.span
