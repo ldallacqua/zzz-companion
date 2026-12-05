@@ -58,7 +58,7 @@ export const AllInputs: Story = {
     await expect(canvasElement.querySelectorAll('[data-key]')).toHaveLength(COMBO_KEYS.length)
     await expect(canvasElement.querySelector('[data-key="wait"]')!.tagName).toBe('SPAN')
     await expect(canvasElement.querySelector('[data-key="basic"]')!.tagName).toBe('KBD')
-    // Every input has an icon (the game's, or ours for switch and wait).
+    // Every input has an icon (the game's, or ours for wait).
     for (const key of canvasElement.querySelectorAll('[data-key]'))
       await expect(key.querySelector('img, svg')).toBeInTheDocument()
   },

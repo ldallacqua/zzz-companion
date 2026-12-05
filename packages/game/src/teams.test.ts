@@ -307,9 +307,11 @@ describe('team guides', () => {
       expect(COMBO_KEYS, key).toContain(key)
       for (const src of icons ?? []) expect(src, key).toMatch(WIKI)
     }
-    // Every input the game has a button for gets its icon; the app draws only switch and wait.
+    // Every input the game has a button for gets its icon; the app draws only wait.
     const own = COMBO_KEYS.filter((key) => !INPUT_ICONS[key])
-    expect(own).toEqual(['switch', 'wait'])
+    expect(own).toEqual(['wait'])
+    // Switch and Parry are the same button in the game (its Assist icon).
+    expect(INPUT_ICONS.switch).toEqual(INPUT_ICONS.assist)
   })
 
   it('every researched lineup has a rotation', () => {

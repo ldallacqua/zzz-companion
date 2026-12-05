@@ -33,8 +33,9 @@ Agent's build: the same Sunbringer burst follows a different setup with Roxy, Ni
    wiki CDN like the rest of the art and never committed (hard rule 6). `INPUT_ICONS` in
    `@zzz/game` maps each input to its icons; a hold keeps the move's icon and adds a charge bar, a
    mash three taps, Skip Chain strikes the Chain icon through, and a Dodge Counter is Dodge then
-   Basic. The game has no icon for switching or waiting, so those two are ours, and ours stand in
-   for any icon the CDN can't serve. The game draws the Ultimate and the Chain Attack with the same
+   Basic. Switch and Parry share the Assist icon, because the game has one button for both (on
+   mobile it shows that icon; pressed on an Assist prompt, the switch parries). Waiting has no
+   button, so its icon is ours, and ours stand in for any icon the CDN can't serve. The game draws the Ultimate and the Chain Attack with the same
    icon, so the Ultimate uses its coloured version. The icons stand alone, as in the game, with no box; our marks and the count are tinted lime for EX and orange for the Ultimate, since
    they spend energy and Decibels. The action's name in each locale is each icon's text for
    screen readers and its tooltip, and folded legends name the icons: one above the loop for the whole rotation, and one at the
