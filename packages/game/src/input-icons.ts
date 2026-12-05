@@ -20,8 +20,9 @@ export const SKILL_ICONS = {
 
 /**
  * Which official icons draw each rotation input, in order. A hold or a mash reuses the move's icon
- * (the keycap adds the mark); inputs the game has no icon for (switch, wait) are left out, and the
- * app draws its own.
+ * (the keycap adds the mark). Switch and Parry share the Assist icon: in the game they are one
+ * button (on mobile, that icon), which switches Agent and parries when pressed on an Assist
+ * prompt. Wait has no button, so it is left out and the app draws its own.
  */
 export const INPUT_ICONS: Partial<Record<ComboKey['key'], string[]>> = {
   basic: [SKILL_ICONS.basic],
@@ -34,6 +35,7 @@ export const INPUT_ICONS: Partial<Record<ComboKey['key'], string[]>> = {
   dodge: [SKILL_ICONS.dodge],
   'dodge-counter': [SKILL_ICONS.dodge, SKILL_ICONS.basic],
   assist: [SKILL_ICONS.assist],
+  switch: [SKILL_ICONS.assist],
   chain: [SKILL_ICONS.chain],
   'chain-skip': [SKILL_ICONS.chain],
 }

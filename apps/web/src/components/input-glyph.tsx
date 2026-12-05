@@ -24,8 +24,8 @@ import { resized } from '@/lib/wiki-image'
 type Key = ComboKey['key']
 
 /**
- * Drawn by us where the game has no icon (switch, wait), and in place of the game's icon if it
- * can't load, so an input is never left blank.
+ * Drawn by us where the game has no icon (wait), and in place of the game's icon if it can't load,
+ * so an input is never left blank.
  */
 const OWN: Record<Key, LucideIcon[]> = {
   basic: [Sword],
