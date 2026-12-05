@@ -32,9 +32,12 @@ What to equip on every Agent. Data and sourcing: [ADR 0015](../adr/0015-builds-d
 - **Drive Discs**: the best 4-piece set (both bonuses) and 2-piece set, each with up to two
   alternatives. When the source names no 2-piece set, the board says the other two slots can be
   any set.
-- **Substats** and **skill priority** as ordered chains (ties shown with "="). Substats add
-  suggested targets when the build has them (e.g. CRIT Rate near 200% with 2,300–2,600+ DEF), and
-  skill priority starts with the Core Skill when the Agent's kit calls for it.
+- **Where the sets go**: under the set bonus, one line says sets have no fixed slot (the 4 pieces
+  go in any 4 slots, the 2 in the other 2); what counts in each slot is the main stat and substats.
+- **Substats** and **skill priority** as ordered chains (ties shown with "="). Substats are followed
+  by suggested targets, on every build (e.g. "139–160+ Impact, 3,100–3,400 ATK and 50%+ CRIT Rate
+  for King of the Summit"), and skill priority starts with the Core Skill when the Agent's kit calls
+  for it.
 - **Best teams**: the lineups the Agent plays in. Each card opens that lineup's rotation on its team
   page (`/teams/sunbringer/#nicole/rotation`), or the team when the lineup has no rotation yet
   ([Teams](teams.md), [ADR 0019](../adr/0019-rotations.md)). This is how a build page answers "how do I

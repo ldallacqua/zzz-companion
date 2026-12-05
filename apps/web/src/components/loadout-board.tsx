@@ -141,6 +141,9 @@ export function LoadoutBoard({
               </li>
             )}
           </ul>
+          <p className="mt-2.5 text-xs max-w-[52ch] text-muted" data-testid="set-placement">
+            {t('setPlacement')}
+          </p>
         </div>
       )}
 
