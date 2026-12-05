@@ -6,7 +6,8 @@ import { index, integer, primaryKey, sqliteTable, text } from 'drizzle-orm/sqlit
  * Change it here, then run `pnpm --filter @zzz/api db:generate` to write a migration.
  *
  * The first five tables are Better Auth's (names and fields must match what it expects; keys of
- * the exported `schema` object are its model names). `roster_entry` and `progress` are ours.
+ * the exported `schema` object are its model names). `roster_entry`, `progress` and
+ * `potential_entry` are ours.
  */
 
 const now = sql`(cast(unixepoch('subsecond') * 1000 as integer))`
@@ -117,4 +118,32 @@ export const progress = sqliteTable('progress', {
   updatedAt: updatedAt(),
 })
 
-export const schema = { user, session, account, verification, rateLimit, rosterEntry, progress }
+/**
+ * The player's Potential levels (ADR 0020), one row per Agent above level 0. Apart from the roster:
+ * a level doesn't depend on owning the Agent in the app, and a level is permanent in the game.
+ */
+export const potentialEntry = sqliteTable(
+  'potential_entry',
+  {
+    userId: text('user_id')
+      .notNull()
+      .references(() => user.id, { onDelete: 'cascade' }),
+    /** Agent id from `@zzz/game` (kebab-case). Unknown ids are kept, so a newer web build works. */
+    agentId: text('agent_id').notNull(),
+    /** Potential level, 1–6. */
+    level: integer('level').notNull(),
+    updatedAt: updatedAt(),
+  },
+  (t) => [primaryKey({ columns: [t.userId, t.agentId] })],
+)
+
+export const schema = {
+  user,
+  session,
+  account,
+  verification,
+  rateLimit,
+  rosterEntry,
+  progress,
+  potentialEntry,
+}

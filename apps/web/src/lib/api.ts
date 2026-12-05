@@ -1,4 +1,11 @@
-import { RosterSchema, SavedProgressSchema, type Roster, type SavedProgress } from '@zzz/core'
+import {
+  potentialFrom,
+  RosterSchema,
+  SavedProgressSchema,
+  type PotentialMap,
+  type Roster,
+  type SavedProgress,
+} from '@zzz/core'
 import { API_URL, accountsEnabled } from './api-config'
 
 export { API_URL, accountsEnabled }
@@ -156,6 +163,16 @@ export const api = {
 
   async putRoster(token: string, entries: Roster, signal?: AbortSignal) {
     await request('/roster', { method: 'PUT', token, json: { entries }, signal })
+  },
+
+  /** The account's Potential levels (ADR 0020); a bad entry is dropped, not the whole map. */
+  async getPotential(token: string, signal?: AbortSignal): Promise<PotentialMap> {
+    const { body } = await request<{ levels: unknown }>('/potential', { token, signal })
+    return potentialFrom(body.levels)
+  },
+
+  async putPotential(token: string, levels: PotentialMap, signal?: AbortSignal) {
+    await request('/potential', { method: 'PUT', token, json: { levels }, signal })
   },
 
   /** The account's story progress; null when it has never been saved (or is unreadable). */

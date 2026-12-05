@@ -4,6 +4,8 @@ import { secureHeaders } from 'hono/secure-headers'
 import { eq, max } from 'drizzle-orm'
 import {
   newerProgress,
+  POTENTIAL_MAX_ENTRIES,
+  PotentialLevelsSchema,
   RosterSchema,
   ROSTER_MAX_ENTRIES,
   SavedProgressSchema,
@@ -12,12 +14,13 @@ import {
 import { z } from 'zod'
 import type { Auth } from './auth'
 import type { Db } from './db/client'
-import { progress, rosterEntry } from './db/schema'
+import { potentialEntry, progress, rosterEntry } from './db/schema'
 
 type Session = NonNullable<Awaited<ReturnType<Auth['api']['getSession']>>>
 type Vars = { Variables: { user: Session['user'] } }
 
 const RosterBody = z.object({ entries: RosterSchema })
+const PotentialBody = z.object({ levels: PotentialLevelsSchema })
 
 /**
  * The HTTP API. Runtime-agnostic (Web `Request`/`Response`): `server.ts` serves it with Node for
@@ -26,6 +29,7 @@ const RosterBody = z.object({ entries: RosterSchema })
  *   /api/auth/*   Better Auth (sign-up, sign-in, sign-out, get-session, delete-user…)
  *   /api/roster   GET / PUT the signed-in player's roster
  *   /api/progress GET / PUT the signed-in player's story progress (the most recent choice wins)
+ *   /api/potential GET / PUT the signed-in player's Potential levels
  *   /api/health   liveness check
  */
 export function createApp({ db, auth, origins }: { db: Db; auth: Auth; origins: string[] }) {
@@ -128,6 +132,53 @@ export function createApp({ db, auth, origins }: { db: Db; auth: Auth; origins: 
   })
 
   app.route('/progress', saved)
+
+  // Potential levels (ADR 0020): like the roster, the whole set is replaced on each save; the
+  // device merges its guest levels into the account's when signing in.
+  const potential = new Hono<Vars>()
+  potential.use('*', async (c, next) => {
+    const session = await auth.api.getSession({ headers: c.req.raw.headers })
+    if (!session) return c.json({ error: 'UNAUTHORIZED' }, 401)
+    c.set('user', session.user)
+    await next()
+  })
+
+  const readPotential = async (userId: string) => {
+    const rows = await db
+      .select({ agentId: potentialEntry.agentId, level: potentialEntry.level })
+      .from(potentialEntry)
+      .where(eq(potentialEntry.userId, userId))
+      .orderBy(potentialEntry.agentId)
+    return Object.fromEntries(rows.map((r) => [r.agentId, r.level]))
+  }
+
+  potential.get('/', async (c) => c.json({ levels: await readPotential(c.get('user').id) }))
+
+  /** Replaces every level (a dozen rows at most), atomically. */
+  potential.put('/', async (c) => {
+    const userId = c.get('user').id
+    const parsed = PotentialBody.safeParse(await c.req.json().catch(() => null))
+    if (!parsed.success) {
+      return c.json({ error: 'INVALID_POTENTIAL', max: POTENTIAL_MAX_ENTRIES }, 400)
+    }
+    const entries = Object.entries(parsed.data.levels).sort(([a], [b]) => a.localeCompare(b))
+    const now = new Date()
+    await db.batch([
+      db.delete(potentialEntry).where(eq(potentialEntry.userId, userId)),
+      ...(entries.length
+        ? [
+            db
+              .insert(potentialEntry)
+              .values(
+                entries.map(([agentId, level]) => ({ userId, agentId, level, updatedAt: now })),
+              ),
+          ]
+        : []),
+    ])
+    return c.json({ levels: Object.fromEntries(entries) })
+  })
+
+  app.route('/potential', potential)
 
   app.notFound((c) => c.json({ error: 'NOT_FOUND' }, 404))
   app.onError((err, c) => {

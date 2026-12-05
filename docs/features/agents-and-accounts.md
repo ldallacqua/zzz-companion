@@ -16,8 +16,9 @@ Mindscape Cinema level and, for the Agents that have it, at what Potential. Arch
   Ticking never asks. Re-ticking in the same visit brings back the Mindscape the Agent had.
 - **Potential** ([ADR 0020](../adr/0020-potential.md)). The 13 Agents that have it get a "P0–P6"
   button beside the Mindscape strip on their owned tile; its popover says level 1 reworks the kit
-  and levels 2–6 only add stats (1,000 per level in the Potential Archive). Saved on this device
-  only for now (`zzz-potential`), and kept if the Agent is removed.
+  and levels 2–6 only add stats (1,000 per level in the Potential Archive). Kept if the Agent is
+  removed, and synced with the account like the roster (a guest's levels merge in at sign-in,
+  higher level winning); the popover says where they're kept.
 - **"Potential: what to buy first"**, folded at the top when the reader owns an Agent with
   Potential: one line names the next buy; unfolded, the whole order with a reason and price each.
   A level that lets them field a better team comes first, then level 1 for the others (Agents
