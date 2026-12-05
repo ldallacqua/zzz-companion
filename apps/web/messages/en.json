@@ -343,7 +343,7 @@
     "fixed": "Fixed",
     "then": "then",
     "setSplit": "Set bonus",
-    "setPlacement": "Sets have no fixed slot: the 4 pieces go in any 4 slots, the 2 in the other 2. In each slot, what counts is the main stat and the substats.",
+    "setPlacement": "Sets have no fixed slot: put the 4-piece set in any 4 slots and the 2-piece set in the other 2. Each slot is judged by its main stat and substats.",
     "wEngines": "W-Engines",
     "wEnginesLede": "Best first; Free ones need no pulls. Mark the ones you have to see the best you can equip now.",
     "discs": "Drive Discs",
@@ -398,6 +398,7 @@
     "noTeams": "No team guide for {name} yet, so no rotation either.",
     "allTeams": "All teams",
     "targets": "Suggested targets",
+    "targetsLede": "Totals on the Agent’s stats screen, unless a line says in combat.",
     "coreSkill": "Core Skill"
   },
   "teams": {

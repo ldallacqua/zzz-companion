@@ -101,19 +101,33 @@ export function LoadoutBoard({
           <p className="font-mono text-[0.64rem] tracking-[0.14em] text-muted uppercase">
             {t('setSplit')}
           </p>
-          <div aria-hidden className="mt-2 gap-1.5 px-1 flex">
-            {Array.from({ length: 6 }, (_, i) => (
+          <p
+            className="mt-1.5 leading-snug text-[0.8rem] text-foreground/80"
+            data-testid="set-placement"
+          >
+            {t('setPlacement')}
+          </p>
+          {/* Two groups (4 pieces + 2 pieces), not six cells: a row of six would read as slots 1–6. */}
+          <div aria-hidden className="mt-2.5 gap-4 px-1 flex">
+            {[4, 2].map((count) => (
               <span
-                key={i}
-                className={cn(
-                  'h-2 flex-1 -skew-x-[20deg]',
-                  i < 4
-                    ? 'bg-(--agent)'
-                    : two.length
-                      ? 'bg-(--agent)/45'
-                      : 'border border-(--agent)',
-                )}
-              />
+                key={count}
+                className={cn('gap-1.5 flex', count === 4 ? 'flex-[4]' : 'flex-[2]')}
+              >
+                {Array.from({ length: count }, (_, i) => (
+                  <span
+                    key={i}
+                    className={cn(
+                      'h-2 flex-1 -skew-x-[20deg]',
+                      count === 4
+                        ? 'bg-(--agent)'
+                        : two.length
+                          ? 'bg-(--agent)/45'
+                          : 'border border-(--agent)',
+                    )}
+                  />
+                ))}
+              </span>
             ))}
           </div>
           <ul className="mt-2.5 space-y-1.5">
@@ -141,9 +155,6 @@ export function LoadoutBoard({
               </li>
             )}
           </ul>
-          <p className="mt-2.5 text-xs max-w-[52ch] text-muted" data-testid="set-placement">
-            {t('setPlacement')}
-          </p>
         </div>
       )}
 

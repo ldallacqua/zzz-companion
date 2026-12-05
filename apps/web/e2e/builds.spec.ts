@@ -93,10 +93,15 @@ test.describe('Builds', () => {
   test('says where the sets go and what stats to reach', async ({ page }) => {
     await open(page, '/en/builds/ju-fufu/')
     await expect(page.getByTestId('set-placement')).toHaveText(
-      /^Sets have no fixed slot: the 4 pieces go in any 4 slots/,
+      /^Sets have no fixed slot: put the 4-piece set in any 4 slots/,
     )
-    await expect(page.getByTestId('targets')).toContainText('139–160+ Impact, 3,100–3,400 ATK')
-    await expect(page.getByTestId('targets')).toContainText('50%+ CRIT Rate for King of the Summit')
+    const targets = page.getByTestId('targets')
+    await expect(targets).toContainText('Totals on the Agent’s stats screen')
+    await expect(targets.getByRole('listitem')).toHaveText([
+      '139–160+ Impact',
+      '3,100–3,400 ATK (her team buff grows with ATK up to there)',
+      '50%+ CRIT Rate for King of the Summit',
+    ])
   })
 
   test('variants switch in place and each has a link', async ({ page }) => {

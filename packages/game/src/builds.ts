@@ -54,10 +54,9 @@ export const builds: BuildInput[] = [
         substats: [['anomaly-proficiency'], ['atk-pct'], ['pen'], ['atk']],
         skills: ['basic', 'chain', 'special', 'dodge', 'assist'],
         targets: [
-          t(
-            '2,600–2,900+ ATK, 330–420+ Anomaly Proficiency, 184+ Anomaly Mastery.',
-            '2.600–2.900+ de ATQ, 330–420+ de Proficiência de Anomalia, 184+ de Maestria de Anomalia.',
-          ),
+          t('2,600–2,900+ ATK', '2.600–2.900+ de ATQ'),
+          t('330–420+ Anomaly Proficiency', '330–420+ de Proficiência de Anomalia'),
+          t('184+ Anomaly Mastery', '184+ de Maestria de Anomalia'),
         ],
       },
     ],
@@ -95,10 +94,8 @@ export const builds: BuildInput[] = [
         substats: [['crit-rate', 'crit-dmg'], ['atk-pct'], ['pen', 'atk']],
         skills: ['special', 'basic', 'chain', 'dodge', 'assist'],
         targets: [
-          t(
-            '169–190+ Impact and 50%+ CRIT Rate for King of the Summit.',
-            '169–190+ de Impacto e 50%+ de Taxa CRIT para o Rei do Monte.',
-          ),
+          t('169–190+ Impact', '169–190+ de Impacto'),
+          t('50%+ CRIT Rate for King of the Summit', '50%+ de Taxa CRIT para o Rei do Monte'),
         ],
       },
     ],
@@ -139,10 +136,9 @@ export const builds: BuildInput[] = [
         substats: [['crit-rate', 'crit-dmg'], ['atk-pct'], ['pen', 'atk']],
         skills: ['chain', 'basic', 'special', 'assist', 'dodge'],
         targets: [
-          t(
-            '2,300–2,800+ ATK, 70–100% CRIT Rate, 120–160%+ CRIT DMG.',
-            '2.300–2.800+ de ATQ, 70–100% de Taxa CRIT, 120–160%+ de Dano CRIT.',
-          ),
+          t('2,300–2,800+ ATK', '2.300–2.800+ de ATQ'),
+          t('70–100% CRIT Rate', '70–100% de Taxa CRIT'),
+          t('120–160%+ CRIT DMG', '120–160%+ de Dano CRIT'),
         ],
       },
     ],
@@ -179,10 +175,9 @@ export const builds: BuildInput[] = [
         substats: [['anomaly-proficiency'], ['atk-pct'], ['pen'], ['atk']],
         skills: ['basic', 'assist', 'special', 'chain', 'dodge'],
         targets: [
-          t(
-            '2,600–2,900+ ATK, 330–420+ Anomaly Proficiency, 184–244 Anomaly Mastery.',
-            '2.600–2.900+ de ATQ, 330–420+ de Proficiência de Anomalia, 184–244 de Maestria de Anomalia.',
-          ),
+          t('2,600–2,900+ ATK', '2.600–2.900+ de ATQ'),
+          t('330–420+ Anomaly Proficiency', '330–420+ de Proficiência de Anomalia'),
+          t('184–244 Anomaly Mastery', '184–244 de Maestria de Anomalia'),
         ],
       },
     ],
@@ -210,8 +205,12 @@ export const builds: BuildInput[] = [
         skills: ['special', 'chain', 'assist', 'dodge', 'basic'],
         targets: [
           t(
-            '3,430+ ATK before anything else: her Core Skill’s team buff peaks there. Energy Regen up to 130%, depending on the 2-piece set and W-Engine.',
-            '3.430+ de ATQ antes de tudo: o buff de equipe da Habilidade Principal dela chega ao máximo aí. Recuperação de Energia até 130%, conforme o conjunto de 2 peças e o Motor-W.',
+            '3,430+ ATK, before anything else: her Core Skill’s team buff peaks there',
+            '3.430+ de ATQ, antes de tudo: o buff de equipe da Habilidade Principal dela chega ao máximo aí',
+          ),
+          t(
+            'Energy Regen up to 130%, depending on the 2-piece set and W-Engine',
+            'Recuperação de Energia até 130%, conforme o conjunto de 2 peças e o Motor-W',
           ),
         ],
       },
@@ -233,8 +232,12 @@ export const builds: BuildInput[] = [
         skills: ['special', 'chain', 'assist', 'dodge', 'basic'],
         targets: [
           t(
-            '3,430+ ATK before anything else: her Core Skill’s team buff peaks there. Energy Regen up to 130%, depending on the 2-piece set and W-Engine.',
-            '3.430+ de ATQ antes de tudo: o buff de equipe da Habilidade Principal dela chega ao máximo aí. Recuperação de Energia até 130%, conforme o conjunto de 2 peças e o Motor-W.',
+            '3,430+ ATK, before anything else: her Core Skill’s team buff peaks there',
+            '3.430+ de ATQ, antes de tudo: o buff de equipe da Habilidade Principal dela chega ao máximo aí',
+          ),
+          t(
+            'Energy Regen up to 130%, depending on the 2-piece set and W-Engine',
+            'Recuperação de Energia até 130%, conforme o conjunto de 2 peças e o Motor-W',
           ),
         ],
       },
@@ -264,10 +267,13 @@ export const builds: BuildInput[] = [
         substats: [['crit-rate', 'crit-dmg'], ['hp-pct'], ['atk-pct'], ['hp']],
         skills: ['chain', 'special', 'basic', 'assist', 'dodge'],
         targets: [
+          t('2,200+ Sheer Force', '2.200+ de Força Bruta'),
+          t('18,000+ HP', '18.000+ de PV'),
           t(
-            '2,200+ Sheer Force, 18,000+ HP, 90–100% CRIT Rate in combat (with the 4-piece set and signature W-Engine), 120–150%+ CRIT DMG.',
-            '2.200+ de Força Bruta, 18.000+ de PV, 90–100% de Taxa CRIT em combate (com o conjunto de 4 peças e o Motor-W exclusivo), 120–150%+ de Dano CRIT.',
+            '90–100% CRIT Rate in combat (with the 4-piece set and signature W-Engine)',
+            '90–100% de Taxa CRIT em combate (com o conjunto de 4 peças e o Motor-W exclusivo)',
           ),
+          t('120–150%+ CRIT DMG', '120–150%+ de Dano CRIT'),
         ],
       },
     ],
@@ -312,10 +318,10 @@ export const builds: BuildInput[] = [
         substats: [['crit-rate', 'crit-dmg'], ['atk-pct'], ['pen', 'atk']],
         skills: ['chain', 'special', 'assist', 'basic', 'dodge'],
         targets: [
-          t(
-            '2,700–3,600+ ATK, 1,400–2,600+ DEF, 50–60%+ CRIT Rate, 100–120%+ CRIT DMG.',
-            '2.700–3.600+ de ATQ, 1.400–2.600+ de DEF, 50–60%+ de Taxa CRIT, 100–120%+ de Dano CRIT.',
-          ),
+          t('2,700–3,600+ ATK', '2.700–3.600+ de ATQ'),
+          t('1,400–2,600+ DEF', '1.400–2.600+ de DEF'),
+          t('50–60%+ CRIT Rate', '50–60%+ de Taxa CRIT'),
+          t('100–120%+ CRIT DMG', '100–120%+ de Dano CRIT'),
         ],
       },
     ],
@@ -364,10 +370,9 @@ export const builds: BuildInput[] = [
         substats: [['crit-rate', 'crit-dmg'], ['atk-pct'], ['pen', 'atk']],
         skills: ['chain', 'special', 'dodge', 'basic', 'assist'],
         targets: [
-          t(
-            '2,400–2,800+ ATK, 70–80% CRIT Rate, 140–160%+ CRIT DMG.',
-            '2.400–2.800+ de ATQ, 70–80% de Taxa CRIT, 140–160%+ de Dano CRIT.',
-          ),
+          t('2,400–2,800+ ATK', '2.400–2.800+ de ATQ'),
+          t('70–80% CRIT Rate', '70–80% de Taxa CRIT'),
+          t('140–160%+ CRIT DMG', '140–160%+ de Dano CRIT'),
         ],
       },
     ],
@@ -398,9 +403,11 @@ export const builds: BuildInput[] = [
         skills: ['special', 'chain', 'basic', 'assist', 'dodge'],
         targets: [
           t(
-            '2,500–3,200+ ATK (depends on the W-Engine and main stats), 350–400+ Anomaly Proficiency, 153+ Anomaly Mastery.',
-            '2.500–3.200+ de ATQ (depende do Motor-W e dos status principais), 350–400+ de Proficiência de Anomalia, 153+ de Maestria de Anomalia.',
+            '2,500–3,200+ ATK (depends on the W-Engine and main stats)',
+            '2.500–3.200+ de ATQ (depende do Motor-W e dos status principais)',
           ),
+          t('350–400+ Anomaly Proficiency', '350–400+ de Proficiência de Anomalia'),
+          t('153+ Anomaly Mastery', '153+ de Maestria de Anomalia'),
         ],
       },
     ],
@@ -438,10 +445,9 @@ export const builds: BuildInput[] = [
         substats: [['crit-rate', 'crit-dmg'], ['atk-pct'], ['pen', 'atk']],
         skills: ['assist', 'special', 'basic', 'dodge', 'chain'],
         targets: [
-          t(
-            '145–170+ Impact first; then 50–60% CRIT Rate and 100–120%+ CRIT DMG.',
-            '145–170+ de Impacto antes de tudo; depois 50–60% de Taxa CRIT e 100–120%+ de Dano CRIT.',
-          ),
+          t('145–170+ Impact, before anything else', '145–170+ de Impacto, antes de tudo'),
+          t('50–60% CRIT Rate', '50–60% de Taxa CRIT'),
+          t('100–120%+ CRIT DMG', '100–120%+ de Dano CRIT'),
         ],
       },
       {
@@ -472,10 +478,9 @@ export const builds: BuildInput[] = [
         substats: [['anomaly-proficiency'], ['atk-pct'], ['pen'], ['atk']],
         skills: ['assist', 'special', 'basic', 'dodge', 'chain'],
         targets: [
-          t(
-            '145–170+ Impact first; then 250–330+ Anomaly Proficiency and 87+ Anomaly Mastery.',
-            '145–170+ de Impacto antes de tudo; depois 250–330+ de Proficiência de Anomalia e 87+ de Maestria de Anomalia.',
-          ),
+          t('145–170+ Impact, before anything else', '145–170+ de Impacto, antes de tudo'),
+          t('250–330+ Anomaly Proficiency', '250–330+ de Proficiência de Anomalia'),
+          t('87+ Anomaly Mastery', '87+ de Maestria de Anomalia'),
         ],
       },
     ],
@@ -524,10 +529,12 @@ export const builds: BuildInput[] = [
         substats: [['crit-rate', 'crit-dmg', 'atk-pct'], ['pen'], ['atk']],
         skills: ['basic', 'special', 'chain', 'assist', 'dodge'],
         targets: [
+          t('2,500–2,700+ ATK', '2.500–2.700+ de ATQ'),
           t(
-            '2,500–2,700+ ATK, 50–57% CRIT Rate before combat (with the signature W-Engine), 110%+ CRIT DMG.',
-            '2.500–2.700+ de ATQ, 50–57% de Taxa CRIT antes do combate (com o Motor-W exclusivo), 110%+ de Dano CRIT.',
+            '50–57% CRIT Rate before combat (with the signature W-Engine)',
+            '50–57% de Taxa CRIT antes do combate (com o Motor-W exclusivo)',
           ),
+          t('110%+ CRIT DMG', '110%+ de Dano CRIT'),
         ],
       },
     ],
@@ -555,9 +562,14 @@ export const builds: BuildInput[] = [
         substats: [['crit-rate'], ['def-pct'], ['crit-dmg'], ['pen'], ['def']],
         skills: ['special', 'chain', 'basic', 'assist', 'dodge'],
         targets: [
+          t('2,300–2,600+ DEF', '2.300–2.600+ de DEF'),
           t(
-            '2,300–2,600+ DEF and about 129% CRIT Rate on the stats screen with the signature W-Engine; her kit turns CRIT DMG into CRIT Rate, so aim close to 200% with team buffs.',
-            '2.300–2.600+ de DEF e cerca de 129% de Taxa CRIT na tela de status com o Motor-W exclusivo; o kit dela transforma Dano CRIT em Taxa CRIT, então mire perto de 200% com os buffs da equipe.',
+            'About 129% CRIT Rate on the stats screen with the signature W-Engine',
+            'Cerca de 129% de Taxa CRIT na tela de status com o Motor-W exclusivo',
+          ),
+          t(
+            'Close to 200% CRIT Rate with team buffs: her kit turns CRIT DMG into CRIT Rate',
+            'Perto de 200% de Taxa CRIT com os buffs da equipe: o kit dela transforma Dano CRIT em Taxa CRIT',
           ),
         ],
       },
@@ -596,10 +608,9 @@ export const builds: BuildInput[] = [
         substats: [['crit-rate', 'crit-dmg'], ['atk-pct'], ['pen', 'atk']],
         skills: ['chain', 'special', 'assist', 'dodge', 'basic'],
         targets: [
-          t(
-            '2,400–3,000+ ATK, 70–80%+ CRIT Rate, 140–160%+ CRIT DMG.',
-            '2.400–3.000+ de ATQ, 70–80%+ de Taxa CRIT, 140–160%+ de Dano CRIT.',
-          ),
+          t('2,400–3,000+ ATK', '2.400–3.000+ de ATQ'),
+          t('70–80%+ CRIT Rate', '70–80%+ de Taxa CRIT'),
+          t('140–160%+ CRIT DMG', '140–160%+ de Dano CRIT'),
         ],
       },
     ],
@@ -626,10 +637,9 @@ export const builds: BuildInput[] = [
         substats: [['crit-rate'], ['crit-dmg', 'atk-pct'], ['pen'], ['atk']],
         skills: ['chain', 'special', 'assist', 'basic', 'dodge'],
         targets: [
-          t(
-            '2,400+ ATK, 80–100% CRIT Rate, 100%+ CRIT DMG.',
-            '2.400+ de ATQ, 80–100% de Taxa CRIT, 100%+ de Dano CRIT.',
-          ),
+          t('2,400+ ATK', '2.400+ de ATQ'),
+          t('80–100% CRIT Rate', '80–100% de Taxa CRIT'),
+          t('100%+ CRIT DMG', '100%+ de Dano CRIT'),
         ],
       },
     ],
@@ -667,10 +677,9 @@ export const builds: BuildInput[] = [
         substats: [['crit-dmg', 'crit-rate'], ['atk-pct'], ['pen', 'atk']],
         skills: ['chain', 'special', 'basic', 'dodge', 'assist'],
         targets: [
-          t(
-            '2,600–3,000+ ATK, 90–100% CRIT Rate, 120–180%+ CRIT DMG.',
-            '2.600–3.000+ de ATQ, 90–100% de Taxa CRIT, 120–180%+ de Dano CRIT.',
-          ),
+          t('2,600–3,000+ ATK', '2.600–3.000+ de ATQ'),
+          t('90–100% CRIT Rate', '90–100% de Taxa CRIT'),
+          t('120–180%+ CRIT DMG', '120–180%+ de Dano CRIT'),
         ],
       },
     ],
@@ -702,10 +711,12 @@ export const builds: BuildInput[] = [
         substats: [['crit-rate'], ['crit-dmg', 'atk-pct'], ['pen'], ['atk']],
         skills: ['chain', 'basic', 'special', 'assist', 'dodge'],
         targets: [
+          t('2,600–3,400+ ATK', '2.600–3.400+ de ATQ'),
           t(
-            '2,600–3,400+ ATK, 80–100% CRIT Rate with her Core Skill (her Additional Ability needs 80%, so at least 55% from gear), 160–200%+ CRIT DMG.',
-            '2.600–3.400+ de ATQ, 80–100% de Taxa CRIT com a Habilidade Principal (a Habilidade Adicional dela pede 80%, então pelo menos 55% do equipamento), 160–200%+ de Dano CRIT.',
+            '80–100% CRIT Rate with her Core Skill (her Additional Ability needs 80%, so at least 55% from gear)',
+            '80–100% de Taxa CRIT com a Habilidade Principal (a Habilidade Adicional dela pede 80%, então pelo menos 55% do equipamento)',
           ),
+          t('160–200%+ CRIT DMG', '160–200%+ de Dano CRIT'),
         ],
       },
     ],
@@ -742,10 +753,9 @@ export const builds: BuildInput[] = [
         substats: [['anomaly-proficiency'], ['atk-pct'], ['pen'], ['atk']],
         skills: ['special', 'chain', 'assist', 'basic', 'dodge'],
         targets: [
-          t(
-            '2,300–3,000+ ATK, 350–450+ Anomaly Proficiency, 150–190+ Anomaly Mastery.',
-            '2.300–3.000+ de ATQ, 350–450+ de Proficiência de Anomalia, 150–190+ de Maestria de Anomalia.',
-          ),
+          t('2,300–3,000+ ATK', '2.300–3.000+ de ATQ'),
+          t('350–450+ Anomaly Proficiency', '350–450+ de Proficiência de Anomalia'),
+          t('150–190+ Anomaly Mastery', '150–190+ de Maestria de Anomalia'),
         ],
       },
     ],
@@ -787,10 +797,9 @@ export const builds: BuildInput[] = [
         substats: [['crit-rate'], ['atk-pct'], ['crit-dmg'], ['pen'], ['atk']],
         skills: ['dodge', 'chain', 'special', 'basic', 'assist'],
         targets: [
-          t(
-            '2,600–3,400+ ATK, 75% CRIT Rate (no more), 150–190% CRIT DMG.',
-            '2.600–3.400+ de ATQ, 75% de Taxa CRIT (não mais), 150–190% de Dano CRIT.',
-          ),
+          t('2,600–3,400+ ATK', '2.600–3.400+ de ATQ'),
+          t('75% CRIT Rate (no more)', '75% de Taxa CRIT (não mais)'),
+          t('150–190% CRIT DMG', '150–190% de Dano CRIT'),
         ],
       },
     ],
@@ -827,10 +836,9 @@ export const builds: BuildInput[] = [
         substats: [['crit-rate'], ['crit-dmg'], ['atk-pct'], ['atk'], ['pen']],
         skills: ['special', 'chain', 'basic', 'assist', 'dodge'],
         targets: [
-          t(
-            '2,600–3,000+ ATK, 70–88% CRIT Rate, 160–200%+ CRIT DMG.',
-            '2.600–3.000+ de ATQ, 70–88% de Taxa CRIT, 160–200%+ de Dano CRIT.',
-          ),
+          t('2,600–3,000+ ATK', '2.600–3.000+ de ATQ'),
+          t('70–88% CRIT Rate', '70–88% de Taxa CRIT'),
+          t('160–200%+ CRIT DMG', '160–200%+ de Dano CRIT'),
         ],
       },
     ],
@@ -919,10 +927,12 @@ export const builds: BuildInput[] = [
         substats: [['crit-rate'], ['atk-pct', 'atk'], ['crit-dmg'], ['pen']],
         skills: ['chain', 'special', 'assist', 'basic', 'dodge'],
         targets: [
+          t('139–160+ Impact', '139–160+ de Impacto'),
           t(
-            '139–160+ Impact, 3,100–3,400 ATK (her team buff grows with ATK up to there) and 50%+ CRIT Rate for King of the Summit.',
-            '139–160+ de Impacto, 3.100–3.400 de ATQ (o buff de equipe dela cresce com o ATQ até aí) e 50%+ de Taxa CRIT para o Rei do Monte.',
+            '3,100–3,400 ATK (her team buff grows with ATK up to there)',
+            '3.100–3.400 de ATQ (o buff de equipe dela cresce com o ATQ até aí)',
           ),
+          t('50%+ CRIT Rate for King of the Summit', '50%+ de Taxa CRIT para o Rei do Monte'),
         ],
       },
     ],
@@ -959,10 +969,8 @@ export const builds: BuildInput[] = [
         substats: [['crit-rate'], ['crit-dmg'], ['atk-pct'], ['pen', 'atk']],
         skills: ['special', 'chain', 'assist', 'dodge', 'basic'],
         targets: [
-          t(
-            '166–190+ Impact and 50%+ CRIT Rate for King of the Summit.',
-            '166–190+ de Impacto e 50%+ de Taxa CRIT para o Rei do Monte.',
-          ),
+          t('166–190+ Impact', '166–190+ de Impacto'),
+          t('50%+ CRIT Rate for King of the Summit', '50%+ de Taxa CRIT para o Rei do Monte'),
         ],
       },
     ],
@@ -1000,10 +1008,8 @@ export const builds: BuildInput[] = [
         substats: [['crit-rate'], ['crit-dmg'], ['atk-pct'], ['pen', 'atk']],
         skills: ['basic', 'special', 'chain', 'assist', 'dodge'],
         targets: [
-          t(
-            '170–195+ Impact and 50%+ CRIT Rate for King of the Summit.',
-            '170–195+ de Impacto e 50%+ de Taxa CRIT para o Rei do Monte.',
-          ),
+          t('170–195+ Impact', '170–195+ de Impacto'),
+          t('50%+ CRIT Rate for King of the Summit', '50%+ de Taxa CRIT para o Rei do Monte'),
         ],
       },
     ],
@@ -1025,9 +1031,7 @@ export const builds: BuildInput[] = [
         main: { '4': [['hp-pct']], '5': [['hp-pct']], '6': [['hp-pct']] },
         substats: [['hp-pct'], ['hp'], ['crit-rate', 'crit-dmg']],
         skills: ['special', 'chain', 'basic', 'assist', 'dodge'],
-        targets: [
-          t('22,000–24,000+ HP: aim for 24,000.', '22.000–24.000+ de PV: mire nos 24.000.'),
-        ],
+        targets: [t('22,000–24,000+ HP: aim for 24,000', '22.000–24.000+ de PV: mire nos 24.000')],
       },
     ],
   },
@@ -1071,8 +1075,8 @@ export const builds: BuildInput[] = [
         skills: ['special', 'chain', 'basic', 'assist', 'dodge'],
         targets: [
           t(
-            'ATK that maxes her buff, by Special Attack level: 2,700 at 8, 2,475 at 10, 2,000 at 15, 1,923 at 16.',
-            'ATQ que leva o buff dela ao máximo, pelo nível do Ataque Especial: 2.700 no 8, 2.475 no 10, 2.000 no 15, 1.923 no 16.',
+            'ATK that maxes her buff, by Special Attack level: 2,700 at Lv. 8, 2,475 at Lv. 10, 2,000 at Lv. 15, 1,923 at Lv. 16',
+            'ATQ que leva o buff dela ao máximo, pelo nível do Ataque Especial: 2.700 no Nv. 8, 2.475 no Nv. 10, 2.000 no Nv. 15, 1.923 no Nv. 16',
           ),
         ],
       },
@@ -1114,10 +1118,8 @@ export const builds: BuildInput[] = [
         substats: [['crit-rate', 'crit-dmg'], ['atk-pct'], ['pen', 'atk']],
         skills: ['special', 'assist', 'chain', 'basic', 'dodge'],
         targets: [
-          t(
-            '169–190+ Impact and 50%+ CRIT Rate for King of the Summit.',
-            '169–190+ de Impacto e 50%+ de Taxa CRIT para o Rei do Monte.',
-          ),
+          t('169–190+ Impact', '169–190+ de Impacto'),
+          t('50%+ CRIT Rate for King of the Summit', '50%+ de Taxa CRIT para o Rei do Monte'),
         ],
       },
     ],
@@ -1154,10 +1156,13 @@ export const builds: BuildInput[] = [
         substats: [['crit-rate', 'crit-dmg'], ['hp-pct'], ['hp'], ['atk-pct'], ['atk']],
         skills: ['chain', 'assist', 'basic', 'special', 'dodge'],
         targets: [
+          t('2,100–2,400+ Sheer Force', '2.100–2.400+ de Força Bruta'),
+          t('18,000+ HP', '18.000+ de PV'),
           t(
-            '2,100–2,400+ Sheer Force, 18,000+ HP, 44–66%+ CRIT Rate before combat (90–100% in combat), 120–150%+ CRIT DMG.',
-            '2.100–2.400+ de Força Bruta, 18.000+ de PV, 44–66%+ de Taxa CRIT antes do combate (90–100% em combate), 120–150%+ de Dano CRIT.',
+            '44–66%+ CRIT Rate before combat (90–100% in combat)',
+            '44–66%+ de Taxa CRIT antes do combate (90–100% em combate)',
           ),
+          t('120–150%+ CRIT DMG', '120–150%+ de Dano CRIT'),
         ],
       },
     ],
@@ -1206,9 +1211,13 @@ export const builds: BuildInput[] = [
         skills: ['basic', 'chain', 'special', 'assist', 'dodge'],
         targets: [
           t(
-            '2,500–3,600+ ATK (depends on main stats), 75–95% CRIT Rate, 150–190% CRIT DMG, 240+ Anomaly Proficiency, 116+ Anomaly Mastery.',
-            '2.500–3.600+ de ATQ (depende dos status principais), 75–95% de Taxa CRIT, 150–190% de Dano CRIT, 240+ de Proficiência de Anomalia, 116+ de Maestria de Anomalia.',
+            '2,500–3,600+ ATK (depends on main stats)',
+            '2.500–3.600+ de ATQ (depende dos status principais)',
           ),
+          t('75–95% CRIT Rate', '75–95% de Taxa CRIT'),
+          t('150–190% CRIT DMG', '150–190% de Dano CRIT'),
+          t('240+ Anomaly Proficiency', '240+ de Proficiência de Anomalia'),
+          t('116+ Anomaly Mastery', '116+ de Maestria de Anomalia'),
         ],
       },
     ],
@@ -1246,10 +1255,9 @@ export const builds: BuildInput[] = [
         substats: [['anomaly-proficiency'], ['atk-pct'], ['pen'], ['atk']],
         skills: ['special', 'chain', 'basic', 'assist', 'dodge'],
         targets: [
-          t(
-            '2,200–2,500+ ATK, 280–350+ Anomaly Proficiency, 173–211 Anomaly Mastery.',
-            '2.200–2.500+ de ATQ, 280–350+ de Proficiência de Anomalia, 173–211 de Maestria de Anomalia.',
-          ),
+          t('2,200–2,500+ ATK', '2.200–2.500+ de ATQ'),
+          t('280–350+ Anomaly Proficiency', '280–350+ de Proficiência de Anomalia'),
+          t('173–211 Anomaly Mastery', '173–211 de Maestria de Anomalia'),
         ],
       },
     ],
@@ -1289,10 +1297,9 @@ export const builds: BuildInput[] = [
         ],
         skills: ['dodge', 'chain', 'special', 'basic', 'assist'],
         targets: [
-          t(
-            '2,500–3,100+ ATK, 70–80%+ CRIT Rate, 140–160%+ CRIT DMG.',
-            '2.500–3.100+ de ATQ, 70–80%+ de Taxa CRIT, 140–160%+ de Dano CRIT.',
-          ),
+          t('2,500–3,100+ ATK', '2.500–3.100+ de ATQ'),
+          t('70–80%+ CRIT Rate', '70–80%+ de Taxa CRIT'),
+          t('140–160%+ CRIT DMG', '140–160%+ de Dano CRIT'),
         ],
       },
     ],
@@ -1352,9 +1359,10 @@ export const builds: BuildInput[] = [
         ],
         skills: ['chain', 'special', 'basic', 'assist', 'dodge'],
         targets: [
+          t('2,000–2,400+ ATK (optional)', '2.000–2.400+ de ATQ (opcional)'),
           t(
-            'Nothing required: 2,000–2,400+ ATK and 200–320+ Anomaly Proficiency help.',
-            'Nada obrigatório: 2.000–2.400+ de ATQ e 200–320+ de Proficiência de Anomalia ajudam.',
+            '200–320+ Anomaly Proficiency (optional)',
+            '200–320+ de Proficiência de Anomalia (opcional)',
           ),
         ],
       },
@@ -1392,10 +1400,9 @@ export const builds: BuildInput[] = [
         substats: [['crit-rate'], ['crit-dmg', 'atk-pct'], ['pen'], ['atk']],
         skills: ['special', 'chain', 'assist', 'basic', 'dodge'],
         targets: [
-          t(
-            '2,400+ ATK, 80–100% CRIT Rate, 100%+ CRIT DMG.',
-            '2.400+ de ATQ, 80–100% de Taxa CRIT, 100%+ de Dano CRIT.',
-          ),
+          t('2,400+ ATK', '2.400+ de ATQ'),
+          t('80–100% CRIT Rate', '80–100% de Taxa CRIT'),
+          t('100%+ CRIT DMG', '100%+ de Dano CRIT'),
         ],
       },
     ],
@@ -1428,10 +1435,13 @@ export const builds: BuildInput[] = [
         substats: [['crit-dmg', 'crit-rate'], ['atk-pct'], ['pen'], ['atk']],
         skills: ['special', 'chain', 'assist', 'basic', 'dodge'],
         targets: [
+          t('2,500–2,700+ ATK', '2.500–2.700+ de ATQ'),
           t(
-            '2,500–2,700+ ATK, 90–100% CRIT Rate with her passive and the 4-piece set, 120%+ CRIT DMG, 80%+ Energy Regen.',
-            '2.500–2.700+ de ATQ, 90–100% de Taxa CRIT com a passiva dela e o conjunto de 4 peças, 120%+ de Dano CRIT, 80%+ de Recuperação de Energia.',
+            '90–100% CRIT Rate (with her passive and the 4-piece set)',
+            '90–100% de Taxa CRIT (com a passiva dela e o conjunto de 4 peças)',
           ),
+          t('120%+ CRIT DMG', '120%+ de Dano CRIT'),
+          t('80%+ Energy Regen', '80%+ de Recuperação de Energia'),
         ],
       },
     ],
@@ -1462,10 +1472,8 @@ export const builds: BuildInput[] = [
         substats: [['atk-pct', 'atk'], ['crit-rate', 'crit-dmg'], ['pen']],
         skills: ['chain', 'assist', 'special', 'basic', 'dodge'],
         targets: [
-          t(
-            '3,000+ ATK is all he needs; CRIT is optional.',
-            '3.000+ de ATQ é tudo de que ele precisa; CRIT é opcional.',
-          ),
+          t('3,000+ ATK is all he needs', '3.000+ de ATQ é tudo de que ele precisa'),
+          t('CRIT is optional', 'CRIT é opcional'),
         ],
       },
     ],
@@ -1497,10 +1505,9 @@ export const builds: BuildInput[] = [
         substats: [['anomaly-proficiency'], ['atk-pct'], ['pen'], ['atk']],
         skills: ['basic', 'chain', 'assist', 'special', 'dodge'],
         targets: [
-          t(
-            '2,400–2,600+ ATK, 330–420+ Anomaly Proficiency, 255 Anomaly Mastery.',
-            '2.400–2.600+ de ATQ, 330–420+ de Proficiência de Anomalia, 255 de Maestria de Anomalia.',
-          ),
+          t('2,400–2,600+ ATK', '2.400–2.600+ de ATQ'),
+          t('330–420+ Anomaly Proficiency', '330–420+ de Proficiência de Anomalia'),
+          t('255 Anomaly Mastery', '255 de Maestria de Anomalia'),
         ],
       },
     ],
@@ -1533,10 +1540,9 @@ export const builds: BuildInput[] = [
         substats: [['anomaly-proficiency'], ['atk-pct'], ['pen', 'atk']],
         skills: ['special', 'assist', 'chain', 'basic', 'dodge'],
         targets: [
-          t(
-            '2,500–2,800+ ATK, 350–450+ Anomaly Proficiency, 150+ Anomaly Mastery.',
-            '2.500–2.800+ de ATQ, 350–450+ de Proficiência de Anomalia, 150+ de Maestria de Anomalia.',
-          ),
+          t('2,500–2,800+ ATK', '2.500–2.800+ de ATQ'),
+          t('350–450+ Anomaly Proficiency', '350–450+ de Proficiência de Anomalia'),
+          t('150+ Anomaly Mastery', '150+ de Maestria de Anomalia'),
         ],
       },
     ],
@@ -1573,10 +1579,12 @@ export const builds: BuildInput[] = [
         substats: [['anomaly-proficiency'], ['atk-pct'], ['pen'], ['atk']],
         skills: ['special', 'chain', 'basic', 'assist', 'dodge'],
         targets: [
+          t('2,600–2,900+ ATK', '2.600–2.900+ de ATQ'),
           t(
-            '2,600–2,900+ ATK, 287–350+ Anomaly Proficiency (90 more with an Anomaly Proficiency W-Engine), 184–248 Anomaly Mastery.',
-            '2.600–2.900+ de ATQ, 287–350+ de Proficiência de Anomalia (90 a mais com um Motor-W de Proficiência de Anomalia), 184–248 de Maestria de Anomalia.',
+            '287–350+ Anomaly Proficiency (90 more with an Anomaly Proficiency W-Engine)',
+            '287–350+ de Proficiência de Anomalia (90 a mais com um Motor-W de Proficiência de Anomalia)',
           ),
+          t('184–248 Anomaly Mastery', '184–248 de Maestria de Anomalia'),
         ],
       },
     ],
@@ -1617,10 +1625,9 @@ export const builds: BuildInput[] = [
         substats: [['anomaly-proficiency'], ['atk-pct'], ['pen'], ['atk']],
         skills: ['special', 'chain', 'assist', 'basic', 'dodge'],
         targets: [
-          t(
-            '169–189+ Impact first; then 250–300+ Anomaly Proficiency and 92+ Anomaly Mastery.',
-            '169–189+ de Impacto antes de tudo; depois 250–300+ de Proficiência de Anomalia e 92+ de Maestria de Anomalia.',
-          ),
+          t('169–189+ Impact, before anything else', '169–189+ de Impacto, antes de tudo'),
+          t('250–300+ Anomaly Proficiency', '250–300+ de Proficiência de Anomalia'),
+          t('92+ Anomaly Mastery', '92+ de Maestria de Anomalia'),
         ],
       },
       {
@@ -1654,10 +1661,8 @@ export const builds: BuildInput[] = [
         substats: [['crit-rate', 'crit-dmg'], ['atk-pct'], ['pen', 'atk']],
         skills: ['special', 'chain', 'assist', 'basic', 'dodge'],
         targets: [
-          t(
-            '169–189+ Impact first; then 50–60%+ CRIT Rate for King of the Summit.',
-            '169–189+ de Impacto antes de tudo; depois 50–60%+ de Taxa CRIT para o Rei do Monte.',
-          ),
+          t('169–189+ Impact, before anything else', '169–189+ de Impacto, antes de tudo'),
+          t('50–60%+ CRIT Rate for King of the Summit', '50–60%+ de Taxa CRIT para o Rei do Monte'),
         ],
       },
     ],
@@ -1691,10 +1696,12 @@ export const builds: BuildInput[] = [
         substats: [['crit-rate'], ['crit-dmg', 'atk-pct'], ['pen'], ['atk']],
         skills: ['chain', 'basic', 'special', 'assist', 'dodge'],
         targets: [
+          t('2,800–3,200+ ATK', '2.800–3.200+ de ATQ'),
           t(
-            '2,800–3,200+ ATK, 57–72% CRIT Rate before Sol Exuvia and M1, 140–180%+ CRIT DMG.',
-            '2.800–3.200+ de ATQ, 57–72% de Taxa CRIT antes de Sol Exuvia e da M1, 140–180%+ de Dano CRIT.',
+            '57–72% CRIT Rate (before Sol Exuvia and M1)',
+            '57–72% de Taxa CRIT (antes de Sol Exuvia e da M1)',
           ),
+          t('140–180%+ CRIT DMG', '140–180%+ de Dano CRIT'),
         ],
       },
     ],
@@ -1731,10 +1738,8 @@ export const builds: BuildInput[] = [
         substats: [['crit-rate'], ['crit-dmg'], ['atk-pct'], ['pen', 'atk']],
         skills: ['basic', 'special', 'chain', 'dodge', 'assist'],
         targets: [
-          t(
-            '169–193+ Impact and 50%+ CRIT Rate for King of the Summit.',
-            '169–193+ de Impacto e 50%+ de Taxa CRIT para o Rei do Monte.',
-          ),
+          t('169–193+ Impact', '169–193+ de Impacto'),
+          t('50%+ CRIT Rate for King of the Summit', '50%+ de Taxa CRIT para o Rei do Monte'),
         ],
       },
     ],
@@ -1763,10 +1768,8 @@ export const builds: BuildInput[] = [
         substats: [['atk-pct'], ['anomaly-proficiency'], ['pen']],
         skills: ['chain', 'basic', 'assist', 'special', 'dodge'],
         targets: [
-          t(
-            '4,000 ATK (more adds little), 370–460+ Anomaly Proficiency.',
-            '4.000 de ATQ (mais que isso rende pouco), 370–460+ de Proficiência de Anomalia.',
-          ),
+          t('4,000 ATK (more adds little)', '4.000 de ATQ (mais que isso rende pouco)'),
+          t('370–460+ Anomaly Proficiency', '370–460+ de Proficiência de Anomalia'),
         ],
       },
     ],
@@ -1792,8 +1795,8 @@ export const builds: BuildInput[] = [
         skills: ['chain', 'special', 'basic', 'assist', 'dodge'],
         targets: [
           t(
-            '38–72% PEN Ratio: 72% gives the full team buff with her Core Skill at level 6.',
-            '38–72% de Taxa de Perfuração: 72% dá o buff de equipe completo com a Habilidade Principal no nível 6.',
+            '38–72% PEN Ratio: 72% gives the full team buff with her Core Skill at level 6',
+            '38–72% de Taxa de Perfuração: 72% dá o buff de equipe completo com a Habilidade Principal no nível 6',
           ),
         ],
       },
@@ -1867,10 +1870,13 @@ export const builds: BuildInput[] = [
         substats: [['crit-rate'], ['crit-dmg'], ['atk-pct'], ['pen'], ['atk']],
         skills: ['special', 'chain', 'assist', 'basic', 'dodge'],
         targets: [
+          t('2,200–2,500+ ATK', '2.200–2.500+ de ATQ'),
           t(
-            '2,200–2,500+ ATK, 74.6–100% CRIT Rate (76% maxes it with the signature W-Engine), 70–100%+ CRIT DMG, 2.88+ Energy Regen.',
-            '2.200–2.500+ de ATQ, 74,6–100% de Taxa CRIT (76% leva ao máximo com o Motor-W exclusivo), 70–100%+ de Dano CRIT, 2,88+ de Recuperação de Energia.',
+            '74.6–100% CRIT Rate (76% maxes it with the signature W-Engine)',
+            '74,6–100% de Taxa CRIT (76% leva ao máximo com o Motor-W exclusivo)',
           ),
+          t('70–100%+ CRIT DMG', '70–100%+ de Dano CRIT'),
+          t('2.88+ Energy Regen', '2,88+ de Recuperação de Energia'),
         ],
       },
     ],
@@ -1913,10 +1919,9 @@ export const builds: BuildInput[] = [
         substats: [['crit-dmg', 'crit-rate'], ['atk-pct'], ['pen'], ['atk']],
         skills: ['basic', 'chain', 'special', 'assist', 'dodge'],
         targets: [
-          t(
-            '2,700–3,000+ ATK, 75–90%+ CRIT Rate, 110–140%+ CRIT DMG.',
-            '2.700–3.000+ de ATQ, 75–90%+ de Taxa CRIT, 110–140%+ de Dano CRIT.',
-          ),
+          t('2,700–3,000+ ATK', '2.700–3.000+ de ATQ'),
+          t('75–90%+ CRIT Rate', '75–90%+ de Taxa CRIT'),
+          t('110–140%+ CRIT DMG', '110–140%+ de Dano CRIT'),
         ],
       },
     ],
@@ -1983,10 +1988,12 @@ export const builds: BuildInput[] = [
         substats: [['crit-rate'], ['crit-dmg'], ['atk-pct'], ['pen'], ['atk']],
         skills: ['basic', 'chain', 'assist', 'special', 'dodge'],
         targets: [
+          t('2,800–3,200+ ATK', '2.800–3.200+ de ATQ'),
           t(
-            '2,800–3,200+ ATK, 79.4% CRIT Rate with the signature W-Engine (100% in combat), 150–210%+ CRIT DMG.',
-            '2.800–3.200+ de ATQ, 79,4% de Taxa CRIT com o Motor-W exclusivo (100% em combate), 150–210%+ de Dano CRIT.',
+            '79.4% CRIT Rate with the signature W-Engine (100% in combat)',
+            '79,4% de Taxa CRIT com o Motor-W exclusivo (100% em combate)',
           ),
+          t('150–210%+ CRIT DMG', '150–210%+ de Dano CRIT'),
         ],
       },
     ],
@@ -2016,10 +2023,12 @@ export const builds: BuildInput[] = [
         substats: [['crit-rate'], ['crit-dmg', 'atk-pct'], ['pen'], ['atk']],
         skills: ['basic', 'chain', 'special', 'assist', 'dodge'],
         targets: [
+          t('3,000–3,400+ ATK', '3.000–3.400+ de ATQ'),
           t(
-            '3,000–3,400+ ATK, 33.8% CRIT Rate and no more (her Core Skill adds 66%), 150–210%+ CRIT DMG.',
-            '3.000–3.400+ de ATQ, 33,8% de Taxa CRIT e não mais (a Habilidade Principal dela soma 66%), 150–210%+ de Dano CRIT.',
+            '33.8% CRIT Rate, no more (her Core Skill adds 66%)',
+            '33,8% de Taxa CRIT, não mais (a Habilidade Principal dela soma 66%)',
           ),
+          t('150–210%+ CRIT DMG', '150–210%+ de Dano CRIT'),
         ],
       },
     ],
@@ -2052,9 +2061,14 @@ export const builds: BuildInput[] = [
         substats: [['crit-rate', 'crit-dmg'], ['atk-pct'], ['pen', 'atk']],
         skills: ['special', 'chain', 'basic', 'dodge', 'assist'],
         targets: [
+          t('2,800–3,200+ ATK', '2.800–3.200+ de ATQ'),
           t(
-            '2,800–3,200+ ATK, 58–78% CRIT Rate and 160–200%+ CRIT DMG before her kit’s buffs: CRIT is worth more on her than on most Agents.',
-            '2.800–3.200+ de ATQ, 58–78% de Taxa CRIT e 160–200%+ de Dano CRIT antes dos buffs do kit: CRIT vale mais nela que na maioria dos Agentes.',
+            '58–78% CRIT Rate and 160–200%+ CRIT DMG before her kit’s buffs',
+            '58–78% de Taxa CRIT e 160–200%+ de Dano CRIT antes dos buffs do kit',
+          ),
+          t(
+            'CRIT is worth more on her than on most Agents',
+            'CRIT vale mais nela que na maioria dos Agentes',
           ),
         ],
       },
@@ -2111,10 +2125,9 @@ export const builds: BuildInput[] = [
         ],
         skills: ['basic', 'chain', 'special', 'dodge', 'assist'],
         targets: [
-          t(
-            '2,800–3,000+ ATK, 80%+ CRIT Rate, 140%+ CRIT DMG.',
-            '2.800–3.000+ de ATQ, 80%+ de Taxa CRIT, 140%+ de Dano CRIT.',
-          ),
+          t('2,800–3,000+ ATK', '2.800–3.000+ de ATQ'),
+          t('80%+ CRIT Rate', '80%+ de Taxa CRIT'),
+          t('140%+ CRIT DMG', '140%+ de Dano CRIT'),
         ],
       },
     ],
@@ -2164,9 +2177,10 @@ export const builds: BuildInput[] = [
         skills: ['special', 'chain', 'basic', 'assist', 'dodge'],
         targets: [
           t(
-            'ATK that maxes her buff: 2,777 with her Core Skill at level 4, 2,500 at level 6. CRIT is optional.',
-            'ATQ que leva o buff dela ao máximo: 2.777 com a Habilidade Principal no nível 4, 2.500 no nível 6. CRIT é opcional.',
+            'ATK that maxes her buff: 2,777 with her Core Skill at level 4, 2,500 at level 6',
+            'ATQ que leva o buff dela ao máximo: 2.777 com a Habilidade Principal no nível 4, 2.500 no nível 6',
           ),
+          t('CRIT is optional', 'CRIT é opcional'),
         ],
       },
     ],
@@ -2205,10 +2219,13 @@ export const builds: BuildInput[] = [
         substats: [['crit-rate'], ['crit-dmg', 'hp-pct'], ['hp'], ['atk']],
         skills: ['chain', 'special', 'basic', 'assist', 'dodge'],
         targets: [
+          t('2,200+ Sheer Force', '2.200+ de Força Bruta'),
+          t('18,000+ HP', '18.000+ de PV'),
           t(
-            '2,200+ Sheer Force, 18,000+ HP, 90–100% CRIT Rate in combat (with the 4-piece set and signature W-Engine), 120–150%+ CRIT DMG.',
-            '2.200+ de Força Bruta, 18.000+ de PV, 90–100% de Taxa CRIT em combate (com o conjunto de 4 peças e o Motor-W exclusivo), 120–150%+ de Dano CRIT.',
+            '90–100% CRIT Rate in combat (with the 4-piece set and signature W-Engine)',
+            '90–100% de Taxa CRIT em combate (com o conjunto de 4 peças e o Motor-W exclusivo)',
           ),
+          t('120–150%+ CRIT DMG', '120–150%+ de Dano CRIT'),
         ],
       },
     ],
@@ -2275,9 +2292,10 @@ export const builds: BuildInput[] = [
         substats: [['atk-pct'], ['atk'], ['anomaly-proficiency'], ['pen']],
         skills: ['special', 'chain', 'assist', 'basic', 'dodge'],
         targets: [
+          t('3,500+ ATK', '3.500+ de ATQ'),
           t(
-            '3,500+ ATK; other stats matter little, since most of her damage scales with her teammates’ stats.',
-            '3.500+ de ATQ; os outros status pouco importam, porque a maior parte do dano dela cresce com os status dos colegas de equipe.',
+            'Other stats matter little: most of her damage scales with her teammates’ stats',
+            'Os outros status pouco importam: a maior parte do dano dela cresce com os status dos colegas de equipe',
           ),
         ],
       },
@@ -2297,9 +2315,10 @@ export const builds: BuildInput[] = [
         substats: [['atk-pct'], ['atk'], ['crit-rate', 'crit-dmg'], ['pen']],
         skills: ['special', 'chain', 'assist', 'basic', 'dodge'],
         targets: [
+          t('3,500+ ATK', '3.500+ de ATQ'),
           t(
-            '3,500+ ATK; other stats matter little, since most of her damage scales with her teammates’ stats.',
-            '3.500+ de ATQ; os outros status pouco importam, porque a maior parte do dano dela cresce com os status dos colegas de equipe.',
+            'Other stats matter little: most of her damage scales with her teammates’ stats',
+            'Os outros status pouco importam: a maior parte do dano dela cresce com os status dos colegas de equipe',
           ),
         ],
       },
@@ -2336,9 +2355,10 @@ export const builds: BuildInput[] = [
         substats: [['crit-rate', 'crit-dmg'], ['atk-pct'], ['pen', 'atk']],
         skills: ['basic', 'special', 'chain', 'assist', 'dodge'],
         targets: [
+          t('162–186+ Impact, before anything else', '162–186+ de Impacto, antes de tudo'),
           t(
-            '162–186+ Impact first; then CRIT Rate up to 90%, which raises her Daze.',
-            '162–186+ de Impacto antes de tudo; depois Taxa CRIT até 90%, que aumenta o Atordoamento dela.',
+            'CRIT Rate up to 90%: it raises her Daze',
+            'Taxa CRIT até 90%: ela aumenta o Atordoamento dela',
           ),
         ],
       },
@@ -2367,10 +2387,9 @@ export const builds: BuildInput[] = [
         substats: [['anomaly-proficiency'], ['atk-pct'], ['pen'], ['atk']],
         skills: ['special', 'chain', 'assist', 'basic', 'dodge'],
         targets: [
-          t(
-            '2,400–2,600+ ATK, 330–420+ Anomaly Proficiency, 2.88 Energy Regen.',
-            '2.400–2.600+ de ATQ, 330–420+ de Proficiência de Anomalia, 2,88 de Recuperação de Energia.',
-          ),
+          t('2,400–2,600+ ATK', '2.400–2.600+ de ATQ'),
+          t('330–420+ Anomaly Proficiency', '330–420+ de Proficiência de Anomalia'),
+          t('2.88 Energy Regen', '2,88 de Recuperação de Energia'),
         ],
       },
     ],
@@ -2407,9 +2426,11 @@ export const builds: BuildInput[] = [
         skills: ['assist', 'basic', 'special', 'chain', 'dodge'],
         targets: [
           t(
-            '380–450+ Anomaly Proficiency before combat (worth more than ATK% on her), 198+ Anomaly Mastery, 2,000–2,400+ ATK.',
-            '380–450+ de Proficiência de Anomalia antes do combate (vale mais que ATQ% nela), 198+ de Maestria de Anomalia, 2.000–2.400+ de ATQ.',
+            '380–450+ Anomaly Proficiency before combat (worth more than ATK% on her)',
+            '380–450+ de Proficiência de Anomalia antes do combate (vale mais que ATQ% nela)',
           ),
+          t('198+ Anomaly Mastery', '198+ de Maestria de Anomalia'),
+          t('2,000–2,400+ ATK', '2.000–2.400+ de ATQ'),
         ],
       },
     ],
@@ -2449,9 +2470,11 @@ export const builds: BuildInput[] = [
         skills: ['special', 'chain', 'basic', 'assist', 'dodge'],
         targets: [
           t(
-            '2,600–3,400+ ATK (depends on the W-Engine), 350–450+ Anomaly Proficiency, 148–190+ Anomaly Mastery.',
-            '2.600–3.400+ de ATQ (depende do Motor-W), 350–450+ de Proficiência de Anomalia, 148–190+ de Maestria de Anomalia.',
+            '2,600–3,400+ ATK (depends on the W-Engine)',
+            '2.600–3.400+ de ATQ (depende do Motor-W)',
           ),
+          t('350–450+ Anomaly Proficiency', '350–450+ de Proficiência de Anomalia'),
+          t('148–190+ Anomaly Mastery', '148–190+ de Maestria de Anomalia'),
         ],
       },
     ],
@@ -2483,9 +2506,11 @@ export const builds: BuildInput[] = [
         substats: [['crit-dmg', 'crit-rate'], ['atk-pct'], ['pen'], ['atk']],
         skills: ['basic', 'chain', 'special', 'dodge', 'assist'],
         targets: [
+          t('3,000+ ATK', '3.000+ de ATQ'),
+          t('180–200%+ CRIT DMG', '180–200%+ de Dano CRIT'),
           t(
-            '3,000+ ATK, 180–200%+ CRIT DMG, and CRIT Rate at most 50% on the stats screen.',
-            '3.000+ de ATQ, 180–200%+ de Dano CRIT e no máximo 50% de Taxa CRIT na tela de status.',
+            'CRIT Rate at most 50% on the stats screen',
+            'No máximo 50% de Taxa CRIT na tela de status',
           ),
         ],
       },
@@ -2515,10 +2540,14 @@ export const builds: BuildInput[] = [
         substats: [['crit-rate', 'crit-dmg'], ['hp-pct'], ['atk-pct', 'hp']],
         skills: ['special', 'chain', 'basic', 'assist', 'dodge'],
         targets: [
+          t('2,400–2,600 Sheer Force', '2.400–2.600 de Força Bruta'),
+          t('18,000–20,000+ HP', '18.000–20.000+ de PV'),
           t(
-            '2,400–2,600 Sheer Force, 18,000–20,000+ HP, 58.6–65.8% CRIT Rate before combat (90.6–97.2% in combat, with the 4-piece set and signature W-Engine), 120–150% CRIT DMG.',
-            '2.400–2.600 de Força Bruta, 18.000–20.000+ de PV, 58,6–65,8% de Taxa CRIT antes do combate (90,6–97,2% em combate, com o conjunto de 4 peças e o Motor-W exclusivo), 120–150% de Dano CRIT.',
+            '58.6–65.8% CRIT Rate before combat (with the 4-piece set and signature W-Engine)',
+            '58,6–65,8% de Taxa CRIT antes do combate (com o conjunto de 4 peças e o Motor-W exclusivo)',
           ),
+          t('90.6–97.2% CRIT Rate in combat', '90,6–97,2% de Taxa CRIT em combate'),
+          t('120–150% CRIT DMG', '120–150% de Dano CRIT'),
         ],
       },
     ],
@@ -2547,10 +2576,13 @@ export const builds: BuildInput[] = [
         substats: [['crit-rate', 'crit-dmg'], ['hp-pct'], ['atk-pct'], ['hp']],
         skills: ['chain', 'special', 'basic', 'assist', 'dodge'],
         targets: [
+          t('2,100–2,400 Sheer Force', '2.100–2.400 de Força Bruta'),
+          t('16,000–18,000+ HP', '16.000–18.000+ de PV'),
           t(
-            '2,100–2,400 Sheer Force, 16,000–18,000+ HP, 80–90% CRIT Rate with the 4-piece set, 140–160% CRIT DMG.',
-            '2.100–2.400 de Força Bruta, 16.000–18.000+ de PV, 80–90% de Taxa CRIT com o conjunto de 4 peças, 140–160% de Dano CRIT.',
+            '80–90% CRIT Rate with the 4-piece set',
+            '80–90% de Taxa CRIT com o conjunto de 4 peças',
           ),
+          t('140–160% CRIT DMG', '140–160% de Dano CRIT'),
         ],
       },
     ],
@@ -2681,10 +2713,9 @@ export const builds: BuildInput[] = [
         substats: [['hp-pct'], ['hp'], ['crit-rate', 'crit-dmg']],
         skills: ['special', 'chain', 'basic', 'assist', 'dodge'],
         targets: [
-          t(
-            '25,000+ HP, 30%+ CRIT Rate, 50%+ CRIT DMG.',
-            '25.000+ de PV, 30%+ de Taxa CRIT, 50%+ de Dano CRIT.',
-          ),
+          t('25,000+ HP', '25.000+ de PV'),
+          t('30%+ CRIT Rate', '30%+ de Taxa CRIT'),
+          t('50%+ CRIT DMG', '50%+ de Dano CRIT'),
         ],
       },
     ],
@@ -2733,10 +2764,12 @@ export const builds: BuildInput[] = [
         substats: [['crit-rate', 'crit-dmg', 'atk-pct'], ['pen'], ['atk']],
         skills: ['basic', 'chain', 'special', 'dodge', 'assist'],
         targets: [
+          t('3,000+ ATK', '3.000+ de ATQ'),
           t(
-            '3,000+ ATK, 60–70% CRIT Rate (90–100% with her Additional Ability), 160–180%+ CRIT DMG.',
-            '3.000+ de ATQ, 60–70% de Taxa CRIT (90–100% com a Habilidade Adicional dela), 160–180%+ de Dano CRIT.',
+            '60–70% CRIT Rate (90–100% with her Additional Ability)',
+            '60–70% de Taxa CRIT (90–100% com a Habilidade Adicional dela)',
           ),
+          t('160–180%+ CRIT DMG', '160–180%+ de Dano CRIT'),
         ],
       },
     ],

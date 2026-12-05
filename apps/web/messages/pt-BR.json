@@ -343,7 +343,7 @@
     "fixed": "Fixo",
     "then": "depois",
     "setSplit": "Bônus de conjunto",
-    "setPlacement": "Conjunto não tem slot fixo: as 4 peças vão em quaisquer 4 slots e as 2 nos outros 2. Em cada slot, o que conta é o status principal e os substatus.",
+    "setPlacement": "Os conjuntos não têm slot fixo: o de 4 peças vai em quaisquer 4 slots e o de 2 nos outros 2. Cada slot vale pelo status principal e pelos substatus.",
     "wEngines": "Motores-W",
     "wEnginesLede": "O melhor primeiro; os Grátis não precisam de pulls. Marque os que você tem para ver o melhor que já pode equipar.",
     "discs": "Discos",
@@ -398,6 +398,7 @@
     "noTeams": "Ainda não há guia de equipe para {name}, então ainda não há rotação.",
     "allTeams": "Todas as equipes",
     "targets": "Metas sugeridas",
+    "targetsLede": "Totais na tela de status do Agente, a não ser que a linha diga em combate.",
     "coreSkill": "Habilidade Principal"
   },
   "teams": {
