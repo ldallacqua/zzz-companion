@@ -29,6 +29,31 @@ export const Default: Story = {
   },
 }
 
+/**
+ * Where the game puts the slots: 1–3 down the left, 6–4 down the right, the middle two (2 and 5)
+ * further out, so the six read as the game's hexagon.
+ */
+export const GameLayout: Story = {
+  play: async ({ canvas }) => {
+    const [s1, s2, s3, s4, s5, s6] = [1, 2, 3, 4, 5, 6].map((n) =>
+      canvas.getByTestId(`slot-${n}`).getBoundingClientRect(),
+    ) as [DOMRect, DOMRect, DOMRect, DOMRect, DOMRect, DOMRect]
+    // Rows: 1 and 6 on top, 2 and 5 in the middle, 3 and 4 at the bottom.
+    await expect(Math.abs(s1.top - s6.top)).toBeLessThan(1)
+    await expect(Math.abs(s2.top - s5.top)).toBeLessThan(1)
+    await expect(Math.abs(s3.top - s4.top)).toBeLessThan(1)
+    await expect(s1.bottom).toBeLessThanOrEqual(s2.top)
+    await expect(s2.bottom).toBeLessThanOrEqual(s3.top)
+    // Sides: 1–3 on the left, 4–6 on the right.
+    for (const left of [s1, s2, s3]) {
+      for (const right of [s4, s5, s6]) await expect(left.right).toBeLessThan(right.left)
+    }
+    // The middle two stand further out than the corners.
+    await expect(s2.left).toBeLessThan(Math.min(s1.left, s3.left))
+    await expect(s5.right).toBeGreaterThan(Math.max(s4.right, s6.right))
+  },
+}
+
 /** Owning a lower pick adds the "Best you have" line under the top W-Engine. */
 export const BestYouHave: Story = {
   args: { best: { id: 'starlight-engine', rank: 6 } },
