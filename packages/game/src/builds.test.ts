@@ -124,6 +124,16 @@ describe('builds', () => {
       }
   })
 
+  it('every variant has stat targets in both locales', () => {
+    for (const b of builds)
+      for (const v of b.variants) {
+        expect(v.targets.length, `${b.agent}/${v.id}`).toBeGreaterThan(0)
+        for (const target of v.targets)
+          for (const locale of LOCALES)
+            expect(target[locale].trim(), `${b.agent}/${v.id} (${locale})`).toBeTruthy()
+      }
+  })
+
   it('reasons stay one line, without numbers from the guides (ADR 0016)', () => {
     for (const b of builds)
       for (const v of b.variants)

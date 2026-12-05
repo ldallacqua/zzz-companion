@@ -205,7 +205,8 @@ a suspect is cleared, a company is exposed. Glossary and character texts are the
 4. **Dates:** `updated` = the version a build's picks last changed in; `BUILDS_REVIEWED_FOR` = the
    version all builds were last re-checked for. Bump it only after re-checking every build; when
    it falls behind `GAME_VERSION`, every build page warns that picks may have changed.
-5. **A new Agent needs a build** in the same change (`builds.test.ts` fails otherwise).
+5. **A new Agent needs a build** in the same change (`builds.test.ts` fails otherwise), with stat
+   `targets` from its guide's endgame stats (in our words; skip the HP/DEF floors every Agent has).
    Variants (`variants`) are only for builds the sources clearly split; each gets a name.
 6. **Spoiler Agents stay classified** on build pages and in other Agents' W-Engine lists (their
    signature W-Engine) until the reader shows or owns them, as in My Agents.

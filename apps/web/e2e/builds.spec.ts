@@ -90,13 +90,29 @@ test.describe('Builds', () => {
     await expect(page.getByTestId('agent-miyabi')).toBeChecked()
   })
 
+  test('says where the sets go and what stats to reach', async ({ page }) => {
+    await open(page, '/en/builds/ju-fufu/')
+    await expect(page.getByTestId('set-placement')).toHaveText(
+      /^Sets have no fixed slot: put the 4-piece set in any 4 slots/,
+    )
+    const targets = page.getByTestId('targets')
+    await expect(targets).toContainText('Totals on the Agent’s stats screen')
+    await expect(targets.getByRole('listitem')).toHaveText([
+      '139–160+ Impact',
+      '3,100–3,400 ATK (her team buff grows with ATK up to there)',
+      '50%+ CRIT Rate for King of the Summit',
+    ])
+  })
+
   test('variants switch in place and each has a link', async ({ page }) => {
     await open(page, '/en/builds/caesar/')
     const slot4 = page.getByTestId('slot-4')
     await expect(slot4).toContainText('CRIT Rate')
+    await expect(page.getByTestId('targets')).toContainText('50–60% CRIT Rate')
     await expect(page.getByTestId('variant-diff')).toContainText('slot 4 and substats')
     await page.getByRole('radio', { name: 'Anomaly' }).click()
     await expect(slot4).toContainText('Anomaly Prof.')
+    await expect(page.getByTestId('targets')).toContainText('250–330+ Anomaly Proficiency')
     await expect(page).toHaveURL(/\/en\/builds\/caesar\/#anomaly$/)
 
     await open(page, '/en/builds/caesar/#anomaly')

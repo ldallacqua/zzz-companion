@@ -448,7 +448,13 @@ function OpenBuild({
                 <p className="font-mono text-[0.64rem] tracking-[0.14em] text-muted uppercase">
                   {t('targets')}
                 </p>
-                <ul className="mt-1 space-y-1 text-sm pl-5 max-w-[60ch] list-disc">
+                <p className="mt-0.5 text-xs text-muted">{t('targetsLede')}</p>
+                <ul
+                  className={cn(
+                    'mt-1.5 space-y-1 text-sm max-w-[60ch]',
+                    variant.targets.length > 1 ? 'pl-5 list-disc' : 'list-none',
+                  )}
+                >
                   {variant.targets.map((target) => (
                     <li key={target.en}>{target[locale]}</li>
                   ))}

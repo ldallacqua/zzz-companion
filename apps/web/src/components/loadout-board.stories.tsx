@@ -23,6 +23,9 @@ export const Default: Story = {
     await expect(slots.querySelectorAll('li')).toHaveLength(6)
     await expect(canvas.getByText('Slot 5: PEN Ratio, then Ice DMG Bonus')).toBeInTheDocument()
     await expect(canvas.getByText('Slot 1: HP (Fixed)')).toBeInTheDocument()
+    await expect(canvas.getByTestId('set-placement')).toHaveTextContent(
+      'Sets have no fixed slot: put the 4-piece set in any 4 slots and the 2-piece set in the other 2.',
+    )
   },
 }
 

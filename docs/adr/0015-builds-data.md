@@ -29,7 +29,9 @@ researched and cited, never written from memory.
 - **Recommendations are compiled from a community guide and cited per build.** `builds.ts` has one
   build per Agent with its source link: W-Engines in order (with the Overclock phase a ranking
   assumes), 4-piece sets with their 2-piece options, main-stat priorities for slots 4–6, substat
-  priority and skill order. Priorities are ordered groups (ties allowed). An empty 2-piece list
+  priority, skill order and stat targets (the guide's endgame stats, in our words, leaving out the
+  HP/DEF floors every Agent reaches; the only build text with "%"). Priorities are ordered groups
+  (ties allowed). An empty 2-piece list
   means the source names no specific set: the page says the other two slots can be any set. We keep
   the picks only, never the guide's write-ups or calculations, and check them against the items'
   effects.
